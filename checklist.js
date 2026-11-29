@@ -1,10 +1,10 @@
-import { watch, save, ymd, parseYmd, mondayOf, addDays, esc, statusPill, dateParam } from './store.js?v=1795935733';
-import { MEDS_GAP_MIN, isSchoolDay, noSchoolTomorrow, atDate, applyConfig, KIDS, WEEKLY, afterSchool, weekend, bedtime, notes, fmtTime, timerResult, choreItems, morning, MORNING_REWARD, rewardWhen, isDone, SKIP, EXCUSED, EXCUSABLE } from './routines.js?v=1795935733';
-import { SETTINGS } from './settings.js?v=1795935733';
-import { askParent } from './parent.js?v=1795935733';
-import * as L from './lists.js?v=1795935733';
-import { chapters, parseRef, nextRef } from './bible.js?v=1795935733';
-import { dayStreak, cheerIf } from './streaks.js?v=1795935733';
+import { watch, save, ymd, parseYmd, mondayOf, addDays, esc, statusPill, dateParam } from './store.js?v=1795961847';
+import { MEDS_GAP_MIN, isSchoolDay, noSchoolTomorrow, atDate, applyConfig, KIDS, WEEKLY, afterSchool, weekend, bedtime, notes, fmtTime, timerResult, choreItems, morning, MORNING_REWARD, rewardWhen, isDone, SKIP, EXCUSED, EXCUSABLE } from './routines.js?v=1795961847';
+import { SETTINGS } from './settings.js?v=1795961847';
+import { askParent } from './parent.js?v=1795961847';
+import * as L from './lists.js?v=1795961847';
+import { chapters, parseRef, nextRef } from './bible.js?v=1795961847';
+import { dayStreak, cheerIf } from './streaks.js?v=1795961847';
 
 const ID = 'routines';
 const $ = (id) => document.getElementById(id);
@@ -255,7 +255,7 @@ function renderOn() {
   if (dchecks.length) {
     const yn = (k) => {
       const mine = checks['self_' + k.key], v = checks[k.key], decided = v === true || v === 'no';
-      const btn = (val, txt) => '<button class="chip' + (mine === val ? (val === 'no' ? ' on no' : ' on') : '') + '" data-self="' + k.key + '|' + val + '" aria-pressed="' + (mine === val) + '"' + (decided ? ' disabled' : '') + '>' + txt + '</button>';
+      const btn = (val, txt) => '<button class="chip' + (mine === val ? (val === 'no' ? ' on no' : ' on') : '') + '" data-self="' + k.key + '|' + val + '" aria-pressed="' + (mine === val) + '"' + '>' + txt + '</button>';
       const parent = v === true ? 'Mom or Dad: yes ✓' : v === 'no' ? 'Mom or Dad: not today' : 'Waiting for Mom or Dad';
       return '<div class="dchk"><div><strong>' + esc(k.label) + '</strong>' + (k.sub ? '<small>' + esc(k.sub) + '</small>' : '') + '<small class="dchk-parent">' + esc(parent) + '</small></div>' +
         '<span class="dchk-btns">' + btn('yes', 'Yes') + btn('no', 'No') + '</span></div>';

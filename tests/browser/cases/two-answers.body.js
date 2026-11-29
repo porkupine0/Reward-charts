@@ -22,8 +22,8 @@
   await visit('checklist.html?kid=rhett', 'two-boy-after');
   const parentLines = await p.$$eval('.dchk-parent', (els) => els.map((e) => e.textContent));
   check(/yes/.test(parentLines[0]) && /not today/.test(parentLines[2]) && /Waiting/.test(parentLines[1]), 'his list shows Mom or Dad’s answers: ' + parentLines.join(' | '));
-  check(!!(await p.$('[data-self="kind|yes"][disabled]')), 'locked once a parent has answered');
-  check(!!(await p.$('[data-self="listen|yes"]:not([disabled])')), 'unanswered by a parent: still open');
+  check(!(await p.$('[data-self="kind|yes"][disabled]')), 'still tappable after a parent has answered');
+  check(!!(await p.$('[data-self="listen|yes"]:not([disabled])')), 'unanswered by a parent: open');
   await p.screenshot({ path: OUT + 'two-answers-boy.png' });
   await p.locator('.dchk-head').scrollIntoViewIfNeeded();
   await p.screenshot({ path: OUT + 'two-answers-endofday.png' });
