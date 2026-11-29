@@ -122,6 +122,60 @@ export const FORMS = {
       'If you can’t see the driver in their mirror, they can’t see you.', 57, 'Large trucks have blind spots, or “no-zones,” around the front, back, and sides of the vehicle.'),
     q('tB25', 'Highways, weather and road types', 'You’re on the interstate and a car is merging from the ramp. What should you do?', ['Move over, slow down or speed up so it can get in', 'Keep your speed and lane; the merging car must wait', 'Wave it in ahead of you', 'Stop in your lane'], 0,
       'Help merging traffic in safely.', 51, 'Traffic already on an interstate or highway should move over, slow down, or speed up to allow ramp traffic to enter.')
+  ],
+  // Form C: progress test 2 (after unit 4). Planned in docs/driving-form-reservations.md (Nov 28): no fact
+  // from Form B, thin topics allocated across C-F, 9 number questions.
+  C: [
+    { ...q('tC01', 'Signs', 'A sign this color points you to:', ['Directions and distances', 'Road work ahead', 'Traveler services', 'Road rules you must obey'], 2,
+      'Blue signs show services for travelers.', 6, 'Services for travelers.'), sign: { shape: 'rectangle', color: 'blue' } },
+    { ...q('tC02', 'Signs', 'A sign this color leads you to:', ['Parks and historical sites', 'Hospitals, fuel and places to stay', 'Road work and lane closures', 'School crossings'], 0,
+      'Brown signs give directions to historical sites, parks and recreation areas.', 6, 'Provides direction to historical sites, parks, or recreational areas.'), sign: { shape: 'rectangle', color: 'brown' } },
+    { ...q('tC03', 'Signs', 'A sign this color tells you about:', ['A hazard ahead on the road', 'A place to eat nearby', 'How far the next town is', 'A law you must obey'], 3,
+      'White signs are regulatory: they tell you about laws.', 6, 'Provides information regarding enforceable laws and ordinances.'), sign: { shape: 'rectangle', color: 'white' } },
+    { ...q('tC04', 'Signs', 'A sign this color shows:', ['A warning of a hazard on the road ahead', 'Where a place is or how far', 'A law you must obey on that road', 'Road work ahead'], 1,
+      'Green signs show where a place is, or how far away it is.', 6, 'Indicates where a place is, or how far a place is from where you are.'), sign: { shape: 'rectangle', color: 'green' } },
+    q('tC05', 'Signals and markings', 'White lines between lanes mean the traffic on each side is:', ['Going opposite ways', 'Going the same way', 'Turning left', 'Allowed to pass any time'], 1,
+      'White lines separate traffic moving in the same direction.', 15, 'White lines separate traffic moving in the same direction.'),
+    q('tC06', 'Signals and markings', 'You want to turn left on a flashing yellow arrow. What do you do?', ['Turn; oncoming traffic must stop for you', 'Wait for a green arrow', 'Stop, then turn right away', 'Yield to oncoming traffic, then turn'], 3,
+      'Yield to oncoming traffic and pedestrians, then turn left with caution.', 11, 'Yield to oncoming traffic and pedestrians; then turn left proceeding with caution.'),
+    q('tC07', 'Right of way', 'At an all-way stop, two cars arrive at the same time. Which one goes first?', ['The one on the right', 'The one on the left side', 'The one going straight through', 'The larger one'], 0,
+      'For vehicles arriving at the same time, the vehicle to the right goes first.', 19, 'For vehicles arriving at the same time, the vehicle to the right gets to go first.'),
+    q('tC08', 'School buses and emergency vehicles', 'A school bus ahead has stopped with its stop arm out. How long do you stay stopped?', ['Until the children have crossed and reached the sidewalk', 'For one full minute', 'Until the arm is in and the bus starts moving', 'Until the driver waves you on'], 2,
+      'Stay stopped until the stop arm is pulled in and the bus starts moving again.', 20, 'remain stopped until the stop arm is retracted and the school bus starts moving again.'),
+    q('tC09', 'School buses and emergency vehicles', 'An emergency vehicle with its siren on is across the median on a divided road. What do you do?', ['Pull over to the right and stop', 'Speed up to get past', 'Stop in your lane', 'You don’t have to stop'], 3,
+      'On a road divided by a median, you don’t have to stop for an emergency vehicle on the other side.', 19, 'and the emergency vehicle is on the other side, you do not have to stop.'),
+    { ...q('tC10', 'School buses and emergency vehicles', 'Breaking Iowa’s Move Over or Slow Down Law can get your license suspended for up to:', ['Thirty days', 'One year', 'Ninety days', 'Five years'], 1,
+      'Violating the Move Over or Slow Down Law may get your license suspended for up to one year.', 22, 'Violating this law may result in your license being suspended for up to one year.'), num: true },
+    q('tC11', 'School buses and emergency vehicles', 'You’re behind a school bus with flashing amber lights. What should you do?', ['Pass it quickly before it comes to a stop', 'Pass it on the right', 'Don’t pass it, and be ready to stop', 'Speed up to clear it'], 2,
+      'With red or amber lights flashing, you may not pass the bus, and should be ready to stop.', 20, 'When you see flashing red or amber warning lights, you are not permitted to pass the school bus and should be prepared to stop.'),
+    q('tC12', 'Railroad crossings and work zones', 'A large flashing arrow board in a work zone usually means:', ['A lane or shoulder is closed', 'The work zone is ending just ahead', 'Workers are on a break', 'A detour starts in a mile'], 0,
+      'Large flashing arrow panels are usually used when a lane or shoulder is closed.', 14, 'Large flashing arrow panels are typically used when a lane or shoulder is closed.'),
+    q('tC13', 'Railroad crossings and work zones', 'A railroad crossing has only a crossbuck and a yield sign, no lights or gates. What should you do?', ['Slow down and look for a train', 'Cross at your normal speed if it looks clear', 'Stop if a horn sounds', 'Wait for a flagger'], 0,
+      'At this kind of crossing, slow down and look for an oncoming train.', 12, 'At this type of crossing, slow down and look for an oncoming train.'),
+    { ...q('tC14', 'Alcohol and phones', 'Operating while intoxicated (OWI) means driving with a blood alcohol concentration of:', ['.02 or higher', '.05 or higher', '.08 or higher', '.10 or higher'], 2,
+      'OWI is a BAC of .08 or higher, or driving with any amount of a controlled substance.', 37, 'having a blood alcohol concentration (BAC) of .08 or higher'), num: true },
+    { ...q('tC15', 'Speed, turns, passing and lights', 'If no speed limit is posted, what is the limit on primary roads?', ['45 mph', '55 mph', '70 mph', '60 mph'], 3,
+      'Unposted primary roads are 60 mph.', 42, '60 mph on all primary roads'), num: true },
+    { ...q('tC16', 'Speed, turns, passing and lights', 'At 40 mph, what following distance does the manual recommend?', ['One car length for every 10 mph', 'Four to five seconds', 'Two car lengths behind', 'Ten seconds or more'], 1,
+      'At 40 mph, keep a four- to five-second following distance.', 41, 'At speeds of 40 mph, a four- to five-second following distance is recommended.'), num: true },
+    { ...q('tC17', 'Speed, turns, passing and lights', 'How close to a stop sign may you park?', ['No closer than 2 feet', 'No closer than 30 feet', 'No closer than 10 feet', 'Right up to it'], 2,
+      'Don’t park closer than 10 feet from a stop sign.', 21, 'Closer than 10 feet from a stop sign.'), num: true },
+    { ...q('tC18', 'Speed, turns, passing and lights', 'How close to a railroad crossing may you park?', ['No closer than 10 feet', 'No closer than 25 feet', 'No closer than 100 feet', 'No closer than 50 feet'], 3,
+      'Don’t park closer than 50 feet from a railroad crossing.', 21, 'Closer than 50 feet from a railroad crossing.'), num: true },
+    { ...q('tC19', 'Speed, turns, passing and lights', 'How close to a fire station entrance may you park?', ['No closer than 20 feet', 'No closer than 5 feet', 'No closer than 10 feet', 'No closer than 40 feet'], 0,
+      'Don’t park closer than 20 feet from a fire station entrance.', 21, 'Closer than 20 feet from a fire station entrance.'), num: true },
+    q('tC20', 'Speed, turns, passing and lights', 'You’re about to slow down. When should you signal?', ['After you’ve slowed down', 'Before you slow down', 'When someone is right behind you', 'You don’t need to'], 1,
+      'As a rule of thumb, signal before you slow down.', 43, 'As a rule of thumb, signal prior to slowing down.'),
+    q('tC21', 'Speed, turns, passing and lights', 'A driver is following you too closely. What can you do?', ['Turn on your hazard lights and keep going', 'Speed up a lot', 'Stop in your lane', 'Move slightly right and signal early'], 3,
+      'If you’re tailgated, move slightly right so they can see ahead, and signal early.', 48, 'If you are being tailgated, move slightly to the right and give the tailgater a better view of what is ahead and signal early for turns, stops, or lane changes.'),
+    { ...q('tC22', 'Highways, weather and road types', 'How deep must moving water be to sweep a vehicle away?', ['Just 6 inches', 'At least 2 feet', 'At least 3 feet', 'Deeper than the bottom of the doors'], 0,
+      'As little as 6 inches of water may sweep away a vehicle, even an SUV or a pickup.', 60, 'As little as 6 inches of water may sweep away a vehicle'), num: true },
+    { ...q('tC23', 'Highways, weather and road types', 'You must report a crash to police if someone is hurt or killed, or if property damage is more than:', ['$500', '$1,000', '$1,500', '$2,500'], 2,
+      'Report a crash with an injury, a death, or property damage of more than $1,500.', 63, 'or property damage of more than $1,500.'), num: true },
+    q('tC24', 'Highways, weather and road types', 'In fog, which lights should you use?', ['High beams, to see farther ahead', 'Low beams or fog lights', 'Hazard lights alone, so others see you', 'Parking lights, to stay dim'], 1,
+      'Use low beams or fog lights; high beams reflect off the fog.', 60, 'Use low-beam lights or fog lights if your vehicle has them.'),
+    q('tC25', 'Highways, weather and road types', 'Where is black ice especially common?', ['In tunnels and underpasses', 'On gravel roads out in the country', 'At stop signs', 'On bridges and overpasses'], 3,
+      'Black ice is common on bridges and overpasses, where air above and below cools the road.', 61, 'Black ice can occur anywhere, but is common on bridges and overpasses')
   ]
 };
 
@@ -129,7 +183,8 @@ export const FORMS = {
 // lesson named in `after` (a unit test) is finished.
 export const SITTINGS = [
   { id: 'base', form: 'A', title: 'Baseline knowledge test', from: '2026-11-18' },
-  { id: 'p1', form: 'B', title: 'Progress test 1', after: 'w2d5' }
+  { id: 'p1', form: 'B', title: 'Progress test 1', after: 'w2d5' },
+  { id: 'p2', form: 'C', title: 'Progress test 2', after: 'w4d5' }
 ];
 
 // Pass mark of Iowa DOT's online practice test (25 questions, 80%).
