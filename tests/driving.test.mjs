@@ -426,3 +426,11 @@ test('no lone-answer tells in new units and forms', async () => {
   const t = D.guessReport('t', [{ id: 'a', choices: ['Yes, if x', 'Yes, if y', 'No', 'Yes, always'], answer: 2 }, { id: 'b', choices: ['Go: now', 'Wait', 'Stop', 'Turn'], answer: 0 }]);
   assert.equal(t.lone.length, 2, 'the check catches a lone "No" and a lone colon');
 });
+
+// Form C (progress test 2, opens after unit 4) is final as of Nov 29, 2026: written, blind-checked, pinned.
+test('Form C (progress test 2) is unchanged', async () => {
+  const { createHash } = await import('node:crypto');
+  const { FORMS } = await import('../driving-tests.js?v=' + V);
+  assert.equal(createHash('sha256').update(JSON.stringify(FORMS.C)).digest('hex'), '4b299865efde08966cc78feb0ea69814e669261e6a43032410c9886ab5378834');
+});
+

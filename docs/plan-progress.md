@@ -107,7 +107,7 @@ not done; one item can span nights. The rows above stay as a record.
 | 2 | Form B fixes (tB01, tB15, tB03, tB04, length ranks, fact keys, consecutive-forms test); C8 number quota first | about Dec 4 | done Nov 25 (pinned) |
 | 3 | Unit 3 rework (4 lessons + pin) | Dec 7 | done Nov 26 (pinned) |
 | 4 | Unit 4 rework (4 lessons + pin) | Dec 14 | done Nov 27 (pinned) |
-| 5 | Form C | about Dec 18 | [ ] |
+| 5 | Form C | about Dec 18 | done Nov 29 (pinned) |
 | 6 | Unit 5 build | Dec 21 | [ ] |
 | 7 | Unit 6 build; Form D | Dec 28 / about Jan 1 | [ ] |
 | 8 | Units 7-8 | Jan 4 / Jan 11 | [ ] |
@@ -245,3 +245,4 @@ in a lesson; a fact the DOT test asks gets a `core` flag (once that lands). The 
 - Nov 28 (nightly): Parents page lock: also covers when the page is hidden (another app, lock screen, tab) and asks again on return; Enter PIN while connecting says so. The PIN rules other pages use (Cancel unlocks nothing, 15-minute unlock, parent's phone) are now tested on the driving preview (unlock-other), since unlock/tonight2 test the page lock.
 - Nov 28 (nightly): guess report: filler rule by share (a filler opening 4+ wrong choices and at most a third as many right ones), and a lone-answer check (the only choice not sharing the others' first word, or the only one with a colon/semicolon). Proven on unit 3 before its rework (12 'Only' fillers, 7 lone answers). Hard rule for units 5+ and Forms C+; pinned units 1-4 and Forms A-B show 8 lone answers in the report only.
 - Nov 28 (nightly): Form C groundwork: thin topics (school buses/emergency, railroad/work zones) allocated across C-F with no fact in consecutive forms; C's nine numbers refilled (docs/driving-form-reservations.md). Form C itself is written next night, whole form in one edit, then the sitting (after w4d5), a browser check, a blind check with the keys sent only after the answers.
+- Nov 29 (nightly): Form C written from the Nov 28 plan and pinned (sitting p2 after w4d5; browser case drive-form-c). Fresh blind check with the key withheld until the answers came back: 25/25. Fixed: '.02' (the under-21 OWI limit, also true) replaced, number choices put in rising order (the right one was the odd one out), a lone reason clause, two explanations. Fresh recheck clean. Ranks 7/7/8/3, positions 8/5/5/7. Next: queue item 6 (unit 5 build, Eli reaches it Dec 21).
