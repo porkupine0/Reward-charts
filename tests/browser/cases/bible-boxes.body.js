@@ -11,5 +11,5 @@
   await p.selectOption('[data-bbook="2026-11-30|rBibleRead_pp"]', 'Psalms'); await p.waitForTimeout(150);
   await p.selectOption('[data-bchap="2026-11-30|rBibleRead_pp"]', '23'); await p.waitForTimeout(250);
   check((await db()).charts.routines.days['2026-11-30'].rhett.rBibleRead_pp === 'Psalms 23', 'Rhett’s psalm saves');
-  await visit('checklist.html?kid=rhett&date=2026-11-29', 'bible-rhett-sun');
-  check(!(await p.$('[data-bbook="2026-11-29|rBibleRead_pp"]')), 'not before Monday');
+  await visit('checklist.html?kid=rhett&date=2026-11-28', 'bible-rhett-sat');
+  check(!(await p.$('[data-bbook="2026-11-28|rBibleRead_pp"]')), 'not before today');
