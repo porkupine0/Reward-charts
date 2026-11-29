@@ -1,14 +1,14 @@
 // One place that decides what's on each kid's list for a day and whether each item is done.
 // The checklist page, the home "Today" list and the parent page all use these.
-import { ymd, addDays, mondayOf, parseYmd } from './store.js?v=1795961847';
-import { WEEKLY, afterSchool, weekend, bedtime, morning, choreItems, isDone, SKIP, EXCUSED, timerResult, atDate, STARTS, isSchoolDay, MEDS2, noSchoolTomorrow, trombone } from './routines.js?v=1795961847';
-import { SETTINGS, onSettings } from './settings.js?v=1795961847';
-import { stepShows, CADENCE_START, norm, choreSteps } from './chorelists.js?v=1795961847';
-import { rowsFor, TIED_FROM } from './charts.js?v=1795961847';
-import { LESSONS } from './driving-course.js?v=1795961847';
-import { dueOn, testDoneOn, openSittings } from './driving.js?v=1795961847';
-import * as TESTS from './driving-tests.js?v=1795961847';
-import { planFor, dayDone, planEndYmd } from './plan.js?v=1795961847';
+import { ymd, addDays, mondayOf, parseYmd } from './store.js?v=1795962360';
+import { WEEKLY, afterSchool, weekend, bedtime, morning, choreItems, isDone, SKIP, EXCUSED, timerResult, atDate, STARTS, isSchoolDay, MEDS2, noSchoolTomorrow, trombone } from './routines.js?v=1795962360';
+import { SETTINGS, onSettings } from './settings.js?v=1795962360';
+import { stepShows, CADENCE_START, norm, choreSteps } from './chorelists.js?v=1795962360';
+import { rowsFor, TIED_FROM } from './charts.js?v=1795962360';
+import { LESSONS } from './driving-course.js?v=1795962360';
+import { dueOn, testDoneOn, openSittings } from './driving.js?v=1795962360';
+import * as TESTS from './driving-tests.js?v=1795962360';
+import { planFor, dayDone, planEndYmd } from './plan.js?v=1795962360';
 
 export const dowOf = (d) => (d.getDay() + 6) % 7; // Mon = 0
 // The baseline knowledge test on a day: 'open' (not finished by the end of that day), 'today' (finished that
@@ -236,7 +236,7 @@ export const OWED_FROM = '2026-11-16';
 // can still be done a day late: schoolwork, practice, screen tasks and Bible reading. Not optional items,
 // times of day (morning, snacks, bedtime), things done on another page, or chores (those have Finish first).
 export const CARRY_FROM = '2026-11-22';
-export const CARRY = ['organize', 'due', 'missing', 'homework', 'duolingo', 'typing', 'trombone', 'bibleRead'];
+export const CARRY = ['organize', 'due', 'missing', 'homework', 'duolingo', 'typing', 'trombone', 'bibleRead', 'rBibleRead'];
 export function carried(ctx, kid, date) {
   const d = addDays(date, -1);
   if (ymd(d) < CARRY_FROM) return [];

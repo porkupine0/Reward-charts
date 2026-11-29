@@ -1,6 +1,6 @@
-import { SETTINGS, applySettings, toMin, atDate } from './settings.js?v=1795961847';
-import { choreSteps } from './chorelists.js?v=1795961847';
-import { ALL as BIBLE_ALL } from './bible.js?v=1795961847';
+import { SETTINGS, applySettings, toMin, atDate } from './settings.js?v=1795962360';
+import { choreSteps } from './chorelists.js?v=1795962360';
+import { ALL as BIBLE_ALL } from './bible.js?v=1795962360';
 // After-school + bedtime routines for each kid. dow: 0 = Mon … 6 = Sun.
 export const KIDS = {
   eli: { name: 'Eli', accent: '#C2501C', chart: 'eli' },
@@ -199,6 +199,7 @@ export function afterSchool(kid, dow, runPlan, dayOff = false) {
   if (kid === 'rhett') items.push(DUO, TYPING);
   if (kid === 'rhett' && dow === 4) items.push(trombone(dow));
   if (kid === 'eli') items.push(ELI_AFTERNOON);
+  if (kid === 'rhett') items.push(RHETT_AFTERNOON);
   items.push({ weekly: true });
   if (kid === 'eli') {
     items.push(runPlan && runPlan.swim
@@ -228,6 +229,7 @@ export function weekend(kid, dow) {
   if (dow === 5 && kid === 'rhett') items.push(DUO, { key: 'activity', label: 'Move your body · 20 min', sub: 'Bike, hoops, jump rope, a walk, a workout video' });
   if (kid === 'rhett') items.push(TYPING, trombone(dow)); // Saturday and Sunday
   if (kid === 'eli') items.push(Object.assign({}, MEDS2), ELI_AFTERNOON);
+  if (kid === 'rhett') items.push(RHETT_AFTERNOON);
   items.push({ weekly: true });
   return items;
 }
@@ -280,12 +282,17 @@ export const BIBLE_KEYS = ['mBible', 'bibleRead', 'pray'];
 // Items added later, with the first day they show (earlier days keep the lists they had).
 export const STARTS = { mBrush: '2026-11-25', mDeo: '2026-11-25', mBible: BIBLE_FROM, bibleRead: BIBLE_FROM, pray: BIBLE_FROM, mMeds: '2026-11-21', meds2: '2026-11-21',
   // Isaiah's glasses: each from the first day its time hadn't passed when it was added (Tue Nov 24, 10:30 am)
-  mGlasses: '2026-11-25', glassesHome: '2026-11-24', glasses: '2026-11-24' };
+  mRead: '2026-11-30', rBibleRead: '2026-11-30', mGlasses: '2026-11-25', glassesHome: '2026-11-24', glasses: '2026-11-24' };
 // Eli's Ritalin on Saturday and Sunday: the morning dose records its time (mMedsAt); the second dose is due 4 hours later.
 const MEDS = { key: 'mMeds', label: 'Take your Ritalin', sub: 'Records the time, so you know when the second dose is due' };
 export const MEDS2 = { key: 'meds2', label: 'Second dose of Ritalin', sub: '4 hours after your morning dose' };
 export const MEDS_GAP_MIN = 240;
 const ELI_MORNING = { key: 'mBible', label: 'Breakfast, Bible & prayer', sub: 'Read 1 chapter. Pray over anything you’re anxious about, and pray for others.', reading: [{ part: 'ch', label: 'Chapter you read', books: BIBLE_ALL }] };
+// Rhett's copy of Eli's afternoon reading box (his own key, so its history starts when he gets it)
+const RHETT_AFTERNOON = Object.assign({}, { key: 'rBibleRead' }, { label: 'Read a psalm or proverb + 1 chapter from a Gospel', reading: [
+  { part: 'pp', label: 'Psalm or proverb', books: ['Psalms', 'Proverbs'] },
+  { part: 'gos', label: 'Gospel chapter', books: ['Matthew', 'Mark', 'Luke', 'John'] }
+] });
 const ELI_AFTERNOON = { key: 'bibleRead', label: 'Read a psalm or proverb + 1 chapter from a Gospel', reading: [
   { part: 'pp', label: 'Psalm or proverb', books: ['Psalms', 'Proverbs'] },
   { part: 'gos', label: 'Gospel chapter', books: ['Matthew', 'Mark', 'Luke', 'John'] }
@@ -298,12 +305,14 @@ export function morning(kid, dow) {
   if (kid !== 'isaiah') return [];
   const breakfast = { key: 'mBreakfast', label: 'Eat breakfast', choices: ['Cereal', 'English muffin'] };
   const teeth = { key: 'mTeeth', label: 'Brush your teeth' };
+  const read = { key: 'mRead', label: 'Read or listen to the Bible', sub: 'Today’s chapter, on your own' };
   if (dow === 5) {
     return [
       { key: 'mDress', label: 'Get dressed' },
       { key: 'mGlasses', label: 'Put on your home glasses' },
       { key: 'mScarlett', label: 'Let Scarlett out' },
       breakfast,
+      read,
       teeth
     ];
   }
@@ -313,6 +322,7 @@ export function morning(kid, dow) {
     { key: 'mGlasses', label: church ? 'Put on your home glasses' : 'Put on your school glasses' },
     { key: 'mScarlett', label: 'Let Scarlett out' },
     breakfast,
+    read,
     teeth,
     { key: 'mShoes', label: church ? 'Put on shoes + jacket' : 'Put on shoes, jacket + backpack' },
     { key: 'mDoor', label: 'Out the door on time with no meltdown', sub: 'Stayed calm even when we were in a hurry' },
