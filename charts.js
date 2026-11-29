@@ -1,6 +1,6 @@
-import { planFor, planEndYmd } from './plan.js?v=1795849174';
-import { isSchoolDay } from './routines.js?v=1795849174';
-import { SETTINGS } from './settings.js?v=1795849174';
+import { planFor, planEndYmd } from './plan.js?v=1795917994';
+import { isSchoolDay } from './routines.js?v=1795917994';
+import { SETTINGS } from './settings.js?v=1795917994';
 // The weekly charts. Cell codes: 'x' = required box, '-' = off day,
 // {t:'20 min'} = required box with a label, {t:'Bonus', opt:true} = optional.
 const X = 'x', O = '-';
@@ -98,7 +98,18 @@ const worded = (chart, rows) => rows.map((r) => {
   const w = r.parent && ((SETTINGS.checks || {})[chart.kidId] || {})[r.key];
   return w ? Object.assign({}, r, { label: w.label, sub: '' }) : r; // the label only: chart rows stay short
 });
-export function rowsFor(chart, monday) { return worded(chart, schoolDays(baseRows(chart, monday), monday)); }
+export function rowsFor(chart, monday) { return worded(chart, schoolDays(eveningRows(chart, baseRows(chart, monday), monday), monday)); }
+// From the week of Nov 30, 2026 the three evening checks are the same for every boy (see lists.js CHECK_FROM);
+// earlier weeks keep the rows they had.
+const EVENING_FROM = '2026-11-30';
+const EVENING_CHARTS = ['eli', 'trombone', 'zay'];
+const EVENING_ROWS = [
+  { key: 'kind', label: 'Kind to brothers', sub: 'No hurting, in actions or words', parent: true, cells: [X, X, X, X, X, X, X] },
+  { key: 'listen', label: 'Listened', sub: 'The first time', parent: true, cells: [X, X, X, X, X, X, X] },
+  { key: 'noArgue', label: 'No arguing', sub: 'With Mom and Dad', parent: true, cells: [X, X, X, X, X, X, X] }
+];
+const eveningRows = (chart, rows, monday) => (!monday || !EVENING_CHARTS.includes(chart.id) || ymdOf(monday) < EVENING_FROM) ? rows
+  : rows.filter((r) => !r.parent).concat(EVENING_ROWS);
 // A School row is off on weekdays with no school (the school calendar in routines.js), like a weekend.
 const schoolDays = (rows, monday) => !monday ? rows : rows.map((r) => r.key !== 'school' ? r : Object.assign({}, r, {
   cells: r.cells.map((c, i) => (c === O || isSchoolDay(new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + i)) ? c : O))

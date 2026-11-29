@@ -1,6 +1,6 @@
 // Things parents can change on the Settings page without a code change.
 // Defaults live here; anything saved in Firebase (chart "config") replaces them on every phone.
-import { CHORE_LISTS, mergeLists } from './chorelists.js?v=1795849174';
+import { CHORE_LISTS, mergeLists } from './chorelists.js?v=1795917994';
 const FAMILY_KITCHEN = 'Kitchen + dining room with the family';
 const LAUNDRY = 'Laundry + clean your room (30 min)';
 
@@ -23,18 +23,19 @@ export const DEFAULTS = {
   // Evening checks, marked by Mom or Dad: the wording can change; the checks themselves are fixed
   checks: {
     eli: {
-      kind: { label: 'Kind to his brothers', sub: 'No hurting them, physically or with words' },
-      listen: { label: 'Listened to Mom and Dad', sub: 'Without arguing' }
+      kind: { label: 'Treated brothers with kindness', sub: 'No hurting them, physically or with words' },
+      listen: { label: 'Listened the first time', sub: 'To Mom and Dad, the first time they asked' },
+      noArgue: { label: 'Did not argue with Mom or Dad', sub: 'Didn’t argue back' }
     },
     rhett: {
-      noYell: { label: 'No yelling', sub: 'Didn’t yell or raise his voice with Mom and Dad' },
-      firstTime: { label: 'Listened the first time', sub: 'To Mom and Dad, the first time they asked' },
-      noLies: { label: 'No lies today', sub: '' }
+      kind: { label: 'Treated brothers with kindness', sub: 'No hurting them, physically or with words' },
+      listen: { label: 'Listened the first time', sub: 'To Mom and Dad, the first time they asked' },
+      noArgue: { label: 'Did not argue with Mom or Dad', sub: 'Didn’t argue back' }
     },
     isaiah: {
-      noYell: { label: 'No yelling', sub: 'Didn’t yell or raise his voice with Mom and Dad' },
-      firstTime: { label: 'Listened the first time', sub: 'To Mom and Dad, the first time they asked' },
-      noLies: { label: 'No lies today', sub: '' }
+      kind: { label: 'Treated brothers with kindness', sub: 'No hurting them, physically or with words' },
+      listen: { label: 'Listened the first time', sub: 'To Mom and Dad, the first time they asked' },
+      noArgue: { label: 'Did not argue with Mom or Dad', sub: 'Didn’t argue back' }
     }
   },
   // Weekly and monthly reward choices on Eli's and Rhett's charts

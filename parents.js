@@ -1,17 +1,17 @@
 // Parents page: what's owed, late nights, this week, Calendar reminders, backup and cleanup.
-import { watch, save, isLive, ymd, parseYmd, mondayOf, addDays, shortDate, esc, statusPill } from './store.js?v=1795849174';
-import { CHARTS, weekProgress } from './charts.js?v=1795849174';
-import { KIDS, timerResult, bedtime, applyConfig, SKIP, EXCUSED, atDate } from './routines.js?v=1795849174';
-import * as L from './lists.js?v=1795849174';
-import { owed, score, planned, fmt } from './trials.js?v=1795849174';
-import { LEVELS, WEEKLY, CHAMPION } from './bm.js?v=1795849174';
-import { askParent, setParent, changePin } from './parent.js?v=1795849174';
-import { dayFull } from './streaks.js?v=1795849174';
-import { owedItems } from './owed.js?v=1795849174';
-import { pruneList, pruneCutoff } from './prune.js?v=1795849174';
-import { testScore, testDoneOn, openSittings } from './driving.js?v=1795849174';
-import { FORMS, SITTINGS, PASS } from './driving-tests.js?v=1795849174';
-import { nowHtml } from './nowview.js?v=1795849174';
+import { watch, save, isLive, ymd, parseYmd, mondayOf, addDays, shortDate, esc, statusPill } from './store.js?v=1795917994';
+import { CHARTS, weekProgress } from './charts.js?v=1795917994';
+import { KIDS, timerResult, bedtime, applyConfig, SKIP, EXCUSED, atDate } from './routines.js?v=1795917994';
+import * as L from './lists.js?v=1795917994';
+import { owed, score, planned, fmt } from './trials.js?v=1795917994';
+import { LEVELS, WEEKLY, CHAMPION } from './bm.js?v=1795917994';
+import { askParent, setParent, changePin } from './parent.js?v=1795917994';
+import { dayFull } from './streaks.js?v=1795917994';
+import { owedItems } from './owed.js?v=1795917994';
+import { pruneList, pruneCutoff } from './prune.js?v=1795917994';
+import { testScore, testDoneOn, openSittings } from './driving.js?v=1795917994';
+import { FORMS, SITTINGS, PASS } from './driving-tests.js?v=1795917994';
+import { nowHtml } from './nowview.js?v=1795917994';
 
 const $ = (id) => document.getElementById(id);
 const IDS = ['routines', 'eli-run', 'eli-drive', 'isaiah', 'eli', 'trombone', 'zay', 'eli-trials', 'config'];
@@ -44,7 +44,10 @@ function renderTonight(today) {
     const chip = (c, v, txt) => '<button class="chip' + (c.value === v ? ' on' + (v === 'no' ? ' no' : '') : '') + '" data-tn="' + dk + '|' + t.kid + '|' + c.key + '|' + v + '" aria-pressed="' + (c.value === v) + '">' + txt + '</button>';
     return '<div class="tnkid" style="--accent:' + k.accent + '"><div class="tnkid-top"><strong>' + esc(k.name) + '</strong>' +
       (t.open && isLive('routines') ? '<button class="tbtn approve" data-allgood="' + dk + '|' + t.kid + '">All good</button>' : '<span class="rcount all">Done</span>') + '</div>' +
-      t.checks.map((c) => '<div class="tnrow"><span>' + esc(c.label) + '</span><span class="dchk-btns">' + chip(c, 'yes', 'Yes') + chip(c, 'no', 'Not today') + '</span></div>').join('') +
+      // The boy's answer (if he gave one) with Agree / Deny; then Mom or Dad's final say (Yes / Not today)
+      t.checks.map((c) => '<div class="tnrow"><span>' + esc(c.label) + (c.self ? '<small class="tn-self">Says ' + (c.self === 'yes' ? 'yes' : 'not today') + '</small>' : '<small class="tn-self">No answer from him yet</small>') + '</span>' +
+        '<span class="dchk-btns">' + (c.self && c.value !== c.self ? '<button class="tbtn approve" data-agree="' + dk + '|' + t.kid + '|' + c.key + '|' + c.self + '">Agree</button>' : '') +
+        (c.self ? '<button class="tbtn deny" data-agree="' + dk + '|' + t.kid + '|' + c.key + '|no">Deny</button>' : '') + chip(c, 'yes', 'Yes') + chip(c, 'no', 'Not today') + '</span></div>').join('') +
       t.excuses.map((x) => '<div class="tnrow"><span>Not able to: ' + esc(x.label) + '</span>' + exBtns(dk, t.kid, x.key) + '</div>').join('') +
       (t.late ? '<div class="tnrow"><span>In bed ' + t.late + ' min late</span>' + bedBtns(dk, t.kid) + '</div>' : '') +
       '</div>';
@@ -189,12 +192,20 @@ document.addEventListener('click', async (e) => {
     if (await askParent()) save('routines', 'days/' + d + '/' + kid + '/' + key, next);
     return;
   }
+  // Agree: the boy's answer becomes Mom or Dad's. Deny: not today, whatever he said. PIN either way.
+  const ag2 = e.target.closest('[data-agree]');
+  if (ag2) {
+    const [d, kid, key, val] = ag2.dataset.agree.split('|');
+    if (!isLive('routines') || !(await askParent())) return;
+    save('routines', 'days/' + d + '/' + kid + '/' + key, val === 'no' ? 'no' : true);
+    return;
+  }
   const ag = e.target.closest('[data-allgood]');
   if (ag) {
     // Decide what to fill only after the PIN, from the latest data, so a "Not today" saved meanwhile survives
     const [d, kid] = ag.dataset.allgood.split('|');
     if (!isLive('routines') || !(await askParent())) return;
-    L.allGoodKeys(ctx, kid, parseYmd(d)).forEach((k) => save('routines', 'days/' + d + '/' + kid + '/' + k, true));
+    L.allGoodKeys(ctx, kid, parseYmd(d)).forEach((k) => save('routines', 'days/' + d + '/' + kid + '/' + k, L.allGoodValue(ctx, kid, parseYmd(d), k)));
     return;
   }
   const bk = e.target.closest('[data-bank]');

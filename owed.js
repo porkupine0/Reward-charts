@@ -1,11 +1,11 @@
 // Everything the kids have earned and not received yet (Parents page and the home Parents button).
 // row(who, accent, whatHtml, when, actionHtml) and tick(chart, path, label) decide how each item looks.
-import { ymd, parseYmd, mondayOf, addDays, shortDate, esc } from './store.js?v=1795849174';
-import { CHARTS, weekProgress } from './charts.js?v=1795849174';
-import { KIDS } from './routines.js?v=1795849174';
-import * as L from './lists.js?v=1795849174';
-import { owed } from './trials.js?v=1795849174';
-import { LEVELS, WEEKLY, CHAMPION } from './bm.js?v=1795849174';
+import { ymd, parseYmd, mondayOf, addDays, shortDate, esc } from './store.js?v=1795917994';
+import { CHARTS, weekProgress } from './charts.js?v=1795917994';
+import { KIDS } from './routines.js?v=1795917994';
+import * as L from './lists.js?v=1795917994';
+import { owed } from './trials.js?v=1795917994';
+import { LEVELS, WEEKLY, CHAMPION } from './bm.js?v=1795917994';
 
 export function owedItems(D, ctx, row, tick) {
   const out = [];
@@ -16,6 +16,11 @@ export function owedItems(D, ctx, row, tick) {
     if (!ch || !ch.gameTime) return;
     const g = L.gameWeek(ctx, kidId, thisMon);
     if (g.left > 0 && !g.hold) out.push(row(k.name, k.accent, 'Game time left: ' + g.left + ' min', g.minutes + ' earned' + (g.carriedIn ? ' + ' + g.carriedIn + ' carried over' : '') + ' · ' + g.used + ' used · cash it in under Game time bank', ''));
+  });
+  // Evening checks a boy has answered that Mom or Dad hasn't agreed or denied yet (tonight's evening)
+  L.tonight(ctx, L.tonightDate(today)).forEach((t) => {
+    const n = t.checks.filter((c) => c.self && !c.value).length;
+    if (n) out.push(row(KIDS[t.kid].name, KIDS[t.kid].accent, n + ' evening check' + (n > 1 ? 's' : '') + ' to agree or deny', 'Tonight · see Tonight above', ''));
   });
   // Perfect weeks and months (last 10 weeks); Eli's and Isaiah's weeks are game time instead
   ['eli', 'trombone', 'zay'].forEach((id) => {

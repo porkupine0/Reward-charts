@@ -1,13 +1,13 @@
 // Eli's Driving page: today's lesson (video, Watched, 5 questions), past lessons' answers, and the
 // parent preview (approve or skip each lesson before Eli sees it).
-import { watch, save, isLive, ymd, parseYmd, mondayOf, esc, statusPill } from './store.js?v=1795849174';
-import { applyConfig } from './routines.js?v=1795849174';
-import { askParent } from './parent.js?v=1795849174';
-import * as L from './lists.js?v=1795849174';
-import { lessonFor, quizFor, isApproved, isSkipped, testScore, openSittings, refLabel } from './driving.js?v=1795849174';
-import { signSvg } from './signs.js?v=1795849174';
-import * as COURSE from './driving-course.js?v=1795849174';
-import { FORMS, SITTINGS, PASS } from './driving-tests.js?v=1795849174';
+import { watch, save, isLive, ymd, parseYmd, mondayOf, esc, statusPill } from './store.js?v=1795917994';
+import { applyConfig } from './routines.js?v=1795917994';
+import { askParent } from './parent.js?v=1795917994';
+import * as L from './lists.js?v=1795917994';
+import { lessonFor, quizFor, isApproved, isSkipped, testScore, openSittings, refLabel } from './driving.js?v=1795917994';
+import { signSvg } from './signs.js?v=1795917994';
+import * as COURSE from './driving-course.js?v=1795917994';
+import { FORMS, SITTINGS, PASS } from './driving-tests.js?v=1795917994';
 
 const $ = (id) => document.getElementById(id);
 const ID = 'eli-drive';

@@ -1,14 +1,14 @@
 // One place that decides what's on each kid's list for a day and whether each item is done.
 // The checklist page, the home "Today" list and the parent page all use these.
-import { ymd, addDays, mondayOf, parseYmd } from './store.js?v=1795849174';
-import { WEEKLY, afterSchool, weekend, bedtime, morning, choreItems, isDone, SKIP, EXCUSED, timerResult, atDate, STARTS, isSchoolDay, MEDS2, noSchoolTomorrow, trombone } from './routines.js?v=1795849174';
-import { SETTINGS, onSettings } from './settings.js?v=1795849174';
-import { stepShows, CADENCE_START, norm, choreSteps } from './chorelists.js?v=1795849174';
-import { rowsFor, TIED_FROM } from './charts.js?v=1795849174';
-import { LESSONS } from './driving-course.js?v=1795849174';
-import { dueOn, testDoneOn, openSittings } from './driving.js?v=1795849174';
-import * as TESTS from './driving-tests.js?v=1795849174';
-import { planFor, dayDone, planEndYmd } from './plan.js?v=1795849174';
+import { ymd, addDays, mondayOf, parseYmd } from './store.js?v=1795917994';
+import { WEEKLY, afterSchool, weekend, bedtime, morning, choreItems, isDone, SKIP, EXCUSED, timerResult, atDate, STARTS, isSchoolDay, MEDS2, noSchoolTomorrow, trombone } from './routines.js?v=1795917994';
+import { SETTINGS, onSettings } from './settings.js?v=1795917994';
+import { stepShows, CADENCE_START, norm, choreSteps } from './chorelists.js?v=1795917994';
+import { rowsFor, TIED_FROM } from './charts.js?v=1795917994';
+import { LESSONS } from './driving-course.js?v=1795917994';
+import { dueOn, testDoneOn, openSittings } from './driving.js?v=1795917994';
+import * as TESTS from './driving-tests.js?v=1795917994';
+import { planFor, dayDone, planEndYmd } from './plan.js?v=1795917994';
 
 export const dowOf = (d) => (d.getDay() + 6) % 7; // Mon = 0
 // The baseline knowledge test on a day: 'open' (not finished by the end of that day), 'today' (finished that
@@ -283,7 +283,7 @@ function derivedCellOn(chartId, rowKey, i, monday, ctx) {
     if (rowKey === 'running' && i <= 5) return eliRunDone(ctx.run, date) || c('eli').activity === EXCUSED;
     if (rowKey === 'chores') return allChores('eli');
     if (rowKey === 'school' && i <= 4) return isDone(c('eli').missing);
-    if (rowKey === 'kind' || rowKey === 'listen') return yes('eli');
+    if (rowKey === 'kind' || rowKey === 'listen' || rowKey === 'noArgue') return yes('eli');
   }
   if (chartId === 'trombone') {
     if (rowKey === 'trombone' && i >= 4) return isDone(c('rhett').trombone); // Fri, Sat, Sun: ticked on his checklist
@@ -371,15 +371,38 @@ export function readingWeek(ctx, kid, monday, upTo) {
 // ---- Weekend game time (all three boys) ----
 // End-of-day checks, set by a parent: true = yes, 'no' = not today.
 // The checks are fixed (they're chart rows); their wording comes from Settings. Rebuilt in place on changes.
-const CHECK_KEYS = { eli: ['kind', 'listen'], rhett: ['noYell', 'firstTime', 'noLies'], isaiah: ['noYell', 'firstTime', 'noLies'] };
+// The same three checks for every boy from Mon Nov 30, 2026: kind to brothers, listened the first time, did not
+// argue. Each has two answers: the boy's own (self_<key>, Yes or No, no PIN; scores nothing) and the parent's
+// (<key>, the final say). Game time, charts and the Tonight card read only the parent's answer.
+// Earlier days keep the checks they had: Eli's kind and listen; Rhett's and Isaiah's noYell, firstTime and noLies
+// (through Sun Nov 29). Eli's noArgue starts Nov 30.
+export const CHECK_FROM = '2026-11-30';
+const KIND = { key: 'kind', label: 'Treated brothers with kindness', sub: 'No hurting them, physically or with words' };
+const LISTEN = { key: 'listen', label: 'Listened the first time', sub: 'To Mom and Dad, the first time they asked' };
+const NOARGUE = { key: 'noArgue', label: 'Did not argue with Mom or Dad', sub: 'Didn’t argue back' };
+const OLD = {
+  noYell: { key: 'noYell', label: 'No yelling', sub: 'Didn’t yell or raise his voice with Mom and Dad', to: '2026-11-29' },
+  firstTime: { key: 'firstTime', label: 'Listened the first time', sub: 'To Mom and Dad, the first time they asked', to: '2026-11-29' },
+  noLies: { key: 'noLies', label: 'No lies today', sub: '', to: '2026-11-29' }
+};
+const CHECK_SET = {
+  eli: [Object.assign({}, KIND), Object.assign({}, LISTEN), Object.assign({}, NOARGUE, { from: CHECK_FROM })],
+  rhett: [Object.assign({}, KIND, { from: CHECK_FROM }), Object.assign({}, LISTEN, { from: CHECK_FROM }), Object.assign({}, NOARGUE, { from: CHECK_FROM }), OLD.noYell, OLD.firstTime, OLD.noLies],
+  isaiah: [Object.assign({}, KIND, { from: CHECK_FROM }), Object.assign({}, LISTEN, { from: CHECK_FROM }), Object.assign({}, NOARGUE, { from: CHECK_FROM }), OLD.noYell, OLD.firstTime, OLD.noLies]
+};
 export const CHECKS = { eli: [], rhett: [], isaiah: [] };
 function wordChecks() {
-  Object.entries(CHECK_KEYS).forEach(([kid, keys]) => {
+  Object.entries(CHECK_SET).forEach(([kid, list]) => {
     const w = (SETTINGS.checks || {})[kid] || {};
-    CHECKS[kid].splice(0, CHECKS[kid].length, ...keys.map((key) => ({ key, label: (w[key] || {}).label || key, sub: (w[key] || {}).sub || '' })));
+    CHECKS[kid].splice(0, CHECKS[kid].length, ...list.map((d) => ({ key: d.key, label: (w[d.key] || {}).label || d.label, sub: (w[d.key] || {}).sub != null ? w[d.key].sub : d.sub, from: d.from, to: d.to })));
   });
 }
 wordChecks();
+// The checks a boy has on a given day (by their from / to dates).
+export function checksOn(kid, date) {
+  const k = ymd(date);
+  return (CHECKS[kid] || []).filter((c) => (!c.from || k >= c.from) && (!c.to || k <= c.to));
+}
 onSettings(wordChecks);
 export const DAY_CHECKS = CHECKS.eli; // (kept for older callers)
 export const GAME = { days: [0, 1, 2, 3, 4] }; // school days earn game time (minutes per day from Settings)
@@ -393,7 +416,7 @@ export function gameDay(ctx, kid, date) {
   const left = [...progress(ctx, kid, date, ls.day).left, ...progress(ctx, kid, date, ls.bed).left].filter((i) => !i.noGame).map((i) => i.label.replace(/^Chore: /, ''));
   const c = dayChecks(ctx, kid, date);
   [...new Set(choresOwed(ctx, kid, date).map((o) => o.date.toLocaleDateString('en-US', { weekday: 'long' })))].forEach((day) => left.push('Finish ' + day + '’s chore first'));
-  (CHECKS[kid] || []).forEach((k) => { if (c[k.key] !== true) left.push(c[k.key] === 'no' ? k.label + ': not today' : k.label + ' (Mom or Dad)'); });
+  checksOn(kid, date).forEach((k) => { if (c[k.key] !== true) left.push(c[k.key] === 'no' ? k.label + ': not today' : k.label + ' (Mom or Dad)'); });
   const off = gameOffOn(kid, date), grounded = !off && groundedOn(ctx, kid, date);
   const worth = GAME.days.includes(dowOf(date)) && !off && !grounded ? gameMinOn(date) : 0;
   return { earned: !left.length, left, worth, minutes: left.length ? 0 : worth, off: off ? off.why : '', grounded };
@@ -482,7 +505,7 @@ export function tonightDate(now) {
 export function tonight(ctx, date) {
   return Object.keys(CHECKS).map((kid) => {
     const c = dayChecks(ctx, kid, date), ls = lists(ctx, kid, date);
-    const checks = CHECKS[kid].map((k) => ({ key: k.key, label: k.label, sub: k.sub, value: c[k.key] === true ? 'yes' : c[k.key] === 'no' ? 'no' : null }));
+    const checks = checksOn(kid, date).map((k) => ({ key: k.key, label: k.label, sub: k.sub, value: c[k.key] === true ? 'yes' : c[k.key] === 'no' ? 'no' : null, self: c['self_' + k.key] === true ? 'yes' : c['self_' + k.key] === 'no' ? 'no' : null }));
     const excuses = [...ls.morning, ...ls.day, ...ls.bed].filter((it) => c[it.key] === SKIP).map((it) => ({ key: it.key, label: it.label.replace(/^Chore: /, '') }));
     const r = timerResult(kid, date, c.bedTimer, c);
     return { kid, checks, excuses, late: r && r.status === 'late' && !r.denied ? r.lateBy : 0, open: checks.filter((x) => !x.value).length };
@@ -491,5 +514,10 @@ export function tonight(ctx, date) {
 // "All good": fill only the checks nobody has answered; never change a "Not today".
 export function allGoodKeys(ctx, kid, date) {
   const c = dayChecks(ctx, kid, date);
-  return (CHECKS[kid] || []).filter((k) => c[k.key] !== true && c[k.key] !== 'no').map((k) => k.key);
+  return checksOn(kid, date).filter((k) => c[k.key] !== true && c[k.key] !== 'no').map((k) => k.key);
+}
+// The answer "All good" fills an open check with: the boy's own answer if he gave one (a No stays a No), else Yes.
+export function allGoodValue(ctx, kid, date, key) {
+  const c = dayChecks(ctx, kid, date);
+  return c['self_' + key] === 'no' ? 'no' : true;
 }

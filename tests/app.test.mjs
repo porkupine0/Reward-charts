@@ -298,8 +298,9 @@ test("charts: from Nov 16 every box on every chart comes from the checklist", ()
 
 test("Rhett & Isaiah: three evening checks, game time, and their chart boxes", () => {
   const mon = d('2026-11-16'), wed = '2026-11-18';
-  assert.deepEqual(L.CHECKS.rhett.map((k) => k.key), ['noYell', 'firstTime', 'noLies']);
-  assert.deepEqual(L.CHECKS.isaiah.map((k) => k.key), ['noYell', 'firstTime', 'noLies']);
+  assert.deepEqual(L.checksOn('rhett', d(wed)).map((k) => k.key), ['noYell', 'firstTime', 'noLies'], 'before Nov 30: the old three');
+  assert.deepEqual(L.checksOn('isaiah', d(wed)).map((k) => k.key), ['noYell', 'firstTime', 'noLies']);
+  assert.deepEqual(L.checksOn('rhett', d('2026-11-30')).map((k) => k.key), ['kind', 'listen', 'noArgue'], 'from Nov 30: the standard three');
   const ctx = { routines: { days: { [wed]: { rhett: { noYell: true, firstTime: true, noLies: 'no' } } } }, run: {}, isaiah: {} };
   const g = L.gameDay(ctx, 'rhett', d(wed));
   assert.equal(g.earned, false);
@@ -449,6 +450,7 @@ test("Tonight card: which evening, the checks, and All good never overrides Not 
   assert.deepEqual(r.excuses.map((x) => x.key), ['homework']);
   assert.deepEqual(L.allGoodKeys(ctx, 'rhett', d(wed)), ['firstTime'], 'only the unanswered one');
   assert.deepEqual(L.allGoodKeys(ctx, 'isaiah', d(wed)), ['noYell', 'firstTime', 'noLies']);
+  // a boy's own answers: All good keeps his No and fills the rest with Yes; his answers score nothing
   assert.equal(L.tonight(ctx, d('2026-11-21')).find((x) => x.kid === 'isaiah').checks.length, 3, 'weekends too');
 });
 
@@ -580,13 +582,13 @@ test("game-time minutes and bedtime grace are settings, by date", () => {
 });
 
 test("evening check wording comes from Settings; the checks themselves stay fixed", () => {
-  applySettings({ checks: { rhett: { noLies: { label: 'Told the truth all day', sub: 'Even when it was hard' } } } });
-  assert.deepEqual(L.CHECKS.rhett.map((k) => k.key), ['noYell', 'firstTime', 'noLies']);
-  assert.equal(L.CHECKS.rhett[2].label, 'Told the truth all day');
-  assert.equal(L.CHECKS.isaiah[2].label, 'No lies today', 'Isaiah has his own list');
-  assert.equal(rowsFor(CHARTS.trombone, d('2026-11-16')).find((r) => r.key === 'noLies').label, 'Told the truth all day', 'the chart row uses the same words');
+  applySettings({ checks: { rhett: { kind: { label: 'Told the truth all day', sub: 'Even when it was hard' } } } });
+  assert.deepEqual(L.checksOn('rhett', d('2026-11-30')).map((k) => k.key), ['kind', 'listen', 'noArgue']);
+  assert.equal(L.checksOn('rhett', d('2026-11-30'))[0].label, 'Told the truth all day');
+  assert.equal(L.checksOn('isaiah', d('2026-11-30'))[0].label, 'Treated brothers with kindness', 'Isaiah has his own wording');
+  assert.equal(rowsFor(CHARTS.trombone, d('2026-11-30')).find((r) => r.key === 'kind').label, 'Told the truth all day', 'the chart row uses the same words');
   applySettings({});
-  assert.equal(L.CHECKS.rhett[2].label, 'No lies today');
+  assert.equal(L.checksOn('rhett', d('2026-11-30'))[0].label, 'Treated brothers with kindness');
 });
 
 test("Eli's plan runs through Feb 28; trial days match the trial schedule on every plan day", () => {

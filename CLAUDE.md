@@ -17,6 +17,9 @@ GitHub Pages, data in Firebase (`config.js`). Standing rules live here; dated hi
 - **School days come only from the calendar** (`NO_SCHOOL`, `isSchoolDay`, `noSchoolTomorrow`). A weekday off
   is like a Saturday for school things. Add next year's dates there (the list ends May 28, 2027).
   Exception (parent, Nov 25): Eli's driving lesson stays due Monday-Friday even on days off.
+- **Evening checks have two answers:** the boy's own (`self_<key>`, Yes/No, no PIN, scores nothing) and Mom or
+  Dad's (`<key>`, the final say, PIN). Game time, charts and the Tonight card read only Mom or Dad's. The three
+  standard checks (`kind`, `listen`, `noArgue`) run from Nov 30, 2026; `checksOn(kid, date)` gives the set for a day.
 - **Lost game time = grounding,** set by parents on the Parents page. Don't add `GAME_OFF` weeks in code.
 - **Chore lists** match a chore by exact name (a unit test checks built-in names against the chores, plus
   Isaiah's "Laundry" and "Clean your room (30 min)"); step ids hash the chore name + step text.

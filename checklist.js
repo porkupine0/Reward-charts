@@ -1,10 +1,10 @@
-import { watch, save, ymd, parseYmd, mondayOf, addDays, esc, statusPill, dateParam } from './store.js?v=1795849174';
-import { MEDS_GAP_MIN, isSchoolDay, noSchoolTomorrow, atDate, applyConfig, KIDS, WEEKLY, afterSchool, weekend, bedtime, notes, fmtTime, timerResult, choreItems, morning, MORNING_REWARD, rewardWhen, isDone, SKIP, EXCUSED, EXCUSABLE } from './routines.js?v=1795849174';
-import { SETTINGS } from './settings.js?v=1795849174';
-import { askParent } from './parent.js?v=1795849174';
-import * as L from './lists.js?v=1795849174';
-import { chapters, parseRef, nextRef } from './bible.js?v=1795849174';
-import { dayStreak, cheerIf } from './streaks.js?v=1795849174';
+import { watch, save, ymd, parseYmd, mondayOf, addDays, esc, statusPill, dateParam } from './store.js?v=1795917994';
+import { MEDS_GAP_MIN, isSchoolDay, noSchoolTomorrow, atDate, applyConfig, KIDS, WEEKLY, afterSchool, weekend, bedtime, notes, fmtTime, timerResult, choreItems, morning, MORNING_REWARD, rewardWhen, isDone, SKIP, EXCUSED, EXCUSABLE } from './routines.js?v=1795917994';
+import { SETTINGS } from './settings.js?v=1795917994';
+import { askParent } from './parent.js?v=1795917994';
+import * as L from './lists.js?v=1795917994';
+import { chapters, parseRef, nextRef } from './bible.js?v=1795917994';
+import { dayStreak, cheerIf } from './streaks.js?v=1795917994';
 
 const ID = 'routines';
 const $ = (id) => document.getElementById(id);
@@ -250,13 +250,18 @@ function renderOn() {
   $('bed').querySelector('.rhead').insertAdjacentHTML('afterend', timerHtml(checks));
   if (candy) $('bed').querySelector('.rhead').insertAdjacentHTML('afterend', bedTreatHtml(candy, bed, checks, dow));
   // End-of-day checks by Mom or Dad, and today's game time
-  const dchecks = L.CHECKS[kid] || [];
+  // The boy answers each check himself (Yes / No, no PIN). Mom or Dad's answer shows here and is final.
+  const dchecks = L.checksOn(kid, date);
   if (dchecks.length) {
-    const yn = (k) => '<div class="dchk"><div><strong>' + esc(k.label) + '</strong>' + (k.sub ? '<small>' + esc(k.sub) + '</small>' : '') + '</div>' +
-      '<span class="dchk-btns"><button class="chip' + (checks[k.key] === true ? ' on' : '') + '" data-daycheck="' + k.key + '|yes" aria-pressed="' + (checks[k.key] === true) + '">Yes</button>' +
-      '<button class="chip' + (checks[k.key] === 'no' ? ' on no' : '') + '" data-daycheck="' + k.key + '|no" aria-pressed="' + (checks[k.key] === 'no') + '">Not today</button></span></div>';
+    const yn = (k) => {
+      const mine = checks['self_' + k.key], v = checks[k.key], decided = v === true || v === 'no';
+      const btn = (val, txt) => '<button class="chip' + (mine === val ? (val === 'no' ? ' on no' : ' on') : '') + '" data-self="' + k.key + '|' + val + '" aria-pressed="' + (mine === val) + '"' + (decided ? ' disabled' : '') + '>' + txt + '</button>';
+      const parent = v === true ? 'Mom or Dad: yes ✓' : v === 'no' ? 'Mom or Dad: not today' : 'Waiting for Mom or Dad';
+      return '<div class="dchk"><div><strong>' + esc(k.label) + '</strong>' + (k.sub ? '<small>' + esc(k.sub) + '</small>' : '') + '<small class="dchk-parent">' + esc(parent) + '</small></div>' +
+        '<span class="dchk-btns">' + btn('yes', 'Yes') + btn('no', 'No') + '</span></div>';
+    };
     const g = L.gameDay(ctx, kid, date), school = L.GAME.days.includes(dow);
-    $('bed').insertAdjacentHTML('beforeend', '<div class="rhead dchk-head"><h2>End of day</h2><span class="rcount">Mom or Dad</span></div>' +
+    $('bed').insertAdjacentHTML('beforeend', '<div class="rhead dchk-head"><h2>End of day</h2><span class="rcount">Your answer, then Mom or Dad</span></div>' +
       dchecks.map(yn).join('') +
       (school && g.grounded ? '<p class="gt-today"><b>Grounded from electronics today: no game time earned.</b></p>' : school && g.off ? '<p class="gt-today"><b>' + esc(g.off) + '</b></p>' : school ? '<p class="gt-today">' + (g.earned ? '<b>+' + g.worth + ' min of weekend game time earned today ✓</b>' : '<b>For today’s ' + g.worth + ' min of game time, ' + esc(L.leftSummary(g.left)).replace(': ', ':</b> ')) + '</p>' : ''));
   }
@@ -562,14 +567,15 @@ document.addEventListener('click', (e) => {
   if (a === 'approve') askParent().then((ok) => { if (ok) save(ID, path, EXCUSED); });
 }, true);
 
-// End-of-day checks: parents only
+// The boy's own answer to an evening check (Yes / No, tap again to clear). No PIN: it scores nothing; Mom or
+// Dad's answer, which is locked in once given, is the one that counts.
 document.addEventListener('click', (e) => {
-  const b = e.target.closest('[data-daycheck]');
-  if (!b) return;
+  const b = e.target.closest('[data-self]');
+  if (!b || b.disabled) return;
   e.stopPropagation();
-  const [k, a] = b.dataset.daycheck.split('|'), path = 'days/' + ymd(date) + '/' + kid + '/' + k;
-  const cur = dayChecks()[k], v = a === 'yes' ? (cur === true ? null : true) : (cur === 'no' ? null : 'no');
-  askParent().then((ok) => { if (ok) save(ID, path, v); });
+  const [k, v] = b.dataset.self.split('|'), path = 'days/' + ymd(date) + '/' + kid + '/self_' + k;
+  const cur = dayChecks()['self_' + k];
+  save(ID, path, cur === v || (v === 'yes' && cur === true) || (v === 'no' && cur === 'no') ? null : (v === 'yes' ? true : 'no'));
 }, true);
 
 // Not able to complete: the kid marks it, a parent approves (PIN) or the kid undoes it.

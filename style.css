@@ -764,3 +764,10 @@ input[type="time"], .field input, select { background: var(--surface); color: va
 body.locked .pagelock { display: block; }
 body.locked main.wrap > :not(nav):not(.pagelock) { display: none !important; }
 
+.dchk-parent { color: var(--muted); font-weight: 700; margin-top: 2px; }
+.tn-self { display: block; color: var(--muted); font-weight: 700; }
+.dchk-parent { display: block; color: var(--muted); font-weight: 700; margin-top: 6px; }
+.dchk-btns .chip:disabled { opacity: .5; cursor: not-allowed; }
+.tnrow { flex-wrap: wrap; }
+.tnrow > span:first-child { flex: 1 1 60%; min-width: 0; }
+.tnrow .dchk-btns { flex: 1 1 100%; justify-content: flex-start; flex-wrap: wrap; gap: 6px; }

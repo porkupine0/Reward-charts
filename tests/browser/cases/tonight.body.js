@@ -18,8 +18,8 @@
   const wedOn = await p.$$eval('button.cell[data-day="2"]', (els) => els.filter((e) => ['noYell', 'firstTime', 'noLies'].includes(e.dataset.row)).map((e) => e.getAttribute('aria-pressed')));
   check(wedOn.length === 3 && wedOn.every((x) => x === 'true'), "Rhett's chart: Wednesday's three check boxes filled " + wedOn);
   await visit('checklist.html?kid=rhett', 'tonight-rhett-check');
-  const yes = await p.$$eval('[data-daycheck$="|yes"]', (els) => els.map((e) => e.getAttribute('aria-pressed')));
-  check(yes.length === 3 && yes.every((x) => x === 'true'), 'checklist End of day agrees ' + yes);
+  const yes = await p.$$eval('.dchk-parent', (els) => els.map((e) => e.textContent));
+  check(yes.length === 3 && yes.every((x) => /Mom or Dad: yes/.test(x)), 'checklist End of day shows Mom or Dad answers ' + yes);
   // stepper: back past Monday
   await visit('parents.html', 'tonight-step');
   await tap('#tnprev'); await tap('#tnprev');
