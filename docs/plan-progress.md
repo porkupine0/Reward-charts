@@ -109,7 +109,7 @@ not done; one item can span nights. The rows above stay as a record.
 | 3 | Unit 3 rework (4 lessons + pin) | Dec 7 | done Nov 26 (pinned) |
 | 4 | Unit 4 rework (4 lessons + pin) | Dec 14 | done Nov 27 (pinned) |
 | 5 | Form C | about Dec 18 | done Nov 29 (pinned) |
-| 6 | Unit 5 build | Dec 21 | [ ] |
+| 6 | Unit 5 build | Dec 21 (about Jan 4 at Eli's real pace) | in progress: fact plan Nov 30 |
 | 7 | Unit 6 build; Form D | Dec 28 / about Jan 1 | [ ] |
 | 8 | Units 7-8 | Jan 4 / Jan 11 | [ ] |
 | 9 | Units 9-10, final week; Forms E-F | Jan 18 - Feb | [ ] |
@@ -129,6 +129,16 @@ The parent extended the nightly run (Nov 24) through Fri Jan 15, 2027 (the night
 
 ## How to write a driving unit (for the weekly check-ins)
 
+**Added Nov 30 (lessons of units 2-4 and Forms B-C):**
+- 5-7 questions per lesson; the DOT practice stems' topics first; intermediate/advanced days at least half situations, not recall.
+- No yes/no stems (the right answer ends up the lone "No"); ask what/when/where. Number choices in rising order.
+- Every `why` paraphrases that question's own quote; nothing the page doesn't say.
+- Search the manual for the IDEA of each wrong choice (synonyms: hill, glare, main road, "match speed" all bit us).
+- Read the four choices as a set: same opening form; no lone "No"/"Wait"/colon; no pair that cancels out.
+- Draft as a data file in the repo; the script prints ranks, positions, fillers and lone answers before it writes;
+  write the whole unit (and its review lesson) in one edit.
+- Blind check: the reviewer gets questions only; send the key after its answers; it writes a table, saved to
+  docs/reviews/. Then one fresh recheck of the fixes, then pin (PINNED_LESSONS).
 **Added Nov 22:** at most 7 questions per lesson (3 go in its daily quiz, 4 in its unit test; a test enforces it for units 5+); a fact the permit test asks goes in the first 7. Unit tests also take up to 4 never-asked questions from earlier units (BACKLOG in driving.js) to drain units 2-4's extras.
 **Added Nov 21 (cold review):** wrong choices are a neighbouring number or the rule for the other situation,
 never filler ("Honk…", absurd, or padded to hide the answer's length). Run `node scripts/guess-report.mjs`: each
@@ -249,3 +259,4 @@ in a lesson; a fact the DOT test asks gets a `core` flag (once that lands). The 
 - Nov 29 (nightly): Form C written from the Nov 28 plan and pinned (sitting p2 after w4d5; browser case drive-form-c). Fresh blind check with the key withheld until the answers came back: 25/25. Fixed: '.02' (the under-21 OWI limit, also true) replaced, number choices put in rising order (the right one was the odd one out), a lone reason clause, two explanations. Fresh recheck clean. Ranks 7/7/8/3, positions 8/5/5/7. Next: queue item 6 (unit 5 build, Eli reaches it Dec 21).
 - Nov 29 (parent): Eli has finished two driving lessons (lessons 1-2) as of Sun Nov 29. On the Mon-Fri schedule from Nov 23 he'd have done lessons 1-4 and the Unit 1 test, so he is about 3 lessons behind (likely lessons 3-5 waiting for approval, or Thanksgiving days). Dates in the work queue are now about a week of slack for Eli; keep the order.
 - Nov 29 (parent, correction): two or three lessons (lessons 1-2, possibly 3). About 2-3 lessons behind the Mon-Fri schedule.
+- Nov 30 (nightly): unit 5 groundwork: videos all up; recipe updated with the Nov 22-29 lessons (Added Nov 30); fact plan per day with pages and traps in docs/driving-unit5-plan.md (pp.40/43/48 read on the pictures; the stopping-distance figure too). Writing the unit (all four lessons + w5d5 in one edit), blind check and pin: next night. Eli has done 2-3 lessons, so he reaches unit 5 around Jan 4, not Dec 21.
