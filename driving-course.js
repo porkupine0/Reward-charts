@@ -424,7 +424,7 @@ export const LESSONS = [
         'Driving too fast causes many crashes, but driving too slowly can also cause one; keep with the flow of traffic.', 42, 'driving too slow may also cause a crash.'),
       q('w5d1q4', 'With no other limit posted, how fast may you drive on a rural interstate highway?', ['55 mph', '60 mph', '65 mph', '70 mph'], 3,
         'The general limit on rural interstate highways is 70 mph.', 42, '70 mph on rural interstate highways'),
-      q('w5d1q5', 'Compared with a car at 30 mph, how far does a car at 60 mph travel before it stops?', ['The same distance', 'Twice as far, if it brakes hard', 'Three times as far', 'Five times as far'], 2,
+      q('w5d1q5', 'Compared with a car at 30 mph, how far does a car at 60 mph travel before it stops?', ['Exactly the same distance', 'Twice as far', 'Three times as far', 'Five times as far'], 2,
         'A vehicle at 60 mph travels 3 times farther than one at 30 mph before stopping.', 42, 'a vehicle traveling 60 mph will travel 3 times further than a vehicle traveling 30 mph before coming to a stop.'),
       q('w5d1q6', 'With no speed limit posted, how fast may a vehicle pulling a trailer go?', ['35 mph', '45 mph', '55 mph', '60 mph'], 1,
         'Any vehicle pulling another vehicle has a general limit of 45 mph.', 42, '45 mph for any vehicle pulling another vehicle')
@@ -462,8 +462,8 @@ export const LESSONS = [
         'Signal even when you see no one: someone may be in your blind spot.', 43, 'Signal even when you do not see anyone else around.'),
       q('w5d3q2', 'You’ll turn into a driveway just past a side street. When should you signal?', ['Before the side street, to warn early', 'A full block before both', 'After you pass the side street', 'Once you’ve started to turn'], 2,
         'If streets or driveways come before your turn, wait until you’ve passed them to signal.', 43, 'wait until you have passed them to signal.'),
-      q('w5d3q3', 'As you make a turn, where should your car go?', ['Neither cut the corner nor swing wide', 'Swing wide to make more room', 'Cut the corner to save time', 'Drift into the next lane, then back'], 0,
-        'Cutting corners and swinging wide both make a crash more likely.', 43, 'Do not cut corners, and do not swing wide on your turns.'),
+      q('w5d3q3', 'What does the manual say about swinging wide on a turn?', ['It makes a crash more likely', 'It gives you more room to turn', 'It’s fine for right turns', 'It’s fine if no one is behind you'], 0,
+        'Cutting corners and swinging wide on turns both make a crash more likely.', 43, 'Do not cut corners, and do not swing wide on your turns.'),
       q('w5d3q4', 'You’ve finished a turn. What should you check?', ['That your high beams are on', 'That your turn signal is off', 'That the car behind has passed', 'That your hazard lights are on'], 1,
         'Make sure the turn signal is off after the turn.', 43, 'Ensure the turn signal is off after the turn.'),
       q('w5d3q5', 'When may you turn left at a red light?', ['Any time, after a full stop', 'From any left-turn lane', 'From a two-way street onto a one-way street', 'From a one-way street onto another one-way street'], 3,
@@ -481,7 +481,7 @@ export const LESSONS = [
     questions: [
       q('w5d4q1', 'Stopping distance is made up of:', ['Braking distance alone', 'Reaction distance plus braking distance', 'Following distance plus braking distance', 'Your speed times two'], 1,
         'The manual’s chart adds the distance you travel while reacting to the distance you travel while braking.', 40, 'REACTION DISTANCE + BRAKING DISTANCE = STOPPING DISTANCE'),
-      q('w5d4q2', 'You’re about to slow down where the driver behind won’t expect it. What can you do?', ['Turn on your hazard lights', 'Wave out the window', 'Flash your headlights', 'Tap the brake pedal three or four times'], 3,
+      q('w5d4q2', 'You’re about to slow down where the driver behind won’t expect it. What can you do?', ['Turn on your hazard lights for a few seconds', 'Wave your arm out the window', 'Flash your headlights twice', 'Tap the brake pedal three or four times'], 3,
         'Tapping the brake pedal three or four times quickly lets those behind you know you’re about to slow down.', 41, 'tap your brake pedal three or four times quickly.'),
       q('w5d4q3', 'You brake hard on a loose gravel road. What can happen?', ['The car can skid', 'The car stops sooner than on pavement', 'Nothing; gravel grips well', 'The brakes stop working'], 0,
         'Gravel, snow and ice, even dry pavement, can make the car skid if you brake too hard.', 40, 'may cause your vehicle to skid if the brakes are applied too hard.'),
@@ -489,7 +489,7 @@ export const LESSONS = [
         'The safest and easiest way to judge a safe following distance is the Three-Four Second Rule.', 48, 'is to use the “Three-Four Second Rule”'),
       q('w5d4q5', 'Why should you avoid slowing down suddenly in traffic?', ['It can cause a crash', 'It wears out your tires faster', 'It turns off the brake lights', 'It isn’t allowed below 25 mph'], 0,
         'Slowing suddenly can cause a crash.', 48, 'Slowing suddenly can cause a crash.'),
-      q('w5d4q6', 'By the manual’s chart, about how far does it take to stop from 20 mph?', ['About 25 feet', 'About 44 feet', 'About 69 feet', 'About 123 feet'], 2,
+      q('w5d4q6', 'By the manual’s chart, what is the total stopping distance from 20 mph?', ['About 25 feet', 'About 44 feet', 'About 69 feet', 'About 123 feet'], 2,
         'At 20 mph the chart shows 44 feet of reaction distance plus 25 feet of braking: 69 feet.', 40, '44ft + 25ft = 69ft')
     ]
   },
