@@ -34,7 +34,7 @@ stopping distance". Forms A-C ask 25/50/60 mph, the 40 mph minimum, 100/300 feet
 - Don't signal too early when there are streets or driveways between you and your turn; wait until you pass them
   (p.43).
 - Make sure the signal is off after the turn (p.43).
-- Left on red is allowed only from a one-way street onto another one-way street (p.43).
+- Left on red: from the left lane of a one-way street onto another one-way street, after a full stop (p.43, under "Turns on red, after a stop").
 - U-turns only where not prohibited and safe; three-point turns are risky: go to the nearest intersection (p.43).
 
 ## Day 4: Braking, stopping distance, tailgating (pp. 40, 41, 48; DOT stems 35, 57, 66)

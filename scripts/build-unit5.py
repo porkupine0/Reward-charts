@@ -1,3 +1,4 @@
+# FIRST DRAFT ONLY: unit 5 was fixed and pinned in driving-course.js on Dec 1, 2026. Do not rerun --write.
 #!/usr/bin/env python3
 # Unit 5 (speed, stopping and turning): the lessons' data, written into driving-course.js in one edit.
 # Facts: docs/driving-unit5-plan.md (read on the manual's page pictures). Run: python3 scripts/build-unit5.py [--write]

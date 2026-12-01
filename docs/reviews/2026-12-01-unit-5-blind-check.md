@@ -35,3 +35,16 @@ All 24 course answers match my blind answers. Every explanation and key point is
 | w5d2q6 | Supported, but on p.60 the text from two columns is mixed together. The curves bullet sits between the wet-road bullets and the FOG heading; from the order it reads as a wet-road bullet. Worth a check against the printed page. | p.60: "Be more cautious and slow down on curves and when approaching intersections." |
 
 Checked and supported: w5d4q4 at p.48, "The safest and easiest way to judge a safe following distance is to use the 'Three-Four Second Rule'". w5d4q5 at p.48, "Slowing suddenly can cause a crash." w5d3q1 at p.43, the blind-spot reason. w5d2q1 at p.40, "cause the vehicle to slide".
+
+
+## Recheck of the five changed questions (fresh agent, Dec 1)
+
+| id | reviewer | course | problem |
+|---|---|---|---|
+| w5d4q6 | C | C | none (p.40 chart: 44 ft + 25 ft = 69 ft) |
+| w5d1q5 | C | C | none (p.42: 60 mph travels 3 times farther than 30 mph) |
+| w5d3q3 | A | A | borderline: p.57 says truck drivers sometimes swing wide. Fixed: the stem now says "on your turns" |
+| w5d4q2 | D | D | none (p.41: tap the brake pedal three or four times) |
+| w5d3q5 | D | D | none. Minor: the explanation left out the full stop. Fixed: p.43 puts it under "Turns on red, after a stop" |
+
+Both edits were checked against the manual text, and then unit 5 was pinned.
