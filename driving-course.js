@@ -462,12 +462,12 @@ export const LESSONS = [
         'Signal even when you see no one: someone may be in your blind spot.', 43, 'Signal even when you do not see anyone else around.'),
       q('w5d3q2', 'You’ll turn into a driveway just past a side street. When should you signal?', ['Before the side street, to warn early', 'A full block before both', 'After you pass the side street', 'Once you’ve started to turn'], 2,
         'If streets or driveways come before your turn, wait until you’ve passed them to signal.', 43, 'wait until you have passed them to signal.'),
-      q('w5d3q3', 'What does the manual say about swinging wide on a turn?', ['It makes a crash more likely', 'It gives you more room to turn', 'It’s fine for right turns', 'It’s fine if no one is behind you'], 0,
+      q('w5d3q3', 'What does the manual say about swinging wide on your turns?', ['It makes a crash more likely', 'It gives you more room to turn', 'It’s fine for right turns', 'It’s fine if no one is behind you'], 0,
         'Cutting corners and swinging wide on turns both make a crash more likely.', 43, 'Do not cut corners, and do not swing wide on your turns.'),
       q('w5d3q4', 'You’ve finished a turn. What should you check?', ['That your high beams are on', 'That your turn signal is off', 'That the car behind has passed', 'That your hazard lights are on'], 1,
         'Make sure the turn signal is off after the turn.', 43, 'Ensure the turn signal is off after the turn.'),
       q('w5d3q5', 'When may you turn left at a red light?', ['Any time, after a full stop', 'From any left-turn lane', 'From a two-way street onto a one-way street', 'From a one-way street onto another one-way street'], 3,
-        'A left on red is allowed only from the left lane of a one-way street onto another one-way street.', 43, 'You may also make a left turn at a red light if you are turning from the left lane of a one-way street onto another one-way street.'),
+        'After a complete stop, yielding to all other traffic, you may turn left on red from the left lane of a one-way street onto another one-way street.', 43, 'You may also make a left turn at a red light if you are turning from the left lane of a one-way street onto another one-way street.'),
       q('w5d3q6', 'You need to turn around on a narrow street. What does the manual suggest?', ['Make a three-point turn right where you are', 'Make a U-turn wherever you are', 'Drive on to the nearest intersection', 'Back up to the last corner'], 2,
         'Three-point turns are generally not safe; it’s better to go on to the nearest intersection.', 43, 'It is better to proceed to the nearest intersection.')
     ]

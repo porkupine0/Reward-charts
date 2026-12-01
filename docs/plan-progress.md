@@ -109,7 +109,7 @@ not done; one item can span nights. The rows above stay as a record.
 | 3 | Unit 3 rework (4 lessons + pin) | Dec 7 | done Nov 26 (pinned) |
 | 4 | Unit 4 rework (4 lessons + pin) | Dec 14 | done Nov 27 (pinned) |
 | 5 | Form C | about Dec 18 | done Nov 29 (pinned) |
-| 6 | Unit 5 build | Dec 21 (about Jan 4 at Eli's real pace) | in progress: fact plan Nov 30 |
+| 6 | Unit 5 build | Dec 21 (about Jan 4 at Eli's real pace) | done Dec 1 (pinned w5d1-w5d4; blind check 24/24 keys, recheck of the 5 changed questions clean) |
 | 7 | Unit 6 build; Form D | Dec 28 / about Jan 1 | [ ] |
 | 8 | Units 7-8 | Jan 4 / Jan 11 | [ ] |
 | 9 | Units 9-10, final week; Forms E-F | Jan 18 - Feb | [ ] |
@@ -260,3 +260,4 @@ in a lesson; a fact the DOT test asks gets a `core` flag (once that lands). The 
 - Nov 29 (parent): Eli has finished two driving lessons (lessons 1-2) as of Sun Nov 29. On the Mon-Fri schedule from Nov 23 he'd have done lessons 1-4 and the Unit 1 test, so he is about 3 lessons behind (likely lessons 3-5 waiting for approval, or Thanksgiving days). Dates in the work queue are now about a week of slack for Eli; keep the order.
 - Nov 29 (parent, correction): two or three lessons (lessons 1-2, possibly 3). About 2-3 lessons behind the Mon-Fri schedule.
 - Nov 30 (nightly): unit 5 groundwork: videos all up; recipe updated with the Nov 22-29 lessons (Added Nov 30); fact plan per day with pages and traps in docs/driving-unit5-plan.md (pp.40/43/48 read on the pictures; the stopping-distance figure too). Writing the unit (all four lessons + w5d5 in one edit), blind check and pin: next night. Eli has done 2-3 lessons, so he reaches unit 5 around Jan 4, not Dec 21.
+- Dec 1 (nightly): unit 5 written (w5d1 speed, w5d2 steering and curves, w5d3 turning and signaling, w5d4 braking and stopping distance, 6 questions each, w5d5 unit test). Ranks [6,8,5,5], no lone answers. Fresh blind check: 24/24 keys; fixed 5 questions (a chart-number stem, a speed-ratio choice set, swing-wide wording, the brake-tap choices, the left-on-red explanation; the stem now says "your turns" so the p.57 truck line doesn't half-support a choice). One fresh recheck: clean. Pinned. Parent to approve w5 in the preview when it comes up. Review: docs/reviews/2026-12-01-unit-5-blind-check.md.
