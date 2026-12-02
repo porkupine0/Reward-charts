@@ -1,6 +1,6 @@
-import { watch, save, ymd, parseYmd, mondayOf, addDays, esc, statusPill, dateParam } from './store.js?v=1796194756';
-import { planFor, ZONES, LAPS, TERMS, ROUTINES, dayDone, trialOn } from './plan.js?v=1796194756';
-import { saveTrial, fmt as tfmt, score, nextMilestone, mphFor } from './trials.js?v=1796194756';
+import { watch, save, ymd, parseYmd, mondayOf, addDays, esc, statusPill, dateParam } from './store.js?v=1796194856';
+import { planFor, ZONES, LAPS, TERMS, ROUTINES, dayDone, trialOn } from './plan.js?v=1796194856';
+import { saveTrial, fmt as tfmt, score, nextMilestone, mphFor } from './trials.js?v=1796194856';
 
 const ID = 'eli-run';
 const $ = (id) => document.getElementById(id);

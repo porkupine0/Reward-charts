@@ -1,3 +1,4 @@
+# FIRST DRAFT ONLY: unit 6 was fixed and pinned in driving-course.js on Dec 2, 2026. Do not rerun --write.
 #!/usr/bin/env python3
 # Unit 6 (highways and passing): the lessons' data, written into driving-course.js in one edit (Dec 2, 2026).
 # Facts read on the manual's page pictures (pp. 45, 46, 51, 56) and its text (pp. 8, 9, 16, 42).

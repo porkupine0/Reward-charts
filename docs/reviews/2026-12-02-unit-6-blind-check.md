@@ -16,3 +16,10 @@ A fresh sub-agent answered all 24 questions from the manual without the keys, th
 | w6d4q5 | "100 feet" borrows the figure's other rules | Kept: a fair trap |
 
 The fixed questions (w6d1q1, w6d1q2, w6d1q6, w6d2q1, w6d3q1, w6d4q3) go to one fresh recheck before the pin.
+
+## Recheck of the six fixed questions (fresh agent)
+All six keys agreed; no explanation went beyond its page. It found three answers you could spot from their form:
+w6d2q1 was the only choice with "when clear" (now "Back in your original lane"); w6d3q1 was the longest and the only one
+with two actions (now "Slow down and move far to the right", with wrong choices of the same length); w6d4q3 was the
+only choice that didn't pass (a second non-passing wrong choice was added: "Move up close so you're ready to pass").
+These are choice-wording changes only; the keys didn't change. Then unit 6 was pinned.

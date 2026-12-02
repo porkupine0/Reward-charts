@@ -524,7 +524,7 @@ export const LESSONS = [
     videos: [{ yt: 'vLVMW8KnfBE', title: 'MnDOT | Zipper Merge Instructional PSA', channel: 'Minnesota Department of Transportation (MnDOT)', len: '3:01',
       iowa: 'This is Minnesota’s video. Iowa’s manual doesn’t describe the zipper merge; it does say traffic must yield when merging, so take turns and let cars in.' }],
     questions: [
-      q('w6d2q1', 'You’ve just passed a slower car on an interstate with two lanes your way. Where should you drive now?', ['Stay in the left lane to your exit', 'Back in your original lane, when clear', 'In the lane with fewer cars', 'In the left lane, since you’re faster'], 1,
+      q('w6d2q1', 'You’ve just passed a slower car on an interstate with two lanes your way. Where should you drive now?', ['Stay left until your exit', 'Back in your original lane', 'In the lane with fewer cars', 'In the left lane, since you’re faster'], 1,
         'When you see the front of the car you passed in your mirror and you’re well clear, signal and move back to your original lane.', 45, 'When you see the front of the passed car in the rearview mirror and your vehicle is well clear, signal intent, gently and slowly move back to the original lane'),
       q('w6d2q2', 'Lots of cars are coming in from the ramps on a three-lane interstate. Which lane does the manual say is best?', ['The right lane', 'The left lane', 'The lane moving fastest', 'The center lane'], 3,
         'With three or more lanes, stay right or center except to pass; with a lot of entering traffic, the center lane is best.', 16, 'If there is a lot of entering traffic, it’s best to use the center lane.'),
@@ -546,7 +546,7 @@ export const LESSONS = [
     videos: [{ yt: 'jUmB7aQ3S10', title: '5 Tips for Safer Driving on 2-Lane Highways', channel: 'Smart Drive Test', len: '9:32',
       iowa: 'Iowa’s manual: on narrow gravel roads, slow down and keep as far right as is safe; before a hilltop or curve, slow down and move right. (This channel may not be from the US: listen for km/h or rules that differ.)' }],
     questions: [
-      q('w6d3q1', 'On a gravel road with no lane lines, a car is coming toward you. What should you do?', ['Move to the center so it can see you', 'Speed up to get past its dust cloud', 'Move as far right as is safe, and slow down', 'Stop in your lane until it has gone by'], 2,
+      q('w6d3q1', 'On a gravel road with no lane lines, a car is coming toward you. What should you do?', ['Move to the center so it sees you', 'Speed up to get past its dust cloud', 'Slow down and move far to the right', 'Stop in your lane until it has gone by'], 2,
         'Gravel roads are narrow with no lane markings: slow down, go carefully, and move as far right as is safe.', 56, 'Slow down and proceed with caution, moving as far to the right as safe to do so.'),
       q('w6d3q2', 'You’re nearing the top of a hill on a narrow rural road. What should you do before the crest?', ['Slow down and move to the right', 'Speed up so you clear it quickly', 'Move to the center to see over it', 'Keep your speed and your lane position'], 0,
         'Before the crest of a hill or a curve, slow down, move to the right, and watch for oncoming vehicles.', 56, 'Before reaching the crest of a hill or before entering a curve, slow down, move to the right side of the road and watch for oncoming vehicles.'),
@@ -572,7 +572,7 @@ export const LESSONS = [
         'First check the passing lane ahead for plenty of space; then check your mirrors and blind spots.', 45, 'Check the passing lane ahead to make sure there’s plenty of space before you try to pass.'),
       q('w6d4q2', 'You’ve checked the lane ahead, your mirrors and your blind spots. What comes next?', ['Pull out, then signal when you’re beside it', 'Flash your headlights, then pull out', 'Signal, then speed up as needed', 'Wait for the driver to wave you by'], 2,
         'Signal that you’re passing and speed up as needed.', 45, 'Signal intent to pass and accelerate as needed.'),
-      q('w6d4q3', 'A broken yellow line lets you pass, but you’re nearing the top of a hill behind a slow truck. What do you do?', ['Pass now, since the yellow line is broken', 'Stay behind it while you near the hilltop', 'Speed up and pass before you reach the top', 'Pass now if no headlights are showing'], 1,
+      q('w6d4q3', 'A broken yellow line lets you pass, but you’re nearing the top of a hill behind a slow truck. What do you do?', ['Pass now, since the yellow line is broken', 'Stay behind it while you near the hilltop', 'Speed up and pass before you reach the top', 'Move up close so you’re ready to pass'], 1,
         'Passing is illegal when you’re approaching the top of a hill.', 46, 'Do not pass when approaching the top of a hill.'),
       q('w6d4q4', 'A railroad crossing is coming up. How close to it may you pass another vehicle?', ['No closer than 25 feet', 'No closer than 50 feet', 'No closer than 100 feet', 'No closer than 300 feet'], 2,
         'Don’t pass within 100 feet of a railroad crossing; the same goes for intersections and signed narrow bridges.', 46, 'Do not pass within 100 feet of a railroad crossing.'),
