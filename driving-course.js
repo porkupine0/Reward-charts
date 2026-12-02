@@ -682,16 +682,16 @@ export const LESSONS = [
     videos: [{ yt: 'Q33u7SSAPbk', title: 'Ryan\'s Brain - How to Drive Near Trains', channel: 'Operation Lifesaver', len: '10:53' }],
     questions: [
       q('w8d1q1', 'You’re coming up to a railroad crossing. What does the manual say to do with your windows and music?', ['Windows up, music off', 'Windows up, music low', 'Windows down, music low', 'Windows down, music off'], 3,
-        'As you approach tracks, cut distractions: put your windows down and turn off your music, so you can hear a train.', 12, 'put your windows down, and turn off your music'),
+        'As you approach tracks, cut distractions: put your windows down and turn off your music.', 12, 'put your windows down, and turn off your music'),
       q('w8d1q2', 'Traffic is backed up past a crossing, and the only space left ahead is on the tracks. What do you do?', ['Wait before the tracks until there’s room', 'Pull onto the tracks if the gates are up', 'Pull up to the far rail and wait there', 'Stop on the tracks only if no train shows'], 0,
         'Never stop your vehicle on the railroad tracks: trains can’t stop quickly. Wait until you can clear them.', 12, 'never stop your vehicle on the railroad tracks'),
       q('w8d1q3', 'The gates are down at a crossing, but you can’t see a train either way. What do you do?', ['Go around the gates if it looks clear', 'Stay stopped until the gates go up', 'Cross slowly if no bell is ringing', 'Honk twice, then cross with care'], 1,
         'Gates down mean a train is coming. Don’t cross when the lights flash, and never go around the gate.', 12, 'Do not cross when lights are flashing or try to go around the gate'),
       q('w8d1q4', 'A crossing’s signal doesn’t seem to be working. Where do you find a number to call?', ['On the back of the white crossbuck post', 'On the yellow warning sign up the road', 'On the blue and white sign at the crossing', 'Painted on the road in front of the tracks'], 2,
         'Call the number on the blue and white Emergency Notification System (ENS) sign and give the crossing ID number.', 12, 'blue and white Emergency Notification System (ENS)'),
-      q('w8d1q5', 'Your car is stuck at a crossing that has no sign with a number on it. Who do you call?', ['Call 911', 'Call the railroad’s office', 'Call a tow company', 'Call your insurance'], 0,
+      q('w8d1q5', 'Your car is stuck on the tracks, and no emergency number is posted at the crossing. Who do you call?', ['Call 911', 'Call a parent first', 'Call a tow company', 'Call your insurance'], 0,
         'If there is no sign, call 911.', 12, 'If there is no sign, call 911'),
-      q('w8d1q6', 'Two sets of tracks cross the road, and a train has just passed on the near one. What should you keep in mind?', ['Trains never run both ways at once', 'The gates stay up for a second train', 'Only one train uses a crossing at a time', 'Another train may be on the other track'], 3,
+      q('w8d1q6', 'Two sets of tracks cross the road, and a train has just passed on the near one. What should you keep in mind?', ['A second train would sound its horn first', 'The gates may stay up for a second train', 'Only one train may use a crossing at a time', 'Another train may be on the other track'], 3,
         'Multiple tracks may mean multiple trains. Make sure you can see clearly down the tracks both ways before you go.', 12, 'Multiple tracks may mean multiple trains')
     ]
   },
@@ -701,20 +701,20 @@ export const LESSONS = [
       k('Follow a flagger’s instructions.', 14, 'Follow their instructions'),
       k('In a work zone, leave more following distance; fines may double.', 14, 'fines may double')],
     videos: [{ yt: '6aOHMHipXXk', title: 'Just Drive - Work Zone Smart', channel: 'Pennsylvania Department of Transportation', len: '7:32',
-      iowa: 'This video is from Pennsylvania. Iowa’s manual says the same things: slow down for the conditions, obey the signs and flaggers, leave more following distance, give driving your full attention, and fines may double in work zones.' }],
+      iowa: 'This video is from Pennsylvania. Iowa’s manual says the same things: adjust your speed to the conditions, obey the signs and flaggers, leave more following distance, give driving your full attention, and fines may double in work zones.' }],
     questions: [
       q('w8d2q1', 'A worker with a STOP/SLOW paddle is directing traffic in a work zone. What do you do?', ['Wait for a police officer instead', 'Follow the worker’s instructions', 'Go on if no one is working nearby', 'Follow the car ahead of you'], 1,
         'People with stop/slow paddles help control traffic in work zones: follow their instructions.', 14, 'Follow their instructions'),
-      q('w8d2q2', 'How can you tell a flagger in a work zone?', ['A dark blue uniform with a badge', 'A white hard hat and a red shirt', 'A bright yellow-green or orange vest', 'A black jacket with a white stripe'], 2,
+      q('w8d2q2', 'How can you tell a flagger in a work zone?', ['Dark blue uniforms with a badge', 'White hard hats and red shirts', 'Bright yellow-green or orange clothing', 'A black jacket with a white stripe'], 2,
         'Flaggers should be wearing fluorescent yellow-green or orange vests, shirts or jackets.', 14, 'fluorescent yellow green or orange vests'),
-      q('w8d2q3', 'Besides STOP/SLOW paddles, what may a flagger sometimes use?', ['Flashlights', 'Whistles', 'Hand bells', 'Red flags'], 3,
+      q('w8d2q3', 'Besides STOP/SLOW paddles, what may a flagger sometimes use?', ['Flashlights', 'Whistles', 'White gloves', 'Red flags'], 3,
         'Flaggers normally use stop/slow signs; red flags may be used occasionally.', 14, 'Red flags may be used occasionally'),
       q('w8d2q4', 'What shape are most work zone signs?', ['Diamond', 'Octagon', 'Circle', 'Triangle'], 0,
         'Most signs in work areas are diamond-shaped; a few are rectangles. Orange is their color.', 14, 'Most signs in work areas are diamond-shaped'),
       q('w8d2q5', 'You’re following a car through a work zone. What should you do with your following distance?', ['Make it longer than usual', 'Keep it the same as usual', 'Close it up so no one cuts in', 'Shorten it to keep traffic moving'], 0,
         'To keep road workers safe: adjust your speed, obey signs and flaggers, increase following distance, and give driving your full attention.', 14, 'INCREASE FOLLOWING DISTANCE'),
       q('w8d2q6', 'Orange drums and cones line the lanes in a work zone. What are they for?', ['Marking where workers may park', 'Showing where you may pass', 'Guiding drivers safely through it', 'Holding up the work zone signs'], 2,
-        'Barricades, panels, drums, cones and tubular markers warn drivers of danger and guide them safely through the work zone.', 14, 'to guide drivers safely through the work zone')
+        'Barricades, panels, drums, cones and tubular markers alert drivers to unusual or dangerous conditions and guide them safely through the work zone.', 14, 'to guide drivers safely through the work zone')
     ]
   },
   {
@@ -730,9 +730,9 @@ export const LESSONS = [
         'Mirrors and backup cameras don’t give a full view and can be misleading in depth perception: turn your head too.', 43, 'can be misleading in depth perception'),
       q('w8d3q2', 'You’re about to back out of a driveway. How should you sit to see behind you?', ['Facing forward, using the mirrors', 'Turned, looking over your right shoulder', 'Turned, looking over your left shoulder', 'Leaning out of the open driver’s side window'], 1,
         'Shift your hips, put your right arm over the seat back, hold the top of the wheel with your left hand, and look over your right shoulder through the rear window.', 43, 'look over your right shoulder through the rear window'),
-      q('w8d3q3', 'You’re turned around to back up. Where does your left hand go?', ['At the bottom of the steering wheel', 'On the gear shift, ready to brake', 'Resting in your lap, off the wheel', 'At the top of the steering wheel'], 3,
+      q('w8d3q3', 'When you back up the way the manual describes, where does your left hand go?', ['At the bottom of the steering wheel', 'On the gear shift, ready to brake', 'Resting in your lap, off the wheel', 'At the top of the steering wheel'], 3,
         'Grasp the top of the steering wheel with your left hand while you look back over your right shoulder.', 43, 'grasp the top of the steering wheel with your left hand'),
-      q('w8d3q4', 'When should you check behind the car and in its blind spots?', ['Only before you shift to reverse', 'Only once the car starts rolling', 'Before and while you back up', 'Once you’re halfway out'], 2,
+      q('w8d3q4', 'When should you check behind the car and in its blind spots?', ['Only before you shift to reverse', 'When the car starts rolling', 'Before and while you back up', 'Once you’re halfway out'], 2,
         'Check all areas behind the vehicle and in its blind spots before and while backing up.', 43, 'prior to and while backing up'),
       q('w8d3q5', 'How should you use the gas pedal while backing up?', ['Firmly, to get clear of traffic', 'Gently, and only when you need to', 'Steadily, the whole way back', 'In short, quick bursts of gas'], 1,
         'Release the brake, then use the accelerator gently, and only when necessary, to keep your speed slow.', 43, 'use the accelerator gently, and only when necessary'),
@@ -750,16 +750,16 @@ export const LESSONS = [
     questions: [
       q('w8d4q1', 'You’ve parked on a busy street. What should you do before you open your door?', ['Turn your hazards on', 'Honk to warn others', 'Check for traffic', 'Signal to the left'], 2,
         'Check traffic before you open the door, and get out on the curb side if necessary.', 21, 'Check traffic before you open the door'),
-      q('w8d4q2', 'The curb in front of a store is painted yellow. May you park there?', ['No, it usually marks a no-parking zone', 'No, unless your hazard lights are on', 'Yes, but only for up to 15 minutes at a time', 'Yes, if someone stays in the car'], 0,
+      q('w8d4q2', 'The curb in front of a store is painted yellow. May you park there?', ['No, it marks a no-parking zone', 'No, unless your hazard lights are on', 'Yes, but only for up to 15 minutes at a time', 'Yes, if someone stays in the car'], 0,
         'No-parking zones are usually marked with signs, yellow painted curbs, or pavement markings.', 21, 'yellow painted curbs'),
       q('w8d4q3', 'Where does the manual say you may NOT park?', ['In a marked space on a city street', 'In a store’s parking lot', 'Along a curb on a quiet street', 'On a bridge outside city limits'], 3,
         'Don’t park on any bridge outside city limits or in highway tunnels.', 21, 'On any bridge outside city limits'),
-      q('w8d4q4', 'Every space on the street is full. May you park alongside a car that’s already parked?', ['Yes, if your hazard lights are on', 'No, double parking isn’t allowed', 'Yes, for less than five minutes', 'No, unless it’s a one-way street'], 1,
+      q('w8d4q4', 'Every space on the street is full. May you park alongside a car that’s already parked?', ['Yes, if your hazard lights are on', 'No, not even for a minute or two', 'Yes, for less than five minutes', 'No, unless it’s a one-way street'], 1,
         'Don’t park alongside another stopped or parked car (double parking).', 21, 'parked car (double parking)'),
       q('w8d4q5', 'You park on a street near a stop sign. How far from the sign must you be, at least?', ['5 feet', '10 feet', '15 feet', '20 feet'], 1,
         'Don’t park closer than 10 feet from a stop sign.', 21, 'Closer than 10 feet from a stop sign'),
-      q('w8d4q6', 'You’ve parked by the curb on a busy street. Which side should you get out on, if you can?', ['The street side', 'The driver’s side', 'The curb side', 'Either side'], 2,
-        'Get out of the vehicle on the curb side if necessary, away from traffic.', 21, 'Get out of the vehicle on the curb side if necessary')
+      q('w8d4q6', 'You’ve parked on the right side of a busy city street. If you need to, which side should you get out on?', ['The street side', 'The driver’s side', 'The curb side', 'Either side'], 2,
+        'Get out of the vehicle on the curb side if necessary.', 21, 'Get out of the vehicle on the curb side if necessary')
     ]
   },
   { id: 'w8d5', title: 'Unit 8 test', review: true, videos: [], questions: [] }
