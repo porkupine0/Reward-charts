@@ -87,7 +87,7 @@ A nightly check-in fires about 12:47 am Central into this session. Each night: r
 | Sat Nov 28 | Unit 9 (night, weather, rural Iowa) | [x] Dec 2 |
 | Sun Nov 29 | Unit 10 (the driver and the car) | [x] Dec 2 |
 | Mon Nov 30 | Final week: checkCourse allows the two no-video days; Iowa DOT practice-test score entry (Parents page); end-of-course state; a test walking a simulated Eli through all 55 days | [ ] |
-| Tue Dec 1 | Forms E and F (Form E pinned Dec 2; Form F NEXT: build from docs/driving-form-f-plan.md) | [ ] |
+| Tue Dec 1 | Forms E and F (Form E pinned Dec 2; Form F pinned Dec 3) | [ ] |
 | Wed Dec 2 | Review: content, coverage, compliance | [ ] |
 | Thu Dec 3 | Review: skill levels (beginner / intermediate / advanced) and gaps on the finished course. Per skill: quizzed / only mentioned / can't be taught by an app (report that group; don't build for it). Benchmarks: manual sections, the 68 DOT practice stems (docs/iowa/dot-practice-stems.txt; question text only), Iowa's driver-ed topic list (FETCH it, starting with iowadot.gov driver-education pages) | [ ] |
 | Fri Dec 4 | Review: bugs, UI, missing features (trace docs/requirements.md), whole-app regression | [ ] |
@@ -112,7 +112,7 @@ not done; one item can span nights. The rows above stay as a record.
 | 6 | Unit 5 build | Dec 21 (about Jan 4 at Eli's real pace) | done Dec 1 (pinned w5d1-w5d4; blind check 24/24 keys, recheck of the 5 changed questions clean) |
 | 7 | Unit 6 build; Form D | Dec 28 / about Jan 1 (about Jan 11 at Eli's pace) | done Dec 2 (unit 6 pinned, blind check 24/24; Form D pinned, blind check 25/25, opens after the Unit 6 test) |
 | 8 | Units 7-8 | Jan 4 / Jan 11 (about Jan 18 / Jan 25 at Eli's pace) | done Dec 2 (unit 7 pinned, blind check 24/24; unit 8 pinned in the evening, blind check 24/24, recheck of 13 changed questions 13/13) |
-| 9 | Units 9-10, final week; Forms E-F | Jan 18 - Feb | partly done: Form E pinned Dec 2 (blind check 25/25, recheck 6/6); unit 9 pinned Dec 2 (blind check 23/23, recheck 6/6); unit 10 pinned Dec 2 (blind check 27/27, recheck 9/9); next: Form F (plan: docs/driving-form-f-plan.md), then the final week |
+| 9 | Units 9-10, final week; Forms E-F | Jan 18 - Feb | partly done: Form E pinned Dec 2 (blind check 25/25, recheck 6/6); unit 9 pinned Dec 2 (blind check 23/23, recheck 6/6); unit 10 pinned Dec 2 (blind check 27/27, recheck 9/9); Form F pinned Dec 3 (blind check 25/25, recheck 9/9); next: the final week (see the Work queue's remaining rows) |
 | R | Reviews: each unit gets its fresh blind check when built; the whole-course reviews (skill levels, gaps, bugs/UI, independent review, triage, fixes) run once units 5-10 are built. They don't shrink. | | [ ] |
 
 Doesn't fit by Dec 14: items 1-4 do (about 6-7 nights); 5-9 and the whole-course reviews need about 25 more nights.
@@ -276,6 +276,7 @@ in a lesson; a fact the DOT test asks gets a `core` flag (once that lands). The 
 - Dec 2 (evening, same run): Form E (Progress test 4, opens after the Unit 8 test) written and pinned. Its 25 questions share no fact or answer value with Form D. They include 8 number questions and four drawn signs. Blind check: 25/25 keys. Fixed: tE08 (two-lane highway), tE10 (now "Must you stop?"), the lone water and hedge tells in tE23 and tE24, one explanation and two quotes. Recheck: 6/6, then two choice-wording fixes. Review: docs/reviews/2026-12-02-form-e-blind-check.md. Reservations updated: Form F must swap its 180-day item.
 - Dec 2 (evening, same run): unit 9 was written and pinned. It has four lessons and 23 questions; plan: docs/driving-unit9-plan.md.
 - Dec 2 (evening, same run): unit 10 written and pinned: w10d1 phones and distractions (p.36), w10d2 alcohol and drugs (p.37), w10d3 drowsy driving, seat belts and permit rules (pp.35, 37-38, the saved Iowa DOT permit and license pages), w10d4 the car, breakdowns and traffic stops (pp.24-25, 62, 64); 27 questions; plan: docs/driving-unit10-plan.md. Blind check 27/27 keys; fixes to quotes that left out the deciding words, key points and notes that drifted from the DOT wording, and nine choice sets; recheck 9/9, two more choice sets fixed (docs/reviews/2026-12-02-unit-10-blind-check.md). Form F's reservations swap both 180-day items; Form F fact plan: docs/driving-form-f-plan.md (not built).
+- Dec 3 (early, same run): Form F (Progress test 5, opens after the Unit 10 test; sitting p5) written and pinned from docs/driving-form-f-plan.md: 25 questions, no Form E fact or answer value, 9 number questions, four drawn signs (yield, circle, slow-moving vehicle, pentagon). Blind check 25/25 keys; fixed nine choice sets and two quotes; recheck 9/9, one more choice set fixed (docs/reviews/2026-12-03-form-f-blind-check.md). Browser case drive-form-f. The parent said yes to opening it after the Unit 10 test.
   - w9d1 night driving (p.56; dust low beams, p.55).
   - w9d2 rain, floods and tornadoes (p.60).
   - w9d3 ice, snow and snowplows (p.61).
