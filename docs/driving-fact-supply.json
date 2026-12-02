@@ -224,7 +224,10 @@
  {
   "src": "p.35",
   "topic": "Railroad crossings and work zones",
-  "used": [],
+  "used": [
+   "w10d3q3",
+   "w10d3q4"
+  ],
   "text": "a child under six years old must be secured in a child restraint system (a safety seat or booster seat, not a seat belt)."
  },
  {
@@ -248,28 +251,38 @@
  {
   "src": "p.36",
   "topic": "Highways, weather and road types",
-  "used": [],
+  "used": [
+   "w10d1q6"
+  ],
   "text": "if you drive distracted and cause the death of another person, you could face more than $1,000 in fines, have your license suspended, and depending on the circumstances, be charged with vehicular homicide."
  },
  {
   "src": "p.37",
   "topic": "Alcohol and phones",
   "used": [
-   "tC14"
+   "tC14",
+   "w10d2q1",
+   "w10d2 key 1",
+   "w10d3q1"
   ],
   "text": "oper ating while intoxic ated (owi) the official name for the offense of drunk driving is \"operating while intoxicated\" and is defined as having a blood alcohol concentration (bac) of .08 or higher or operating with any amount of controlled substance in your system."
  },
  {
   "src": "p.37",
   "topic": "Permit and license rules",
-  "used": [],
+  "used": [
+   "w10d2q2",
+   "w10d2q3",
+   "w10d2 key 2"
+  ],
   "text": "even if you are not convicted of an owi offense in criminal court, your driving privileges will still be revoked for a minimum of 180 days if you operate while intoxicated."
  },
  {
   "src": "p.37",
   "topic": "Alcohol and phones",
   "used": [
-   "tA14"
+   "tA14",
+   "w10d2q3"
   ],
   "text": "implied consent to testing with a bac of .02 or more."
  },
@@ -277,21 +290,28 @@
   "src": "p.37",
   "topic": "Alcohol and phones",
   "used": [
-   "tA14"
+   "tA14",
+   "w10d2q2",
+   "w10d2q3",
+   "w10d2 key 2"
   ],
   "text": "an underage driver will have their driving privileges revoked for a minimum of 60 days and for a minimum of 180 days if the bac is .08 or more."
  },
  {
   "src": "p.37",
   "topic": "Alcohol and phones",
-  "used": [],
+  "used": [
+   "w10d2q6",
+   "w10d3 key 1"
+  ],
   "text": "the violation of this law is punishable as a simple misdemeanor with up to a $200 fine for each driver and passenger in the vehicle. 3.9 drowsy driving drowsy driving is just as dangerous as drunk driving."
  },
  {
   "src": "p.37",
   "topic": "Highways, weather and road types",
   "used": [
-   "tD14"
+   "tD14",
+   "w10d2 key 3"
   ],
   "text": "the consequences for refusing a breathalyzer test are more severe than failing a test, with an automatic one year revocation of your license and a minimum $1,250 fine."
  },
@@ -299,7 +319,8 @@
   "src": "p.37",
   "topic": "Alcohol and phones",
   "used": [
-   "tC14"
+   "tC14",
+   "w10d3q1"
   ],
   "text": "an underage driver is considered to be operating while intoxicated being awake for 18 hours straight is as impairing as a blood alcohol concentration (bac) of 0.08 percent, which is legally drunk and leaves you at equal risk for a crash."
  },
@@ -564,13 +585,17 @@
  {
   "src": "permit",
   "topic": "Other",
-  "used": [],
+  "used": [
+   "w10d3q6"
+  ],
   "text": "an immediate family member at least 21 years of age."
  },
  {
   "src": "permit",
   "topic": "Other",
-  "used": [],
+  "used": [
+   "w10d3 key 4"
+  ],
   "text": "a person at least 25 years of age with written permission from your parent, guardian, or custodian."
  },
  {

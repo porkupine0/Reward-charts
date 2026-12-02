@@ -63,7 +63,7 @@ Topic in brackets. Quotes are the manual's words (the quote test checks them whe
 
 **Form E** (BUILT Dec 2 with a different list: two reserved facts repeated Form D values, so the list was rebuilt. Form E's real numbers: school bus amber lights 20 mph on a two-lane highway (p.20), passing a stopped bus up to 180 days (p.20), business district 20 mph, primary roads 60 mph, rural interstate 70 mph (p.42), dirty headlights 50 percent (p.24), passing: 200 feet in the rearview mirror (p.25), motorcycle 3 to 4 seconds (p.58). Other facts: stop sign octagon, crossbuck, warning diamond, orange work sign, solid yellow, yellow X lane signal, sidewalk, siren direction unknown, median, rail-car stripes, clearing the tracks, primary offense, green arrow, shoulder passing, turning lane, hydroplaning tracks, dust clouds. Form F must not reuse any fact or value above: Form F item 1 below (180 days) repeats tE11's value, so swap it.)
 
-**Form F** (provisional until built)
+**Form F** (superseded Dec 2 by docs/driving-form-f-plan.md: use that list)
 1. p.37 [Alcohol] 'an automatic one year revocation of your license and a minimum $1,250 fine' (swapped Dec 2: the 180-day OWI fact repeated tE11's value, and unit 10 now quizzes it as w10d2q2. Unit 10 also quizzes p.37's 60 days, $200 and 18 hours; the test-refusal numbers are only in a w10d2 key point)
 2. p.49 [Speed] 'whenever visibility is 500 feet or less' (Form A fact)
 3. p.43 [Speed] 'signal at least 100 feet before a turn' (Forms A and B fact)
