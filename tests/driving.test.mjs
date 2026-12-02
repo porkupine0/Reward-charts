@@ -428,6 +428,13 @@ test('no lone-answer tells in new units and forms', async () => {
 });
 
 // Form C (progress test 2, opens after unit 4) is final as of Nov 29, 2026: written, blind-checked, pinned.
+// Form E (progress test 4, opens after unit 8) is final as of Dec 2, 2026: written, blind-checked, pinned.
+test('Form E (progress test 4) is unchanged', async () => {
+  const { createHash } = await import('node:crypto');
+  const { FORMS } = await import('../driving-tests.js?v=' + V);
+  assert.equal(createHash('sha256').update(JSON.stringify(FORMS.E)).digest('hex'), '19e5f09386937ab56df8e8024b1a25b6c45a603b368e37a14d7f9d93fb6ddf82');
+});
+
 test('Form D (progress test 3) is unchanged', async () => {
   const { createHash } = await import('node:crypto');
   const { FORMS } = await import('../driving-tests.js?v=' + V);

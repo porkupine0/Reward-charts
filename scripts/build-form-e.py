@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# FIRST DRAFT ONLY: Form E was fixed and pinned on Dec 2, 2026 (driving-tests.js). Do not rerun --write.
 # Form E (progress test 4, after the Unit 8 test): 25 questions written into driving-tests.js in one edit (Dec 2, 2026).
 # Facts: none from Form D (consecutive forms; checked against fact-supply's `used` list); Forms A-C facts may return
 # with new stems. 8 number questions. Read on the page pictures or checked as one-column text: pp. 6-7, 11-12, 15-16,
@@ -24,11 +25,11 @@ Q = [
   'A steady yellow X means the lane’s use is changing: move out of it as soon as it’s safe.', 15, 'you should move out of it as soon as it is safe to do so', ''),
  ('tE07', RW, 'You’re pulling out of a parking lot across a sidewalk, and someone is walking along it. Who goes first?', 'The person walking', ['You, since you’re moving', 'Whoever gets there first', 'You, once you signal'],
   'Drivers crossing a sidewalk or leaving a driveway, alley or parking lot must yield to pedestrians.', 19, 'must yield to pedestrians', ''),
- ('tE08', BUS, 'A school bus coming toward you starts flashing its amber lights. What is the fastest you may go?', '20 mph', ['15 mph', '25 mph', '30 mph'],
+ ('tE08', BUS, 'On a two-lane highway, a school bus coming toward you starts flashing its amber lights. What is the fastest you may go?', '20 mph', ['15 mph', '25 mph', '30 mph'],
   'When a bus coming toward you flashes amber lights, slow to no more than 20 mph and be ready to stop.', 20, 'slow your vehicle to no more than 20 mph', 'num', [20, 15, 25, 30]),
  ('tE09', BUS, 'You hear a siren but can’t tell which way the ambulance is coming from. What do you do?', 'Pull over to the right edge', ['Keep going until you see it', 'Stop in your lane right away', 'Pull over to the left edge'],
-  'Pull over to the right edge when you see or hear an emergency vehicle coming from any direction.', 19, 'when you see or hear an emergency vehicle approaching from any direction', ''),
- ('tE10', BUS, 'You’re on a highway split by a median. A fire truck with its siren on is coming the other way, across the median. What do you do?', 'Keep driving with care', ['Pull over to the right and stop', 'Stop in your lane until it passes', 'Pull onto the left shoulder'],
+  'Pull over to the right edge when you see or hear an emergency vehicle coming from any direction.', 19, 'Pull over to the right edge of the road, or as near to the right as possible, when you see or hear an emergency vehicle approaching from any direction', ''),
+ ('tE10', BUS, 'You’re on a highway split by a median. A fire truck with its siren on is coming the other way, across the median. Must you stop?', 'No, not when it’s on the other side', ['Yes, pull over to the right and stop', 'Yes, but only if it’s an ambulance', 'No, but you must slow to 20 mph'],
   'On a street or highway separated by a median, you don’t have to stop for an emergency vehicle on the other side.', 19, 'and the emergency vehicle is on the other side, you do not have to stop.', ''),
  ('tE11', BUS, 'Illegally passing a stopped school bus can get your license suspended for up to:', '180 days', ['30 days', '90 days', 'Two years'],
   'Violating the school bus law may get your license suspended for up to 180 days.', 20, 'license being suspended for up to 180 days', 'num', [180, 30, 90, 730]),
@@ -37,7 +38,7 @@ Q = [
  ('tE13', RR, 'Before you start across railroad tracks, what must you be sure of?', 'That you can fully clear the tracks', ['That the gates have started to go up', 'That no bell has rung for at least a minute', 'That the car ahead has stopped moving'],
   'Before crossing, be sure you can completely clear the tracks; trains are wider than the tracks.', 12, 'be sure you can completely clear the tracks', ''),
  ('tE14', AL, 'Distracted driving is a “primary” offense in Iowa. What does that mean?', 'An officer can pull you over for it', ['It only adds to another ticket', 'A first offense gets a warning', 'It counts only if you cause a crash'],
-  'A primary offense means an officer can pull you over for that violation alone.', 36, 'meaning an officer can pull you over for a violation', ''),
+  'A primary offense means an officer can pull you over for that violation.', 36, 'meaning an officer can pull you over for a violation', ''),
  ('tE15', SP, 'With no sign posted, what is the speed limit in a business district?', '20 mph', ['15 mph', '25 mph', '30 mph'],
   'Unposted, a business district is 20 mph (residential and school districts are 25).', 42, '20 mph in any business district', 'num', [20, 15, 25, 30]),
  ('tE16', SP, 'You’re on a primary highway, and no speed limit is posted. What is the limit?', '60 mph', ['50 mph', '55 mph', '65 mph'],
@@ -54,10 +55,10 @@ Q = [
   'You must be able to see at least 200 feet behind you in your rearview mirror.', 25, 'You must be able to see at least 200 feet behind you', 'num', [200, 50, 100, 1000]),
  ('tE22', HW, 'With no sign posted, what is the speed limit on a rural interstate?', '70 mph', ['55 mph', '60 mph', '65 mph'],
   'Unposted, rural interstate highways are 70 mph; a lower limit may be set.', 42, '70 mph on rural interstate highways', 'num', [70, 55, 60, 65]),
- ('tE23', HW, 'Which of these warns you that your car could hydroplane?', 'The car ahead leaves no tracks in the water', ['Your wipers start to leave streaks on the glass', 'The pavement looks dull and dry, not shiny', 'Your tires start to squeal as you go into turns'],
+ ('tE23', HW, 'Which of these warns you that your car could hydroplane?', 'The car ahead leaves no tracks in the water', ['Rain beads up and rolls off your windshield', 'The pavement looks dull and dry, not shiny', 'Your tires start to squeal as you go into turns'],
   'Deep water, reflections on the pavement, or a car ahead that leaves no tracks on the water mean you could hydroplane: slow down.', 60, 'if the car ahead leaves no tracks on the water', ''),
- ('tE24', HW, 'You near an uncontrolled intersection on a gravel road and see no dust cloud. What should you assume?', 'A car may still be coming', ['The crossing road is clear', 'Any car coming would stop', 'You have the right of way'],
-  'You can’t always rely on dust clouds to tell whether crossing vehicles are coming: slow down and be ready to stop.', 55, 'rely on dust clouds to determine if crossing vehicles are approaching', ''),
+ ('tE24', HW, 'You near an uncontrolled intersection on a gravel road and see no dust cloud. What should you assume?', 'A car may still be coming', ['The crossing road is likely clear', 'Any car that comes may stop for you', 'You have the right of way'],
+  'You can’t always rely on dust clouds to tell whether crossing vehicles are coming: slow down and be ready to stop.', 55, 'you can’t always rely on dust clouds to determine if crossing vehicles are approaching', ''),
  ('tE25', HW, 'You’re behind a motorcycle on a dry road. What following distance should you leave, at least?', '3 to 4 seconds', ['1 to 2 seconds', '2 to 3 seconds', '10 to 12 seconds'],
   'Behind a motorcycle, allow at least a 3-4 second following distance.', 58, 'allow at least a 3-4 second following distance', 'num', [3, 1, 2, 10]),
 ]

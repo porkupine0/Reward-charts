@@ -61,16 +61,7 @@ Topic in brackets. Quotes are the manual's words (the quote test checks them whe
 8. p.24 [Speed] 'at least one red light on the back of the vehicle, and it should be visible for at least 500 feet'
 9. p.63 [Highways] 'Failure to do so within 72 hours'
 
-**Form E** (provisional until built)
-1. p.42 [Speed] '50 mph on unsurfaced secondary roads from sunset until sunrise'
-2. p.42 [Speed] '45 mph for any vehicle pulling another vehicle'
-3. p.37 [Alcohol] 'Being awake for 18 hours straight' (the figure caption; drowsy driving compared with BAC .08: a stretch for this topic, swap for the open-container '$200 fine' if a reviewer objects)
-4. p.40 [Speed] stopping distance (Figure 4.1; quote chosen at build; NOT yet image-checked)
-5. p.42 [Speed] '25 mph in a residential district or school district' (Form A fact)
-6. p.12 [Railroad] 'leave at least 15 feet between the front and rear of your vehicle and the nearest rail' (Form A fact)
-7. p.24 [Speed] 'Dirt on the lenses can cut the light's effectiveness by 50 percent'
-8. p.20 [School buses] 'you must slow your vehicle to no more than 20 mph' (Form A fact)
-9. p.46 [Speed] 'Do not pass within 100 feet of a railroad crossing' (Form B fact; NOT yet image-checked)
+**Form E** (BUILT Dec 2 with a different list: two reserved facts repeated Form D values, so the list was rebuilt. Form E's real numbers: school bus amber lights 20 mph on a two-lane highway (p.20), passing a stopped bus up to 180 days (p.20), business district 20 mph, primary roads 60 mph, rural interstate 70 mph (p.42), dirty headlights 50 percent (p.24), passing: 200 feet in the rearview mirror (p.25), motorcycle 3 to 4 seconds (p.58). Other facts: stop sign octagon, crossbuck, warning diamond, orange work sign, solid yellow, yellow X lane signal, sidewalk, siren direction unknown, median, rail-car stripes, clearing the tracks, primary offense, green arrow, shoulder passing, turning lane, hydroplaning tracks, dust clouds. Form F must not reuse any fact or value above: Form F item 1 below (180 days) repeats tE11's value, so swap it.)
 
 **Form F** (provisional until built)
 1. p.37 [Alcohol] 'revoked for a minimum of 180 days if you operate while intoxicated'

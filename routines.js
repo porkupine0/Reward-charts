@@ -1,6 +1,6 @@
-import { SETTINGS, applySettings, toMin, atDate } from './settings.js?v=1796250888';
-import { choreSteps } from './chorelists.js?v=1796250888';
-import { ALL as BIBLE_ALL } from './bible.js?v=1796250888';
+import { SETTINGS, applySettings, toMin, atDate } from './settings.js?v=1796251231';
+import { choreSteps } from './chorelists.js?v=1796251231';
+import { ALL as BIBLE_ALL } from './bible.js?v=1796251231';
 // After-school + bedtime routines for each kid. dow: 0 = Mon … 6 = Sun.
 export const KIDS = {
   eli: { name: 'Eli', accent: '#C2501C', chart: 'eli' },

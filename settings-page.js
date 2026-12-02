@@ -1,10 +1,10 @@
 // Settings page: edit chores, shower nights, lights out, reward lists and prize levels.
-import { watch, save, statusPill, esc, isLive } from './store.js?v=1796250888';
-import { SETTINGS, DEFAULTS, LIMITS, applySettings, snapshotToSave } from './settings.js?v=1796250888';
-import { KIDS } from './routines.js?v=1796250888';
-import { LEVELS } from './trials.js?v=1796250888';
-import { listsToSave, norm, MAX_STEPS } from './chorelists.js?v=1796250888';
-import { askParent } from './parent.js?v=1796250888';
+import { watch, save, statusPill, esc, isLive } from './store.js?v=1796251231';
+import { SETTINGS, DEFAULTS, LIMITS, applySettings, snapshotToSave } from './settings.js?v=1796251231';
+import { KIDS } from './routines.js?v=1796251231';
+import { LEVELS } from './trials.js?v=1796251231';
+import { listsToSave, norm, MAX_STEPS } from './chorelists.js?v=1796251231';
+import { askParent } from './parent.js?v=1796251231';
 
 const $ = (id) => document.getElementById(id);
 const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
