@@ -22,3 +22,12 @@ without the keys. Then it got the keys, key points and Iowa notes. **Keys: 27/27
 | w10d3q2, w10d3q7 quotes | Minor: no symptoms in the quote; the permit line sits under "What Can't I Do" | Kept: the explanation says what to do, and the line can't be quoted with its heading |
 
 The keys didn't change. The nine changed questions, all key points and all notes go to one fresh recheck before the pin.
+
+## Recheck of the changed questions (fresh agent)
+All nine keys agreed, and every explanation, quote, key point and video note is supported by its page. Two
+choice sets were still weak:
+- w10d1q6: the wrong choices were too mild next to a death. They are now "Operating while intoxicated",
+  "Reckless driving only" and "Failure to yield".
+- w10d2q6: "The driver alone" and "The driver, but not passengers" meant the same thing. The second is now "Whoever owns the car".
+
+These change wording only; the keys didn't change. Then unit 10 was pinned.

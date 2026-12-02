@@ -879,7 +879,7 @@ export const LESSONS = [
         'Before writing, sending or reading a text, bring the vehicle to a complete stop off the traveled part of the roadway.', 36, 'the vehicle must be brought to a complete stop off the traveled portion of the roadway'),
       q('w10d1q5', 'You’re 15 and driving with a permit. Your phone rings. May you answer it?', ['Yes, if you put it on speaker', 'No, not unless stopped off the road', 'Yes, with an adult in the car', 'No, unless it’s a parent who is calling'], 1,
         'Drivers under 18 with an instruction permit can’t make or receive calls while driving unless stopped off the traveled part of the roadway.', 36, 'are prohibited from making and receiving calls and talking on the phone while driving unless their vehicle is at a complete stop off the traveled portion of the roadway'),
-      q('w10d1q6', 'A driver who was texting causes a crash, and someone dies. What could the driver be charged with?', ['Operating while intoxicated', 'A simple traffic ticket', 'Vehicular homicide', 'Nothing beyond the fine'], 2,
+      q('w10d1q6', 'A driver who was texting causes a crash, and someone dies. What could the driver be charged with?', ['Operating while intoxicated', 'Reckless driving only', 'Vehicular homicide', 'Failure to yield'], 2,
         'If you drive distracted and cause a death, you could face more than $1,000 in fines, a suspended license, and, depending on the circumstances, a vehicular homicide charge.', 36, 'If you drive distracted and cause the death of another person, you could face more than $1,000 in fines, have your license suspended, and depending on the circumstances, be charged with vehicular homicide')
     ]
   },
@@ -903,7 +903,7 @@ export const LESSONS = [
         'Offenders under 18 can’t get a temporary restricted license while their license is revoked for OWI.', 37, 'Offenders under age 18 are not eligible for a temporary restricted license'),
       q('w10d2q5', 'Does refusing a breath test keep you from being convicted of OWI?', ['Yes, without a test there’s no proof', 'Yes, if you’re under 21', 'No, you can still be convicted', 'No, but the fine is smaller'], 2,
         'Refusing a breath test doesn’t guarantee you won’t be convicted of OWI, and refusing is punished more than failing.', 37, 'Refusing a breathalyzer test does not guarantee that you won’t be convicted of an OWI'),
-      q('w10d2q6', 'A passenger has an open can of beer in the car. Who can be fined?', ['The driver alone', 'The driver, but not passengers', 'No one, if the driver is sober', 'Each driver and passenger'], 3,
+      q('w10d2q6', 'A passenger has an open can of beer in the car. Who can be fined?', ['The driver alone', 'Whoever owns the car', 'No one, if the driver is sober', 'Each driver and passenger'], 3,
         'Carrying an open container is a simple misdemeanor with up to a $200 fine for each driver and passenger in the vehicle.', 37, 'up to a $200 fine for each driver and passenger in the vehicle'),
       q('w10d2q7', 'By holding an Iowa driver’s license, what have you agreed to?', ['A sobriety test when police ask', 'A yearly vision test', 'A search of your phone', 'A drug test at the DMV'], 0,
         'Holding an Iowa license means you agree to a field sobriety test when law enforcement asks (implied consent).', 37, 'consent to a field sobriety test upon demand by law enforcement')
