@@ -1,3 +1,4 @@
+# FIRST DRAFT ONLY: unit 9 was fixed and pinned on Dec 2, 2026 (driving-course.js). Do not rerun --write.
 #!/usr/bin/env python3
 # Unit 9 (night, weather, rural Iowa): the lessons' data, written into driving-course.js in one edit (Dec 2, 2026).
 # Facts read on the manual's page pictures (pp. 55-57, 60-61). Plan: docs/driving-unit9-plan.md.
