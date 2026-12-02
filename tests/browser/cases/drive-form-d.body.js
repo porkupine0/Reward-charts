@@ -18,3 +18,6 @@
   const start = await p.$('[data-tstart="p3"]');
   if (start) { await start.click(); await p.waitForTimeout(200); }
   check((await p.$$('#tests .dq')).length === 25 && (await p.$$('#tests .dq svg')).length >= 4, 'Form D: 25 questions, its four sign shapes drawn');
+  await p.setViewportSize({ width: 375, height: 800 }); await p.waitForTimeout(150);
+  const first = await p.$('#tests .dq'); if (first) await first.screenshot({ path: OUT + 'form-d-signs.png' });
+  await p.screenshot({ path: OUT + 'form-d-started.png', fullPage: true });

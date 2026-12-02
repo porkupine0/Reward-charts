@@ -14,3 +14,11 @@ A fresh sub-agent answered all 24 questions from the manual without the keys, th
 | w7d2q3, w7d3q1 | The explanations leave out a few listed vehicles, or say "no-zone" (same paragraph on p.57) | Kept |
 
 The changed questions (w7d3q4, w7d3q6, w7d4q2, w7d4q5) go to one fresh recheck, together with Form D's new tD22.
+
+## Recheck (fresh agent, with Form D's tD22)
+All keys agreed; every explanation was on its page; nothing could be spotted from its form. Pinned.
+
+## Sign-off note
+Two pinned wrong choices opened with "Honk" (w7d2q4, w7d3q5): the recipe bans that filler, and p.49's horn list
+partly supports it ("a driver who is not paying attention or who may have trouble seeing you"). Reworded in place
+("Speed up to get past it quickly", "Go around it on the left side"); keys unchanged; pin recomputed.

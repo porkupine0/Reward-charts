@@ -129,6 +129,15 @@ The parent extended the nightly run (Nov 24) through Fri Jan 15, 2027 (the night
 
 ## How to write a driving unit (for the weekly check-ins)
 
+**Added Dec 2 (units 6-7, Form D):**
+- Don't ask a fact the manual gives two ways (slippery roads: five or six seconds on p.60, six or more on p.41).
+- Describe sign pictures to reviewers with `signLabel` (signs.js), never by meaning ("a yield sign" gives it away).
+- Edit pinned or written questions with exact-string replacements only; a regex ran past a lesson's end on Dec 2.
+- Keep the keys out of the reviewer's folder; send them in a follow-up message after its answers.
+- To record for the whole-course review: key points and Iowa notes were never in a reviewer's packet; w6d2's only
+  video (MnDOT zipper merge, 3 min) covers none of its questions, and its note's "take turns and let cars in" isn't
+  the manual's; docs/driving-videos.json and the syllabus table still show unit 6's old day topics and videos.
+
 **Added Nov 30 (lessons of units 2-4 and Forms B-C):**
 - 5-7 questions per lesson; the DOT practice stems' topics first; intermediate/advanced days at least half situations, not recall.
 - No yes/no stems (the right answer ends up the lone "No"); ask what/when/where. Number choices in rising order.
