@@ -22,10 +22,15 @@ the key points and the Iowa video notes (the first build to send those; the reci
 The 13 changed questions go to one fresh recheck before the pin.
 
 ## Recheck of the 13 changed questions (fresh agent)
-All 13 keys agreed; no explanation went past its page. It found answers you could still spot from their form, all
+All 13 of its answers matched the keys (compared by me; this reviewer wasn't sent the explanations, which the first reviewer checked in its phase 2). It found answers you could still spot from their form, all
 fixed with choice wording only (the keys didn't change): w8d1q5 was the only emergency service among everyday
 contacts (now against the Iowa DOT, the sheriff's office and a fire station); w8d4q2 and w8d4q4 were each the only
 choice without a condition (wrong choices without one were added: "it marks a loading zone", "it counts as street
 parking"); w8d3q4's both-times answer stood out and "When the car starts rolling" was half right (now "Before you get
 in, and again at the end"); w8d4q6's "street side" and "driver's side" were the same side once the stem said "right
 side" (the stem no longer does). Then unit 8 was pinned.
+
+After sign-off: the w8d2 Iowa note no longer says the Pennsylvania video "says the same things" (no one has watched
+it); it now reads "Iowa's manual says: ...". w8d3's card gained a second family-rule line with the back-in steps
+(stop just past the space, check all around, back in slowly looking where the car is going); the made-up reason "so
+you can drive out forward" was dropped. Pin recomputed.

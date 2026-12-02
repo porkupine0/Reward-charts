@@ -701,7 +701,7 @@ export const LESSONS = [
       k('Follow a flagger’s instructions.', 14, 'Follow their instructions'),
       k('In a work zone, leave more following distance; fines may double.', 14, 'fines may double')],
     videos: [{ yt: '6aOHMHipXXk', title: 'Just Drive - Work Zone Smart', channel: 'Pennsylvania Department of Transportation', len: '7:32',
-      iowa: 'This video is from Pennsylvania. Iowa’s manual says the same things: adjust your speed to the conditions, obey the signs and flaggers, leave more following distance, give driving your full attention, and fines may double in work zones.' }],
+      iowa: 'This video is from Pennsylvania. Iowa’s manual says: adjust your speed to the conditions, obey the signs and flaggers, leave more following distance, give driving your full attention, and fines may double in work zones.' }],
     questions: [
       q('w8d2q1', 'A worker with a STOP/SLOW paddle is directing traffic in a work zone. What do you do?', ['Wait for a police officer instead', 'Follow the worker’s instructions', 'Go on if no one is working nearby', 'Follow the car ahead of you'], 1,
         'People with stop/slow paddles help control traffic in work zones: follow their instructions.', 14, 'Follow their instructions'),
@@ -722,7 +722,8 @@ export const LESSONS = [
     key: [k('Back up slowly; use the gas gently, and only when you need it.', 43, 'use the accelerator gently, and only when necessary'),
       k('Turn your head to look behind you; don’t depend on mirrors or a backup camera alone.', 43, 'turn your head to see beyond the head restraint'),
       k('Check behind the car and its blind spots before and while you back up.', 43, 'prior to and while backing up'),
-      fam('Back into every parking space, so you can drive out forward.')],
+      fam('Back into every parking space.'),
+      fam('To back in: stop just past the space, check all around the car, then back in slowly, turning to look where the car is going.')],
     videos: [{ yt: 'wBibYMNMatI', title: 'HOW TO REVERSE PARK - Easy Basic Steps For How To Back Safely Into A Stall Or Bay Parking Spot', channel: 'Stan Cravens', len: '5:49' },
       { yt: 'cWHj9EC9B1o', title: 'How to Reverse Park Easily | Proper Reverse Parking Technique', channel: 'Zutobi Drivers Ed', len: '7:08' }],
     questions: [

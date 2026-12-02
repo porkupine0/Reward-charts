@@ -31,7 +31,7 @@ L = [
   ]),
  dict(id='w8d2', title='Work zones',
   videos=[('6aOHMHipXXk', 'Just Drive - Work Zone Smart', 'Pennsylvania Department of Transportation', '7:32',
-           'This video is from Pennsylvania. Iowa’s manual says the same things: adjust your speed to the conditions, obey the signs and flaggers, leave more following distance, give driving your full attention, and fines may double in work zones.')],
+           'This video is from Pennsylvania. Iowa’s manual says: adjust your speed to the conditions, obey the signs and flaggers, leave more following distance, give driving your full attention, and fines may double in work zones.')],
   key=[('Orange is the color of work zone signs; most are diamond-shaped.', 14, 'Orange is the basic color'),
        ('Follow a flagger’s instructions.', 14, 'Follow their instructions'),
        ('In a work zone, leave more following distance; fines may double.', 14, 'fines may double')],
@@ -55,7 +55,8 @@ L = [
   key=[('Back up slowly; use the gas gently, and only when you need it.', 43, 'use the accelerator gently, and only when necessary'),
        ('Turn your head to look behind you; don’t depend on mirrors or a backup camera alone.', 43, 'turn your head to see beyond the head restraint'),
        ('Check behind the car and its blind spots before and while you back up.', 43, 'prior to and while backing up'),
-       ('Back into every parking space, so you can drive out forward.', None, None)],
+       ('Back into every parking space.', None, None),
+       ('To back in: stop just past the space, check all around the car, then back in slowly, turning to look where the car is going.', None, None)],
   qs=[
    ('w8d3q1', 'Why shouldn’t you trust your backup camera alone?', 'It can trick you about distance', ['It only works with lights on', 'It shows too wide a view', 'It shuts off after a moment'], 0,
     'Mirrors and backup cameras don’t give a full view and can be misleading in depth perception: turn your head too.', 43, 'can be misleading in depth perception'),
