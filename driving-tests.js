@@ -230,6 +230,60 @@ export const FORMS = {
       'Not reporting within 72 hours costs you your driving privileges, and more penalties.', 63, 'Failure to do so within 72 hours of the incident will result in the loss of your driving privileges'), num: true },
     q('tD25', 'Highways, weather and road types', 'A deer jumps onto the road and there’s no time to stop. What does the manual say?', ['Don’t swerve or veer away from it', 'Swerve hard to go around it', 'Speed up to get past it first', 'Steer onto the shoulder to miss it'], 0,
       'If there’s no time to stop, don’t swerve or veer: that will likely cause a worse crash.', 57, 'If an animal is encountered, and there isn’t time to stop, don’t swerve or veer as this will likely result in a more severe crash.')
+  ],
+  // Form E: progress test 4 (after unit 8). No fact from Form D; 8 number questions; four drawn signs, each a
+  // different shape. Built by scripts/build-form-e.py (Dec 2, 2026).
+  E: [
+    { ...q('tE01', 'Signs', 'A sign this shape is used for:', ['Stop or yield signs', 'Stop signs only', 'Signs that give orders', 'School crossings only'], 1,
+      'The octagon is reserved for stop signs only.', 7, 'Shape is reserved for a stop sign only.'), sign: { shape: 'octagon', color: 'red' } },
+    { ...q('tE02', 'Signs', 'A small sign with a number is posted under a sign like this. What does the number tell you?', ['How many trains go by each day on it', 'How many feet back you must stop', 'The speed limit for crossing the tracks', 'How many sets of tracks to cross'], 3,
+      'A number sign under the crossbucks shows how many sets of train tracks you must cross.', 7, 'A number sign under the crossbucks shows how many sets of train tracks you must cross.'), sign: { shape: 'crossbuck', color: 'white' } },
+    { ...q('tE03', 'Signs', 'A yellow sign this shape is used to:', ['Warn of a special hazard ahead', 'Point you to fuel and food', 'Mark a school crossing ahead', 'Tell you a law you must obey'], 0,
+      'The diamond is a warning sign: it alerts you to special road hazards.', 7, 'Alerts you to special road hazards.'), sign: { shape: 'diamond', color: 'yellow' } },
+    { ...q('tE04', 'Signs', 'An orange sign like this warns you about:', ['Crash cleanup or debris', 'Parks and recreation areas', 'Road work or maintenance', 'A school or bike crossing'], 2,
+      'Orange signs are for road work, temporary traffic control and maintenance warnings.', 6, 'Road work, temporary traffic control, and maintenance warnings.'), sign: { shape: 'rectangle', color: 'orange' } },
+    q('tE05', 'Signals and markings', 'Your light turns solid yellow as you near the intersection, and you can stop safely. What do you do?', ['Speed up to get through it', 'Stop before the intersection', 'Go through it with caution', 'Slow down, then go through it'], 1,
+      'On a solid yellow, don’t enter the intersection if you can stop safely.', 11, 'Do not enter the intersection if you can stop safely.'),
+    q('tE06', 'Signals and markings', 'A steady yellow X shows over the lane you’re driving in. What should you do?', ['Use it only to make a left turn', 'Keep driving in it as you normally would', 'Stop and wait under the light until it changes', 'Move out of it as soon as it’s safe'], 3,
+      'A steady yellow X means the lane’s use is changing: move out of it as soon as it’s safe.', 15, 'you should move out of it as soon as it is safe to do so'),
+    q('tE07', 'Right of way', 'You’re pulling out of a parking lot across a sidewalk, and someone is walking along it. Who goes first?', ['You, since you’re moving', 'Whoever gets there first', 'The person walking', 'You, once you signal'], 2,
+      'Drivers crossing a sidewalk or leaving a driveway, alley or parking lot must yield to pedestrians.', 19, 'must yield to pedestrians'),
+    { ...q('tE08', 'School buses and emergency vehicles', 'A school bus coming toward you starts flashing its amber lights. What is the fastest you may go?', ['15 mph', '20 mph', '25 mph', '30 mph'], 1,
+      'When a bus coming toward you flashes amber lights, slow to no more than 20 mph and be ready to stop.', 20, 'slow your vehicle to no more than 20 mph'), num: true },
+    q('tE09', 'School buses and emergency vehicles', 'You hear a siren but can’t tell which way the ambulance is coming from. What do you do?', ['Pull over to the right edge', 'Keep going until you see it', 'Stop in your lane right away', 'Pull over to the left edge'], 0,
+      'Pull over to the right edge when you see or hear an emergency vehicle coming from any direction.', 19, 'when you see or hear an emergency vehicle approaching from any direction'),
+    q('tE10', 'School buses and emergency vehicles', 'You’re on a highway split by a median. A fire truck with its siren on is coming the other way, across the median. What do you do?', ['Pull over to the right and stop', 'Keep driving with care', 'Stop in your lane until it passes', 'Pull onto the left shoulder'], 1,
+      'On a street or highway separated by a median, you don’t have to stop for an emergency vehicle on the other side.', 19, 'and the emergency vehicle is on the other side, you do not have to stop.'),
+    { ...q('tE11', 'School buses and emergency vehicles', 'Illegally passing a stopped school bus can get your license suspended for up to:', ['30 days', '90 days', '180 days', 'Two years'], 2,
+      'Violating the school bus law may get your license suspended for up to 180 days.', 20, 'license being suspended for up to 180 days'), num: true },
+    q('tE12', 'Railroad crossings and work zones', 'Why do rail cars have reflective stripes on their sides?', ['To be seen at night and in bad weather', 'To show which way the train is heading', 'To mark the cars with hazardous loads', 'To show where the train ends'], 0,
+      'Rail cars have reflective stripes so they show up at night and in rain, snow or fog; watch for them.', 12, 'Rail cars have reflective stripes to enhance their visibility at night'),
+    q('tE13', 'Railroad crossings and work zones', 'Before you start across railroad tracks, what must you be sure of?', ['That the gates have started to go up', 'That you can fully clear the tracks', 'That no bell has rung for at least a minute', 'That the car ahead has stopped moving'], 1,
+      'Before crossing, be sure you can completely clear the tracks; trains are wider than the tracks.', 12, 'be sure you can completely clear the tracks'),
+    q('tE14', 'Alcohol and phones', 'Distracted driving is a “primary” offense in Iowa. What does that mean?', ['An officer can pull you over for it', 'It only adds to another ticket', 'A first offense gets a warning', 'It counts only if you cause a crash'], 0,
+      'A primary offense means an officer can pull you over for that violation alone.', 36, 'meaning an officer can pull you over for a violation'),
+    { ...q('tE15', 'Speed, turns, passing and lights', 'With no sign posted, what is the speed limit in a business district?', ['15 mph', '20 mph', '25 mph', '30 mph'], 1,
+      'Unposted, a business district is 20 mph (residential and school districts are 25).', 42, '20 mph in any business district'), num: true },
+    { ...q('tE16', 'Speed, turns, passing and lights', 'You’re on a primary highway, and no speed limit is posted. What is the limit?', ['50 mph', '55 mph', '60 mph', '65 mph'], 2,
+      'Unposted, primary roads are 60 mph.', 42, '60 mph on all primary roads'), num: true },
+    { ...q('tE17', 'Speed, turns, passing and lights', 'How much can dirt on your headlights cut their light?', ['By 10 percent', 'By 25 percent', 'By 50 percent', 'By 100 percent'], 2,
+      'Dirt on the lenses can cut the light’s effectiveness by 50 percent: keep them clean.', 24, 'Dirt on the lenses can cut the light’s effectiveness by 50 percent'), num: true },
+    q('tE18', 'Speed, turns, passing and lights', 'You have a steady green left-turn arrow. What about oncoming traffic?', ['It may go if the way is clear', 'It has a flashing yellow light', 'It has the right of way', 'It must stop for you'], 3,
+      'On a steady green arrow you may turn; oncoming traffic must stop.', 11, 'Oncoming traffic must stop.'),
+    q('tE19', 'Speed, turns, passing and lights', 'A car ahead is waiting to turn left. May you pass it on the paved shoulder?', ['No, unless the shoulder is wide', 'No, never pass on a shoulder', 'Yes, if the shoulder is paved', 'Yes, if you signal first'], 1,
+      'Never pass on the shoulder, whether it is paved or not: other drivers won’t expect you there.', 16, 'Never pass on the shoulder, whether it is paved or not'),
+    q('tE20', 'Speed, turns, passing and lights', 'With no signs or lane markings to guide your turn, which lane should you turn into?', ['The one closest to the lane you came from', 'The far lane, to leave more room for others', 'Whichever lane has the least traffic in it', 'The lane you will exit from next'], 0,
+      'Turn from the lane closest to where you want to go, into the lane closest to the one you came from.', 16, 'turn into the lane closest to the one you came from'),
+    { ...q('tE21', 'Speed, turns, passing and lights', 'Once your mirrors are set, how far behind you should you see in the rearview mirror, at least?', ['50 feet', '100 feet', '200 feet', '1,000 feet'], 2,
+      'You must be able to see at least 200 feet behind you in your rearview mirror.', 25, 'You must be able to see at least 200 feet behind you'), num: true },
+    { ...q('tE22', 'Highways, weather and road types', 'With no sign posted, what is the speed limit on a rural interstate?', ['55 mph', '60 mph', '65 mph', '70 mph'], 3,
+      'Unposted, rural interstate highways are 70 mph; a lower limit may be set.', 42, '70 mph on rural interstate highways'), num: true },
+    q('tE23', 'Highways, weather and road types', 'Which of these warns you that your car could hydroplane?', ['Your wipers start to leave streaks on the glass', 'The pavement looks dull and dry, not shiny', 'Your tires start to squeal as you go into turns', 'The car ahead leaves no tracks in the water'], 3,
+      'Deep water, reflections on the pavement, or a car ahead that leaves no tracks on the water mean you could hydroplane: slow down.', 60, 'if the car ahead leaves no tracks on the water'),
+    q('tE24', 'Highways, weather and road types', 'You near an uncontrolled intersection on a gravel road and see no dust cloud. What should you assume?', ['The crossing road is clear', 'Any car coming would stop', 'A car may still be coming', 'You have the right of way'], 2,
+      'You can’t always rely on dust clouds to tell whether crossing vehicles are coming: slow down and be ready to stop.', 55, 'rely on dust clouds to determine if crossing vehicles are approaching'),
+    { ...q('tE25', 'Highways, weather and road types', 'You’re behind a motorcycle on a dry road. What following distance should you leave, at least?', ['1 to 2 seconds', '2 to 3 seconds', '3 to 4 seconds', '10 to 12 seconds'], 2,
+      'Behind a motorcycle, allow at least a 3-4 second following distance.', 58, 'allow at least a 3-4 second following distance'), num: true }
   ]
 };
 
@@ -239,7 +293,8 @@ export const SITTINGS = [
   { id: 'base', form: 'A', title: 'Baseline knowledge test', from: '2026-11-18' },
   { id: 'p1', form: 'B', title: 'Progress test 1', after: 'w2d5' },
   { id: 'p2', form: 'C', title: 'Progress test 2', after: 'w4d5' },
-  { id: 'p3', form: 'D', title: 'Progress test 3', after: 'w6d5' }
+  { id: 'p3', form: 'D', title: 'Progress test 3', after: 'w6d5' },
+  { id: 'p4', form: 'E', title: 'Progress test 4', after: 'w8d5' }
 ];
 
 // Pass mark of Iowa DOT's online practice test (25 questions, 80%).
