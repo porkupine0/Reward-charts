@@ -64,7 +64,7 @@ Topic in brackets. Quotes are the manual's words (the quote test checks them whe
 **Form E** (BUILT Dec 2 with a different list: two reserved facts repeated Form D values, so the list was rebuilt. Form E's real numbers: school bus amber lights 20 mph on a two-lane highway (p.20), passing a stopped bus up to 180 days (p.20), business district 20 mph, primary roads 60 mph, rural interstate 70 mph (p.42), dirty headlights 50 percent (p.24), passing: 200 feet in the rearview mirror (p.25), motorcycle 3 to 4 seconds (p.58). Other facts: stop sign octagon, crossbuck, warning diamond, orange work sign, solid yellow, yellow X lane signal, sidewalk, siren direction unknown, median, rail-car stripes, clearing the tracks, primary offense, green arrow, shoulder passing, turning lane, hydroplaning tracks, dust clouds. Form F must not reuse any fact or value above: Form F item 1 below (180 days) repeats tE11's value, so swap it.)
 
 **Form F** (provisional until built)
-1. p.37 [Alcohol] 'revoked for a minimum of 180 days if you operate while intoxicated'
+1. p.37 [Alcohol] 'an automatic one year revocation of your license and a minimum $1,250 fine' (swapped Dec 2: the 180-day OWI fact repeated tE11's value, and unit 10 now quizzes it as w10d2q2. Unit 10 also quizzes p.37's 60 days, $200 and 18 hours; the test-refusal numbers are only in a w10d2 key point)
 2. p.49 [Speed] 'whenever visibility is 500 feet or less' (Form A fact)
 3. p.43 [Speed] 'signal at least 100 feet before a turn' (Forms A and B fact)
 4. p.19 [School buses] 'Stay at least 500 feet behind any emergency vehicle' (Form B fact)
@@ -72,7 +72,7 @@ Topic in brackets. Quotes are the manual's words (the quote test checks them whe
 6. p.61 [Highways] 'Stopping distances can be 10 times greater in ice and snow' (Form B fact)
 7. p.41 [Speed] 'A two-second following distance may be sufficient in normal conditions for an experienced driver'
 8. p.41 [Speed] 'a following distance of six or more seconds is recommended'
-9. p.20 [School buses] 'suspended for up to 180 days' (Form B fact)
+9. To swap: p.20's 'suspended for up to 180 days' is tE11's fact. Pick a fact no form has asked before building.
 
 Topic homes follow Forms A-B: parking (p.21), speed limits (p.42), signalling (p.43) and headlights (p.49) were
 asked under Speed, turns, passing and lights; chapter 5 (p.51-61) under Highways, weather and road types.
