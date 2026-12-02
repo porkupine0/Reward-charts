@@ -1,17 +1,17 @@
 // Parents page: what's owed, late nights, this week, Calendar reminders, backup and cleanup.
-import { watch, save, isLive, ymd, parseYmd, mondayOf, addDays, shortDate, esc, statusPill } from './store.js?v=1796251353';
-import { CHARTS, weekProgress } from './charts.js?v=1796251353';
-import { KIDS, timerResult, bedtime, applyConfig, SKIP, EXCUSED, atDate } from './routines.js?v=1796251353';
-import * as L from './lists.js?v=1796251353';
-import { owed, score, planned, fmt } from './trials.js?v=1796251353';
-import { LEVELS, WEEKLY, CHAMPION } from './bm.js?v=1796251353';
-import { askParent, setParent, changePin } from './parent.js?v=1796251353';
-import { dayFull } from './streaks.js?v=1796251353';
-import { owedItems } from './owed.js?v=1796251353';
-import { pruneList, pruneCutoff } from './prune.js?v=1796251353';
-import { testScore, testDoneOn, openSittings } from './driving.js?v=1796251353';
-import { FORMS, SITTINGS, PASS } from './driving-tests.js?v=1796251353';
-import { nowHtml } from './nowview.js?v=1796251353';
+import { watch, save, isLive, ymd, parseYmd, mondayOf, addDays, shortDate, esc, statusPill } from './store.js?v=1796252317';
+import { CHARTS, weekProgress } from './charts.js?v=1796252317';
+import { KIDS, timerResult, bedtime, applyConfig, SKIP, EXCUSED, atDate } from './routines.js?v=1796252317';
+import * as L from './lists.js?v=1796252317';
+import { owed, score, planned, fmt } from './trials.js?v=1796252317';
+import { LEVELS, WEEKLY, CHAMPION } from './bm.js?v=1796252317';
+import { askParent, setParent, changePin } from './parent.js?v=1796252317';
+import { dayFull } from './streaks.js?v=1796252317';
+import { owedItems } from './owed.js?v=1796252317';
+import { pruneList, pruneCutoff } from './prune.js?v=1796252317';
+import { testScore, testDoneOn, openSittings } from './driving.js?v=1796252317';
+import { FORMS, SITTINGS, PASS } from './driving-tests.js?v=1796252317';
+import { nowHtml } from './nowview.js?v=1796252317';
 
 const $ = (id) => document.getElementById(id);
 const IDS = ['routines', 'eli-run', 'eli-drive', 'isaiah', 'eli', 'trombone', 'zay', 'eli-trials', 'config'];

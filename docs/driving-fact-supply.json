@@ -467,7 +467,9 @@
  {
   "src": "p.57",
   "topic": "Highways, weather and road types",
-  "used": [],
+  "used": [
+   "w9d4q4"
+  ],
   "text": "deer travel in groups, so always look for more animals if one is seen. 5.9 sharing the road with l arge trucks in crashes involving large trucks, the occupants of a car – usually the driver – sustain 78 percent of fatalities."
  },
  {
@@ -514,7 +516,8 @@
   "topic": "Highways, weather and road types",
   "used": [
    "tB22",
-   "tD22"
+   "tD22",
+   "w9d3 key 2"
   ],
   "text": "stopping distances can be 10 times greater in ice and snow."
  },

@@ -854,7 +854,7 @@ export const LESSONS = [
         'At uncontrolled intersections, all drivers should use caution, slow down, and be prepared to stop for oncoming traffic.', 55, 'All drivers should use caution, slow down, and be prepared to stop for oncoming traffic'),
       q('w9d4q3', 'When should you be most on the lookout for deer?', ['Around noon', 'At sunrise and sunset', 'Around midnight', 'In the early afternoon'], 1,
         'Watch for animals while driving, especially at sunrise and sunset.', 57, 'especially at sunrise and sunset'),
-      q('w9d4q4', 'A deer runs across the road ahead of you and into the ditch. What should you do next?', ['Speed up before it comes back', 'Honk to keep it in the ditch', 'Swerve wide past where it crossed', 'Watch for more deer nearby'], 3,
+      q('w9d4q4', 'A deer runs across the road ahead of you and into the ditch. What should you do next?', ['Speed up before it comes back', 'Keep your eyes on that one deer', 'Swerve wide past where it crossed', 'Watch for more deer nearby'], 3,
         'Deer travel in groups, so always look for more animals if you see one.', 57, 'Deer travel in groups, so always look for more animals if one is seen'),
       q('w9d4q5', 'Which months are the peak months for deer crashes in Iowa?', ['October, November and May', 'June, July and August', 'December, January and February', 'March, April and September'], 0,
         'October, November and May are the peak months for deer collisions, but they can happen any time of year.', 57, 'October, November and May are the peak months for deer collisions')
