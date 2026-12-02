@@ -434,3 +434,10 @@ test('Form C (progress test 2) is unchanged', async () => {
   assert.equal(createHash('sha256').update(JSON.stringify(FORMS.C)).digest('hex'), '4b299865efde08966cc78feb0ea69814e669261e6a43032410c9886ab5378834');
 });
 
+
+test('driving-tests.js: each form is written once (a second copy of a key would silently replace the first)', async () => {
+  const { readFileSync } = await import('node:fs');
+  const src = readFileSync(new URL('../driving-tests.js', import.meta.url), 'utf8');
+  const keys = [...src.matchAll(/^ {2}([A-Z]): \[/gm)].map((m) => m[1]);
+  assert.deepEqual(keys, [...new Set(keys)], 'form keys: ' + keys.join(','));
+});
