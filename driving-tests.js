@@ -181,7 +181,7 @@ export const FORMS = {
   // different shape. Built by scripts/build-form-d.py (Dec 2, 2026).
   D: [
     { ...q('tD01', 'Signs', 'A sign this shape means:', ['Stop, then go when it’s clear', 'A no passing zone ahead', 'Yield the right of way', 'A railroad crossing ahead'], 2,
-      'A downward-pointing triangle means yield the right of way.', 7, 'Yield the right of way.'), sign: { shape: 'yield', color: 'red' } },
+      'A triangle like this means yield the right of way.', 7, 'Yield the right of way.'), sign: { shape: 'yield', color: 'red' } },
     { ...q('tD02', 'Signs', 'A fluorescent pink sign like this is used for:', ['Crash cleanup and other incidents', 'Road work and road maintenance ahead', 'School, bike and pedestrian warnings', 'Hospitals and other services'], 0,
       'Fluorescent pink signs are for incident management, such as crash cleanup and debris removal.', 6, 'Warning and guide signs for incident management such as crash clean up'), sign: { shape: 'diamond', color: 'pink' } },
     { ...q('tD03', 'Signs', 'A sign this shape marks:', ['A no passing zone', 'A railroad crossing just up ahead', 'A school area or school crossing', 'A hazard such as a sharp curve ahead'], 2,
@@ -222,11 +222,11 @@ export const FORMS = {
       'If there is a curb, park within 18 inches of it or closer.', 21, 'If there is a curb, park within 18 inches of the curb or closer.'), num: true },
     q('tD21', 'Speed, turns, passing and lights', 'Oncoming headlights are blinding you at night. What should you do?', ['Flash your high beams back at them', 'Look into the lights so your eyes adjust', 'Speed up to get past them sooner', 'Slow down and watch the right edge line'], 3,
       'If you’re blinded by headlights, slow down and watch the white stripe at the right edge of the road.', 56, 'If you are blinded by another vehicle’s headlights, slow down and watch the white stripe at the right edge of the pavement.'),
-    { ...q('tD22', 'Highways, weather and road types', 'On wet or slippery roads, what following distance should you keep?', ['Just one or two seconds', 'Two or three seconds', 'Three or four seconds', 'Five or six seconds'], 3,
-      'On wet or slippery roads, drive slower than normal and increase your following distance to five or six seconds.', 60, 'Drive slower than normal and increase your following distance to five or six seconds.'), num: true },
+    { ...q('tD22', 'Highways, weather and road types', 'Compared with dry pavement, how much longer can it take to stop on ice and snow?', ['Up to 2 times longer', 'Up to 4 times longer', 'Up to 10 times longer', 'Up to 20 times longer'], 2,
+      'On ice and snow, stopping distances can be up to 10 times greater: slow down and leave more room.', 61, 'Stopping distances can be 10 times greater in ice and snow.'), num: true },
     { ...q('tD23', 'Highways, weather and road types', 'About how fast do snowplows usually go?', ['25 to 35 mph', '35 to 45 mph', '45 to 55 mph', '55 to 65 mph'], 0,
       'Snowplows usually go 25-35 mph, and many drivers hit them from behind.', 61, 'Snowplows typically operate at 25-35 mph.'), num: true },
-    { ...q('tD24', 'Highways, weather and road types', 'A crash must be reported to police. Within how long must you report it?', ['12 hours', '24 hours', '48 hours', '72 hours'], 3,
+    { ...q('tD24', 'Highways, weather and road types', 'If a crash must be reported, how soon must you report it to keep your driving privileges?', ['12 hours', '24 hours', '48 hours', '72 hours'], 3,
       'Not reporting within 72 hours costs you your driving privileges, and more penalties.', 63, 'Failure to do so within 72 hours of the incident will result in the loss of your driving privileges'), num: true },
     q('tD25', 'Highways, weather and road types', 'A deer jumps onto the road and there’s no time to stop. What does the manual say?', ['Don’t swerve or veer away from it', 'Swerve hard to go around it', 'Speed up to get past it first', 'Steer onto the shoulder to miss it'], 0,
       'If there’s no time to stop, don’t swerve or veer: that will likely cause a worse crash.', 57, 'If an animal is encountered, and there isn’t time to stop, don’t swerve or veer as this will likely result in a more severe crash.')

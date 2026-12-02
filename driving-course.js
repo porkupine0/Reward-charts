@@ -643,11 +643,11 @@ export const LESSONS = [
         'Look for the front of the truck in your rearview mirror before you pull in front.', 57, 'look for the front of the truck in your rearview mirror before pulling in front'),
       q('w7d3q3', 'Why is it dangerous to pull in front of a semi and then slow down?', ['Its driver can always see you in front', 'Its brakes work only at high speeds', 'It must keep its speed on a highway', 'It needs much longer to stop than a car'], 3,
         'Trucks and buses take much longer to stop than cars, so cutting in front can force an emergency stop.', 57, 'Trucks and buses take much longer to stop in comparison to cars.'),
-      q('w7d3q4', 'At a corner, a semi ahead swings out to the left with its right signal on. What is it doing?', ['Making room for a right turn', 'Changing its mind about the turn', 'Getting ready to pass you', 'Pulling over to let you go first'], 0,
+      q('w7d3q4', 'At a corner, a semi ahead swings out to the left before it turns. Which way is it most likely turning?', ['Right, and it needs the room', 'Left, the way it swung out', 'Neither: it’s changing lanes', 'Around, in a U-turn'], 0,
         'Truck drivers sometimes need to swing wide to the left to make a right turn safely; watch their signals.', 57, 'Truck drivers sometimes need to swing widely to the left in order to safely negotiate a right turn.'),
       q('w7d3q5', 'That semi turning right leaves a gap between it and the curb. What should you do?', ['Drive into the gap to turn right', 'Pass it on the right, quickly', 'Stay back and give it room', 'Honk so the driver sees you'], 2,
         'Cutting in between a truck and the curb makes a crash more likely; give trucks lots of room.', 57, 'Cutting in between the truck and the curb increase the possibility of a crash.'),
-      q('w7d3q6', 'You’re behind a combine near a field entrance that has no sign. What should you expect?', ['It will signal clearly before turning', 'It must pull over to let you pass', 'It will keep going to a marked road', 'It may swing wide to turn in'], 3,
+      q('w7d3q6', 'You’re behind a combine as it slows near a field entrance. What should you expect?', ['It may stop and wave you past', 'It may pull onto the shoulder for you', 'It will signal clearly before it turns', 'It may swing wide to turn in'], 3,
         'Large farm equipment may make wide turns at unmarked entrances, and its turn signal may be hard to see.', 56, 'Large farm equipment may make wide turns at unmarked entrances.')
     ]
   },
@@ -661,14 +661,14 @@ export const LESSONS = [
     questions: [
       q('w7d4q1', 'You’re passing a motorcycle on a two-lane road. How much room do you give it?', ['Half the lane is enough room', 'A full lane, the same as a car', 'Just enough to clear its mirror', 'Share its lane if it rides to the right'], 1,
         'Give a motorcycle a full lane when you pass; never crowd into its lane.', 58, 'When passing a motorcycle, allow a full lane for the motorcycle; never crowd into the same lane as the cycle.'),
-      q('w7d4q2', 'The road is wet and you’re behind a motorcycle. What should you do?', ['Stay even farther back than usual', 'Follow closer so the rider sees you', 'Keep the usual two seconds back', 'Pass it before it has to stop'], 0,
+      q('w7d4q2', 'The road is wet and you’re behind a motorcycle. What should you do?', ['Stay even farther back than usual', 'Follow closer so the rider sees you', 'Keep the usual 3 to 4 seconds', 'Pass it before it has to stop'], 0,
         'When the road is wet or slippery, stay farther behind: a motorcycle can be unstable when it stops quickly.', 58, 'When the road is wet or slippery, stay further behind.'),
       q('w7d4q3', 'You’re about to turn right. What does the manual say to watch for coming from behind?', ['Buses', 'Police cars', 'Bicyclists', 'Delivery trucks'], 2,
         'Watch for bicyclists coming from behind, especially before turning right.', 58, 'Watch for bicyclists coming from behind, especially before turning right.'),
       q('w7d4q4', 'How does the manual say to spot bicyclists at night?', ['Listen for their bike bells', 'Look for them on the sidewalk', 'Use your high beams in town', 'Watch for their reflectors or lights'], 3,
         'Look for bicyclists at night and watch for their reflectors or lights.', 58, 'Look for bicyclists at night and watch for their reflectors or lights.'),
       q('w7d4q5', 'On a mild 78-degree day, how hot can the inside of a parked car get in just minutes?', ['85 degrees', '90 degrees', '100 degrees', '120 degrees'], 2,
-        'Even on a mild 78-degree day, a parked car can reach 100 degrees inside in minutes; on hot days it can pass 160.', 59, 'Even on a mild, 78 degree day, the inside of a parked vehicle can reach 100 degrees in minutes.'),
+        'Even on a mild 78-degree day, the inside of a parked car can reach 100 degrees in minutes.', 59, 'Even on a mild, 78 degree day, the inside of a parked vehicle can reach 100 degrees in minutes.'),
       q('w7d4q6', 'A child is locked in a hot car and seems to be suffering from the heat. What does Iowa law allow?', ['Only waiting by the car for police', 'Breaking a window to help them', 'Pushing the car into the shade', 'Nothing unless you’re a parent'], 1,
         'Call 911; in Iowa it’s legal to break a vehicle’s window to give medical help to a person or animal trapped inside.', 59, 'In Iowa it is legal for you to break a vehicle’s window in order to provide medical attention to a person or animal trapped inside.')
     ]
