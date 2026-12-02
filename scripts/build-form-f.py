@@ -1,6 +1,5 @@
 # FIRST DRAFT ONLY: Form F was fixed after its blind check and pinned (driving-tests.js). Do not rerun --write.
 #!/usr/bin/env python3
-# FIRST DRAFT ONLY: Form F was fixed and pinned (driving-tests.js). Do not rerun --write.
 # Form F (progress test 5, after the Unit 10 test): 25 questions written into driving-tests.js in one edit (Dec 2, 2026).
 # Facts: none from Form E (consecutive forms; plan: docs/driving-form-f-plan.md); Forms A-D facts may return
 # with new stems. 8 number questions. Read on the page pictures or checked as one-column text: pp. 6-7, 11-12, 15-16,
