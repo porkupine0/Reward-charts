@@ -20,11 +20,17 @@ The keys didn't change (answer string BDACBDCBABCABABCCDBACDDCC). The six change
 ## Recheck of the six fixed questions (fresh agent)
 All six keys agreed, and every explanation and quote is supported by its page. Two answers could still be spotted:
 - tE10's answer repeated the stem's "across a median". It is now "No, not when it’s on the other side".
-- tE24's answer was still the only "may". A second wrong choice now says it too: "Any car that comes may stop for you", which the manual warns against with "never assume … the other vehicle will stop".
+- tE24's answer was still the only "may". A second wrong choice is now hedged too: "Any car that comes will likely stop". That is still an assumption, and the manual rules it out with "never assume … the other vehicle will stop". (A first try, "may stop for you", was literally true and was replaced at sign-off.)
 
 These are choice-wording changes only; the keys didn't change. Fair traps were kept:
 - tE10 A: the general pull-over rule.
 - tE10 D: 20 mph, borrowed from the school-bus rule.
 - tE08 A: 15 mph, an echo of the 15 feet on the same page.
+
+At sign-off, more wording changes were made; the keys didn't change:
+- tE24 D, "You have the right of way", partly fit p.55's rule that the driver on the left yields. It is now "You can keep your speed", which goes against the page's "slow down".
+- tE10 C, "only if it’s an ambulance", went against a stem that already names a fire truck. It is now "Yes, stop in your lane until it passes".
+
+tE14 was kept: its answer is the only choice without a limiter. The limiters ("only", "first offense", "only if") are what make the wrong choices wrong, and the guessing check finds no lone tell there.
 
 Then Form E was pinned.

@@ -432,7 +432,7 @@ test('no lone-answer tells in new units and forms', async () => {
 test('Form E (progress test 4) is unchanged', async () => {
   const { createHash } = await import('node:crypto');
   const { FORMS } = await import('../driving-tests.js?v=' + V);
-  assert.equal(createHash('sha256').update(JSON.stringify(FORMS.E)).digest('hex'), '19e5f09386937ab56df8e8024b1a25b6c45a603b368e37a14d7f9d93fb6ddf82');
+  assert.equal(createHash('sha256').update(JSON.stringify(FORMS.E)).digest('hex'), 'a526457e3595e4a9cae906b0f4015252f5ac35e0bfab849206ccbea9454b78a1');
 });
 
 test('Form D (progress test 3) is unchanged', async () => {

@@ -64,6 +64,7 @@
   "topic": "Highways, weather and road types",
   "used": [
    "tA08",
+   "tE08",
    "w7d1q1",
    "w7d1 key 1"
   ],
@@ -73,7 +74,8 @@
   "src": "p.20",
   "topic": "Highways, weather and road types",
   "used": [
-   "tB10"
+   "tB10",
+   "tE11"
   ],
   "text": "violating this law may result in your license being suspended for up to 180 days."
  },
@@ -94,7 +96,8 @@
   "src": "p.20",
   "topic": "School buses and emergency vehicles",
   "used": [
-   "tB10"
+   "tB10",
+   "tE11"
   ],
   "text": "four-lane highway with center turn lane figure 2.14: stopped school bus scenarios pag e 20 violating this law may result in your license being suspended for up to 180 days."
  },
@@ -163,7 +166,9 @@
  {
   "src": "p.24",
   "topic": "Other",
-  "used": [],
+  "used": [
+   "tE17"
+  ],
   "text": "dirt on the lenses can cut the light's effectiveness by 50 percent."
  },
  {
@@ -187,7 +192,9 @@
  {
   "src": "p.25",
   "topic": "Other",
-  "used": [],
+  "used": [
+   "tE21"
+  ],
   "text": "you must be able to see at least 200 feet behind you in your rearview mirror."
  },
  {
@@ -333,7 +340,9 @@
  {
   "src": "p.42",
   "topic": "Speed, turns, passing and lights",
-  "used": [],
+  "used": [
+   "tE15"
+  ],
   "text": "20 mph in any business district"
  },
  {
@@ -375,6 +384,7 @@
   "topic": "Highways, weather and road types",
   "used": [
    "tC15",
+   "tE16",
    "w6d2q3"
   ],
   "text": "60 mph on all primary roads, urban interstate highways, and secondary roads, including unpaved roads from sunrise to sunset"
@@ -383,6 +393,7 @@
   "src": "p.42",
   "topic": "Highways, weather and road types",
   "used": [
+   "tE22",
    "w5d1q4"
   ],
   "text": "70 mph on rural interstate highways a lower limit may be set for any conditions listed above."
@@ -463,7 +474,8 @@
   "src": "p.58",
   "topic": "Speed, turns, passing and lights",
   "used": [
-   "tA24"
+   "tA24",
+   "tE25"
   ],
   "text": "when driving behind a motorcycle, allow at least a 3-4 second following distance."
  },
