@@ -29,3 +29,10 @@ All six keys agreed. Every explanation and quote is supported by its page and in
 - **Second look, same reviewer:** the key points were all on their pages. In the new w9d4q4, "Honk to keep it in the ditch" was partly supported (p.48: use the horn to alert animals), and the answer was the only choice that was just watching. B is now "Keep your eyes on that one deer". It is wrong because the manual says to look for more deer.
 
 Then unit 9 was pinned.
+
+Sign-off fixes (choice wording only; the keys didn't change):
+- w9d1q1: two wrong choices now have two actions too ("Speed up and get home before it’s late").
+- w9d4q1: one wrong choice is now harmful too ("Make your brakes lock up on you").
+- w9d3q6: one wrong choice now has two parts ("Outside your car, hood raised").
+
+Then unit 9 was pinned again.

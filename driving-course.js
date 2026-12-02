@@ -772,7 +772,7 @@ export const LESSONS = [
     videos: [{ yt: '_SSInig5Fxc', title: 'How to Use High Beams - Car Lights Explained', channel: 'Zutobi Drivers Ed', len: '3:21' },
       { yt: 'VkHxit723uM', title: 'How to Use Low Beam Headlights - Car Lights Explained', channel: 'Zutobi Drivers Ed', len: '3:06' }],
     questions: [
-      q('w9d1q1', 'It’s dark out, and you can’t see as far ahead as you can in daylight. What should you change?', ['Stay close and follow the taillights ahead', 'Speed up to get home before it gets late', 'Slow down and leave more following distance', 'Use your high beams the whole way home'], 2,
+      q('w9d1q1', 'It’s dark out, and you can’t see as far ahead as you can in daylight. What should you change?', ['Stay close and follow the taillights ahead', 'Speed up and get home before it’s late', 'Slow down and leave more following distance', 'Use your high beams the whole way home'], 2,
         'To make up for reduced visibility at night, lower your speed and increase your following distance.', 56, 'lower your speed and increase your following distance'),
       q('w9d1q2', 'An oncoming car’s headlights are glaring in your eyes. Where should you look?', ['Toward the right side of the road', 'Straight at the oncoming headlights', 'Toward the center line on your left', 'Down at the dashboard until it passes'], 0,
         'Looking toward the right side of the road helps reduce glare from oncoming headlights.', 56, 'Looking toward the right side of the road and adjusting the rearview mirror can help to reduce headlight glare'),
@@ -833,7 +833,7 @@ export const LESSONS = [
         'Moisture on bridges and overpasses freezes quickly because air circulates both above and below the road surface.', 61, 'due to circulating air both above and below the road surface'),
       q('w9d3q5', 'You’re passing a snowplow. Why leave extra room beside it?', ['It may stop to unload its salt', 'Its blade may stick out past the truck', 'Its lights may blind you as you pass', 'Its tires throw rocks to the sides'], 1,
         'Allow plenty of room when passing: plow blades may stick out farther than the plow vehicle is wide.', 61, 'Plow blades may be sticking out further than the width of the plow vehicle'),
-      q('w9d3q6', 'You’re stranded in the snow on the shoulder. Where is the safest place to be?', ['Walking to the nearest farmhouse', 'Standing outside beside your car', 'Flagging down cars on the roadside', 'Inside your car, seat belt on'], 3,
+      q('w9d3q6', 'You’re stranded in the snow on the shoulder. Where is the safest place to be?', ['Walking to the nearest farmhouse', 'Outside your car, hood raised', 'Flagging down cars on the roadside', 'Inside your car, seat belt on'], 3,
         'The safest place is inside your vehicle with your seat belt on. It shelters you and helps rescuers find you.', 61, 'The safest location is to remain inside your vehicle with your seat belt on')
     ]
   },
@@ -848,7 +848,7 @@ export const LESSONS = [
       { yt: 'uMS1PClnAJQ', title: '8 Tips For Avoiding a Deer-Vehicle Collision', channel: 'National Deer Association', len: '3:09',
       iowa: 'Iowa’s manual says: if an animal is in the road and there isn’t time to stop, don’t swerve or veer. Deer travel in groups, so look for more.' }],
     questions: [
-      q('w9d4q1', 'On a gravel road, your right wheels drift onto the loose shoulder. What will the shoulder tend to do?', ['Pull your car toward the ditch', 'Help your tires grip the road better', 'Make steering a little easier', 'Push your car back to the center'], 0,
+      q('w9d4q1', 'On a gravel road, your right wheels drift onto the loose shoulder. What will the shoulder tend to do?', ['Pull your car toward the ditch', 'Help your tires grip the road better', 'Make steering a little easier', 'Make your brakes lock up on you'], 0,
         'Rural shoulders are usually soft; loose gravel there makes the car harder to control and pulls it toward the ditch.', 55, 'will pull your vehicle toward the ditch'),
       q('w9d4q2', 'You come to a gravel-road intersection with no stop or yield signs. What should you do?', ['Keep your speed if no dust shows', 'Honk and go through first', 'Slow down and be ready to stop', 'Speed up to clear it quickly'], 2,
         'At uncontrolled intersections, all drivers should use caution, slow down, and be prepared to stop for oncoming traffic.', 55, 'All drivers should use caution, slow down, and be prepared to stop for oncoming traffic'),
