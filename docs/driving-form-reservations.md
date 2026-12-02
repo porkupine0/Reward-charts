@@ -50,7 +50,7 @@ Topic in brackets. Quotes are the manual's words (the quote test checks them whe
 8. p.42 [Speed] 'On the interstate system there is a minimum speed of 40 mph'
 9. p.63 [Highways] 'property damage of more than $1,500'
 
-**Form D**
+**Form D** (BUILT Dec 2 with a different list: this reservation was stale. Form C had used the fire-station fact, and two facts had become pinned lesson questions. Form D's real numbers: buses stop 15-50 feet from tracks, test refusal one year, suburban 45, rear light 500 feet, curb 18 inches, ice and snow 10x, snowplows 25-35, report within 72 hours. Form E must not reuse any of them; rebuild E's list from fact-supply's `used` output.)
 1. p.42 [Speed] '70 mph on rural interstate highways'
 2. p.42 [Speed] '45 mph in any suburban district'
 3. p.21 [Speed] 'Closer than 20 feet from a fire station entrance'

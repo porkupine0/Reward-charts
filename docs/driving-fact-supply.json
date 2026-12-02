@@ -24,7 +24,9 @@
  {
   "src": "p.12",
   "topic": "School buses and emergency vehicles",
-  "used": [],
+  "used": [
+   "tD12"
+  ],
   "text": "never try to beat a train all school buses, charter buses, drivers markings carrying passengers for hire (such as uber or lyft), and all vehicles required to be placarded for hazardous materials, must stop within 15 to 50 feet of railroad tracks before crossing."
  },
  {
@@ -39,7 +41,8 @@
   "src": "p.19",
   "topic": "School buses and emergency vehicles",
   "used": [
-   "tB09"
+   "tB09",
+   "w7d2q2"
   ],
   "text": "stay at least 500 feet behind any emergency vehicle using lights and sirens."
  },
@@ -48,7 +51,11 @@
   "topic": "School buses and emergency vehicles",
   "used": [
    "tB08",
-   "tC08"
+   "tC08",
+   "w7d1q2",
+   "w7d1q3",
+   "w7d1q4",
+   "w7d1 key 2"
   ],
   "text": "stop no closer than 15 feet from the rear of the bus, and remain stopped until the stop arm is retracted and the school bus starts moving again."
  },
@@ -56,7 +63,9 @@
   "src": "p.20",
   "topic": "Highways, weather and road types",
   "used": [
-   "tA08"
+   "tA08",
+   "w7d1q1",
+   "w7d1 key 1"
   ],
   "text": "meeting the bus from the front: two-lane highway with center turn lane when you see amber warning lights flashing, you must slow your vehicle to no more than 20 mph and be prepared to stop."
  },
@@ -73,7 +82,11 @@
   "topic": "School buses and emergency vehicles",
   "used": [
    "tB08",
-   "tC08"
+   "tC08",
+   "w7d1q2",
+   "w7d1q3",
+   "w7d1q4",
+   "w7d1 key 2"
   ],
   "text": "stop no closer than 15 feet from the rear of the bus, and remain stopped until the stop arm is retracted and the school bus starts moving again."
  },
@@ -89,7 +102,8 @@
   "src": "p.21",
   "topic": "Speed, turns, passing and lights",
   "used": [
-   "tB19"
+   "tB19",
+   "tD20"
   ],
   "text": "if there is a curb, park within 18 inches of the curb or closer."
  },
@@ -134,7 +148,9 @@
  {
   "src": "p.24",
   "topic": "Alcohol and phones",
-  "used": [],
+  "used": [
+   "tD16"
+  ],
   "text": "you also need at least one red light on the back of the vehicle, and it should be visible for at least 500 feet."
  },
  {
@@ -266,7 +282,9 @@
  {
   "src": "p.37",
   "topic": "Highways, weather and road types",
-  "used": [],
+  "used": [
+   "tD14"
+  ],
   "text": "the consequences for refusing a breathalyzer test are more severe than failing a test, with an automatic one year revocation of your license and a minimum $1,250 fine."
  },
  {
@@ -330,7 +348,9 @@
  {
   "src": "p.42",
   "topic": "Speed, turns, passing and lights",
-  "used": [],
+  "used": [
+   "tD15"
+  ],
   "text": "45 mph in any suburban district"
  },
  {
@@ -449,7 +469,9 @@
  {
   "src": "p.59",
   "topic": "Other",
-  "used": [],
+  "used": [
+   "w7d4 key 3"
+  ],
   "text": "depending on the temperature and humidity, the inside of a vehicle can soar above 160 degrees in less than 10 minutes."
  },
  {
@@ -469,14 +491,17 @@
  {
   "src": "p.61",
   "topic": "Highways, weather and road types",
-  "used": [],
+  "used": [
+   "tD23"
+  ],
   "text": "snowplows typically operate at 25-35 mph."
  },
  {
   "src": "p.61",
   "topic": "Highways, weather and road types",
   "used": [
-   "tB22"
+   "tB22",
+   "tD22"
   ],
   "text": "stopping distances can be 10 times greater in ice and snow."
  },
@@ -491,7 +516,9 @@
  {
   "src": "p.63",
   "topic": "Other",
-  "used": [],
+  "used": [
+   "tD24"
+  ],
   "text": "failure to do so within 72 hours of the incident will result in the loss of your driving privileges and further penalties."
  },
  {

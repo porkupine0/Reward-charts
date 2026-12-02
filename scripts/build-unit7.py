@@ -1,3 +1,4 @@
+# FIRST DRAFT ONLY: unit 7 was fixed and pinned on Dec 2, 2026 (driving-tests.js / driving-course.js). Do not rerun --write.
 #!/usr/bin/env python3
 # Unit 7 (sharing the road): the lessons' data, written into driving-course.js in one edit (Dec 2, 2026).
 # Facts read on the manual's page pictures (pp. 20, 57) and its text (pp. 19, 22, 56, 58, 59, 63).

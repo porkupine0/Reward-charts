@@ -1,3 +1,4 @@
+# FIRST DRAFT ONLY: Form D was fixed and pinned on Dec 2, 2026 (driving-tests.js / driving-course.js). Do not rerun --write.
 #!/usr/bin/env python3
 # Form D (progress test 3, after the Unit 6 test): 25 questions written into driving-tests.js in one edit (Dec 2, 2026).
 # Facts: none from Form C (consecutive forms); Forms A-B facts may return with new stems. 8 number questions.
