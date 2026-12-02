@@ -284,6 +284,60 @@ export const FORMS = {
       'You can’t always rely on dust clouds to tell whether crossing vehicles are coming: slow down and be ready to stop.', 55, 'you can’t always rely on dust clouds to determine if crossing vehicles are approaching'),
     { ...q('tE25', 'Highways, weather and road types', 'You’re behind a motorcycle on a dry road. What following distance should you leave, at least?', ['1 to 2 seconds', '2 to 3 seconds', '3 to 4 seconds', '10 to 12 seconds'], 2,
       'Behind a motorcycle, allow at least a 3-4 second following distance.', 58, 'allow at least a 3-4 second following distance'), num: true }
+  ],
+  // Form F: progress test 5 (after unit 10). No fact from Form E; 8 number questions; four drawn signs, each a
+  // different shape. Built by scripts/build-form-f.py (Dec 2, 2026).
+  F: [
+    { ...q('tF01', 'Signs', 'You see a sign this shape ahead. What does it tell you to do?', ['Slow down and give way to cross traffic', 'Stop completely and wait for a signal', 'Speed up and merge with traffic', 'Yield only to buses and trucks'], 0,
+      'A yield sign means slow down and yield the right of way to traffic in the intersection you are crossing or the road you are entering.', 8, 'you must slow down and yield the right of way to traffic in the intersection you are crossing or roadway you are entering'), sign: { shape: 'yield', color: 'red' } },
+    { ...q('tF02', 'Signs', 'You come to a round yellow sign. What should you expect soon?', ['A school crossing', 'A railroad crossing', 'A work zone', 'A divided highway'], 1,
+      'A round (circle) sign warns that a railroad crossing is ahead.', 7, 'Railroad crossing ahead.'), sign: { shape: 'circle', color: 'yellow' } },
+    { ...q('tF03', 'Signs', 'You may see an orange triangle like this on the back of:', ['A school bus or a delivery truck from the post office', 'Any car or truck that is pulling a small trailer', 'A police car or ambulance out on patrol', 'A farm vehicle or a horse-drawn wagon'], 3,
+      'The slow-moving vehicle sign may be on road maintenance equipment, farm vehicles or horse-drawn wagons.', 11, 'You may see this sign on road maintenance equipment, farm vehicles, or horsedrawn wagons.'), sign: { shape: 'smv' } },
+    { ...q('tF04', 'Signs', 'A fluorescent yellow-green sign like this can warn you about:', ['A road work zone coming up on this road', 'A railroad crossing coming up ahead soon', 'A bicycle or pedestrian crossing', 'A no passing zone coming up ahead'], 2,
+      'Yellow-green signs warn of pedestrians, bicycles and school areas.', 6, 'Pedestrian, bicycle, and school warning signs.'), sign: { shape: 'pentagon', color: 'yellow-green' } },
+    q('tF05', 'Signals and markings', 'A steady yellow arrow points left as you near the intersection. What does it mean?', ['The left-turn signal has just turned green', 'Left turns are allowed with care', 'Oncoming cars must now stop for you', 'The left-turn signal is about to turn red'], 3,
+      'A steady yellow arrow means the turn signal is about to turn red: don’t enter if you can stop safely.', 11, 'The left or right turn signal is about to turn red.'),
+    q('tF06', 'Signals and markings', 'A solid yellow line runs beside a dashed yellow line on a two-way road. Who may pass when it’s safe?', ['Drivers on the dashed-line side', 'Drivers on the solid-line side', 'Drivers going the faster speed', 'Drivers in either direction'], 0,
+      'Passing is not allowed on the side with the solid yellow line; the dashed side may pass when safe.', 15, 'Vehicles on the side with the dashed line may pass when safe to do so.'),
+    q('tF07', 'Right of way', 'You’re about to cross an intersection with no painted crosswalk, and someone starts to cross. What do you do?', ['Go first, since there are no lines', 'Yield or stop for the pedestrian', 'Honk so they hurry across', 'Slow down and go around them'], 1,
+      'You must yield or stop for pedestrians in marked or unmarked crosswalks.', 19, 'You must yield or stop for pedestrians in marked or unmarked crosswalks.'),
+    q('tF08', 'School buses and emergency vehicles', 'On a three-lane highway, a school bus stops and puts out its stop arm. Who must stop?', ['Just the traffic coming up behind the bus', 'Just the traffic meeting the bus head-on', 'Cars in the bus’s own lane', 'All vehicles, from both directions'], 3,
+      'On roads with three lanes or fewer, all vehicles must stop for a stopped school bus with its stop arm out.', 20, '3 lanes or fewer: all vehicles must stop'),
+    q('tF09', 'School buses and emergency vehicles', 'An emergency vehicle behind you has red lights flashing but no siren. What must you do?', ['Yield, since lights alone count', 'Yield only when you hear a siren', 'Keep going until it sounds its siren', 'Speed up so you clear its path'], 0,
+      'You must yield to an emergency vehicle using a siren or air horn, and/or red or blue flashing lights.', 19, 'using a siren or air horn, and/or red or blue flashing lights'),
+    q('tF10', 'School buses and emergency vehicles', 'You’re inside a roundabout when an ambulance approaches with its siren on. What do you do?', ['Stop where you are inside the roundabout', 'Drive through it, then pull over', 'Pull over at once to the right side', 'Back out to let it enter'], 1,
+      'If you are in an intersection (a roundabout too), drive through it before you pull over.', 19, 'If you are in an intersection (including roundabouts), drive through the intersection before you pull over.'),
+    { ...q('tF11', 'School buses and emergency vehicles', 'How far behind an emergency vehicle using lights and sirens must you stay, at least?', ['200 feet', '300 feet', '500 feet', '1,000 feet'], 2,
+      'Stay at least 500 feet behind any emergency vehicle using lights and sirens.', 19, 'Stay at least 500 feet behind any emergency vehicle using lights and sirens'), num: true },
+    q('tF12', 'Railroad crossings and work zones', 'Where is the only safe and legal place to cross railroad tracks?', ['Anywhere with a clear view', 'Anywhere without a fence', 'Wherever a path crosses', 'At a designated crossing'], 3,
+      'The only safe and legal place to cross railroad tracks is at designated crossings.', 12, 'The only safe and legal place for anyone to cross railroad tracks is at designated crossings.'),
+    q('tF13', 'Railroad crossings and work zones', 'What can happen to fines for breaking traffic laws in a work zone?', ['They may double', 'They’re waived for first offenses', 'They’re cut if workers are absent', 'They stay the same as elsewhere'], 0,
+      'Fines may double in work area zones.', 14, 'fines may double in work area zones'),
+    { ...q('tF14', 'Alcohol and phones', 'If you refuse a breath test, what is the minimum fine?', ['$250', '$1,250', '$2,500', '$10,000'], 1,
+      'Refusing a breath test brings an automatic one year revocation and a minimum $1,250 fine.', 37, 'an automatic one year revocation of your license and a minimum $1,250 fine'), num: true },
+    q('tF15', 'Speed, turns, passing and lights', 'What does a posted speed limit tell you?', ['The speed you should always drive', 'The least you may drive in the rain', 'The most you may drive in ideal conditions', 'The speed that is safe at night'], 2,
+      'The posted limit is the maximum speed you can legally drive under ideal driving conditions.', 42, 'The posted speed limit is the MAXIMUM speed you can legally drive under ideal driving conditions.'),
+    q('tF16', 'Speed, turns, passing and lights', 'You’re turning left, and an oncoming car is going straight ahead. Who must yield?', ['The car going straight ahead', 'Whoever has the faster car', 'You, the driver turning left', 'Whoever signaled first'], 2,
+      'Drivers turning left must yield to oncoming cars going straight ahead.', 19, 'Drivers turning left must yield to oncoming cars that are going straight ahead.'),
+    { ...q('tF17', 'Speed, turns, passing and lights', 'Iowa law sets how much light that tinted windows next to the driver must let through, at least?', ['30 percent', '40 percent', '70 percent', '100 percent'], 2,
+      'Tinted windshields and the windows to the driver’s immediate right or left must let at least 70 percent of the light through.', 24, 'allow at least 70 percent of the light through'), num: true },
+    { ...q('tF18', 'Speed, turns, passing and lights', 'The speed limit is 40 mph. How far before a turn must you signal, at least?', ['100 feet', '200 feet', '300 feet', '1,000 feet'], 0,
+      'You must signal at least 100 feet before a turn when the limit is 45 mph or less (300 feet if faster).', 43, 'signal at least 100 feet before a turn if the speed limit is 45 mph or less'), num: true },
+    { ...q('tF19', 'Speed, turns, passing and lights', 'What is the closest you may park to a fire hydrant?', ['Three feet', 'Five feet', 'Ten feet', 'Fifteen feet'], 1,
+      'Don’t park closer than five feet from a fire hydrant.', 21, 'Closer than five feet from a fire hydrant'), num: true },
+    { ...q('tF20', 'Speed, turns, passing and lights', 'In normal conditions, what following distance may be enough for an experienced driver?', ['One second', 'Two seconds', 'Three seconds', 'Six seconds'], 1,
+      'A two-second following distance may be enough for an experienced driver in normal conditions.', 41, 'A two-second following distance may be sufficient in normal conditions for an experienced driver'), num: true },
+    { ...q('tF21', 'Speed, turns, passing and lights', 'How far should your chest be from the steering wheel, at least?', ['4 inches', '10 inches', '16 inches', '24 inches'], 1,
+      'Keep at least 10 inches between the steering wheel and your chest, with the air bag pointing at your chest.', 25, 'There should be at least 10 inches between the steering wheel and your chest'), num: true },
+    q('tF22', 'Highways, weather and road types', 'A front tire blows out, and the car jerks toward the flat. What should you avoid?', ['Overcorrecting the steering', 'Easing your foot off the gas', 'Moving to the right shoulder', 'Straightening the car out'], 0,
+      'After a front tire blowout, don’t overcorrect: straighten the car, then gradually move to the right shoulder.', 62, 'Be careful not to overcorrect when steering after a front tire blowout.'),
+    q('tF23', 'Highways, weather and road types', 'A tornado warning is issued while you’re driving. Where should you not take shelter?', ['A sturdy building', 'A low ditch away from the car', 'A basement or storm cellar', 'A bridge or overpass'], 3,
+      'Stay away from bridges and overpasses during a tornado.', 60, 'Stay away from bridges and overpasses'),
+    { ...q('tF24', 'Highways, weather and road types', 'On ice and snow, stopping distances can be how many times greater?', ['2 times', '3 times', '5 times', '10 times'], 3,
+      'Stopping distances can be 10 times greater in ice and snow.', 61, 'Stopping distances can be 10 times greater in ice and snow'), num: true },
+    { ...q('tF25', 'Highways, weather and road types', 'At 60 mph, a 20-pound object in the car can press with well over how much force in a sudden stop?', ['100 pounds', '500 pounds', '1,000 pounds', '5,000 pounds'], 2,
+      'At 60 mph, a 20-pound object can exert well over 1,000 pounds of force in a sudden stop.', 35, 'At 60 miles per hour, a 20-pound object has the potential to exert well over 1,000 pounds of force in a sudden stop'), num: true }
   ]
 };
 
@@ -294,7 +348,8 @@ export const SITTINGS = [
   { id: 'p1', form: 'B', title: 'Progress test 1', after: 'w2d5' },
   { id: 'p2', form: 'C', title: 'Progress test 2', after: 'w4d5' },
   { id: 'p3', form: 'D', title: 'Progress test 3', after: 'w6d5' },
-  { id: 'p4', form: 'E', title: 'Progress test 4', after: 'w8d5' }
+  { id: 'p4', form: 'E', title: 'Progress test 4', after: 'w8d5' },
+  { id: 'p5', form: 'F', title: 'Progress test 5', after: 'w10d5' }
 ];
 
 // Pass mark of Iowa DOT's online practice test (25 questions, 80%).

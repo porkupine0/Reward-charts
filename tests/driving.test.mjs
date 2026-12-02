@@ -435,6 +435,13 @@ test('Form E (progress test 4) is unchanged', async () => {
   assert.equal(createHash('sha256').update(JSON.stringify(FORMS.E)).digest('hex'), 'a526457e3595e4a9cae906b0f4015252f5ac35e0bfab849206ccbea9454b78a1');
 });
 
+// Form F (progress test 5, opens after unit 10) is final as of Dec 3, 2026: written, blind-checked, pinned.
+test('Form F (progress test 5) is unchanged', async () => {
+  const { createHash } = await import('node:crypto');
+  const { FORMS } = await import('../driving-tests.js?v=' + V);
+  assert.equal(createHash('sha256').update(JSON.stringify(FORMS.F)).digest('hex'), '51b18a015fb289c25de9a9257d979398d57cdf83db88fda19ba21223554852ce');
+});
+
 test('Form D (progress test 3) is unchanged', async () => {
   const { createHash } = await import('node:crypto');
   const { FORMS } = await import('../driving-tests.js?v=' + V);
