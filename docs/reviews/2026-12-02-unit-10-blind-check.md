@@ -31,3 +31,5 @@ choice sets were still weak:
 - w10d2q6: "The driver alone" and "The driver, but not passengers" meant the same thing. The second is now "Whoever owns the car".
 
 These change wording only; the keys didn't change. Then unit 10 was pinned.
+
+At sign-off, w10d1q6's stem now asks for "the most serious charge the driver could face". The old stem asked what the driver "could be charged with", which made "Failure to yield" arguable. The key didn't change. Then unit 10 was pinned again.

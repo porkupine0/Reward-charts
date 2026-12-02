@@ -879,7 +879,7 @@ export const LESSONS = [
         'Before writing, sending or reading a text, bring the vehicle to a complete stop off the traveled part of the roadway.', 36, 'the vehicle must be brought to a complete stop off the traveled portion of the roadway'),
       q('w10d1q5', 'You’re 15 and driving with a permit. Your phone rings. May you answer it?', ['Yes, if you put it on speaker', 'No, not unless stopped off the road', 'Yes, with an adult in the car', 'No, unless it’s a parent who is calling'], 1,
         'Drivers under 18 with an instruction permit can’t make or receive calls while driving unless stopped off the traveled part of the roadway.', 36, 'are prohibited from making and receiving calls and talking on the phone while driving unless their vehicle is at a complete stop off the traveled portion of the roadway'),
-      q('w10d1q6', 'A driver who was texting causes a crash, and someone dies. What could the driver be charged with?', ['Operating while intoxicated', 'Reckless driving only', 'Vehicular homicide', 'Failure to yield'], 2,
+      q('w10d1q6', 'A driver who was texting causes a crash, and someone dies. What is the most serious charge the driver could face?', ['Operating while intoxicated', 'Reckless driving only', 'Vehicular homicide', 'Failure to yield'], 2,
         'If you drive distracted and cause a death, you could face more than $1,000 in fines, a suspended license, and, depending on the circumstances, a vehicular homicide charge.', 36, 'If you drive distracted and cause the death of another person, you could face more than $1,000 in fines, have your license suspended, and depending on the circumstances, be charged with vehicular homicide')
     ]
   },

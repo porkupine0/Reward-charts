@@ -79,15 +79,15 @@ A nightly check-in fires about 12:47 am Central into this session. Each night: r
 | Sat Nov 21 | Foundations: Form C groundwork (number facts first; supply vs demand per topic; reservation table for Forms C-F), shared-QUOTE report in checkTests (report, don't reject), let the checker cite docs/iowa/gdl-*.txt (Iowa DOT permit pages), commit a script that re-fetches Iowa DOT's 68 practice stems WITHOUT the answer codes | [x] (the DOT stems: done Nov 21 after the parent allowed it; docs/iowa/dot-practice-stems.txt) |
 | Sun Nov 22 | FIRST (before any overrun from earlier nights; lessons 1-2 freeze Mon Nov 23): reword-only fixes in w1d1/w1d2 (wrong choices only; treat w1d1 as possibly seen, since it opens right after the baseline). Then: reword w1d1q5 wrong choices (Mile markers is backed by p. 11; Billboards was called silly); the remaining mild flags in lessons 1-2 (docs/reviews/2026-11-20-blind-check-1.md and -2.md); the code review low items (docs/reviews/2026-11-20-code-review-days-1-2.md). Early checks: (1) tag all 44 planned lesson days beginner / intermediate / advanced (write the definition into the syllabus; units 5-10 can still be reordered); (2) a cold independent reviewer on units 1-4 + Forms A-B under the same brief as the final review (tests the brief); fix the recipe | [x] done early, Nov 21 |
 | Mon Nov 23 | FIRST: question selection so questions 8+ of a lesson get asked (a `core` flag, unit tests reaching the never-asked tail). If it touches quizFor (the daily quiz) it must land BEFORE his first lesson, otherwise before the unit 1 test (about Nov 27); either way with a test that a quiz in progress doesn't change. Then rework w1d3-w1d5 wrong choices (guess report; drop 'unit 1' from REPORT_ONLY), cold key check, pin, and tell the parent lessons 3-5 can be approved. Then unit 5 (speed, stopping, turning) | [ ] |
-| Tue Nov 24 | Unit 6 (highways and passing) | [ ] |
+| Tue Nov 24 | Unit 6 (highways and passing) | [x] Dec 2 |
 | Wed Nov 25 | FIRST settle the number quota (C8): read the 66 DOT stems, count those whose answer must be a number, set the 8-10 rule from it. Then fix Form B before it opens (tB01, tB15, tB03, tB04, length ranks; a `fact` key per form question and a consecutive-forms test). Then Forms C and D | [ ] |
-| Thu Nov 26 | Unit 7 (sharing the road) | [ ] |
+| Thu Nov 26 | Unit 7 (sharing the road) | [x] Dec 2 |
 | (deadlines) | Rework units 2, 3, 4 wrong choices and repeats (cold review triage; guess report) before he reaches them: unit 2 by Sun Nov 29, unit 3 by Sun Dec 6, unit 4 by Sun Dec 13 (unit 4 may slip past the Dec 5-6 frozen commit only if noted there). Drop each from REPORT_ONLY and pin its lessons when done | [ ] |
-| Fri Nov 27 | Unit 8 (railroad, work zones, parking, backing) | [ ] |
-| Sat Nov 28 | Unit 9 (night, weather, rural Iowa) | [ ] |
-| Sun Nov 29 | Unit 10 (the driver and the car) | [ ] |
+| Fri Nov 27 | Unit 8 (railroad, work zones, parking, backing) | [x] Dec 2 |
+| Sat Nov 28 | Unit 9 (night, weather, rural Iowa) | [x] Dec 2 |
+| Sun Nov 29 | Unit 10 (the driver and the car) | [x] Dec 2 |
 | Mon Nov 30 | Final week: checkCourse allows the two no-video days; Iowa DOT practice-test score entry (Parents page); end-of-course state; a test walking a simulated Eli through all 55 days | [ ] |
-| Tue Dec 1 | Forms E and F | [ ] |
+| Tue Dec 1 | Forms E and F (Form E pinned Dec 2; Form F NEXT: build from docs/driving-form-f-plan.md) | [ ] |
 | Wed Dec 2 | Review: content, coverage, compliance | [ ] |
 | Thu Dec 3 | Review: skill levels (beginner / intermediate / advanced) and gaps on the finished course. Per skill: quizzed / only mentioned / can't be taught by an app (report that group; don't build for it). Benchmarks: manual sections, the 68 DOT practice stems (docs/iowa/dot-practice-stems.txt; question text only), Iowa's driver-ed topic list (FETCH it, starting with iowadot.gov driver-education pages) | [ ] |
 | Fri Dec 4 | Review: bugs, UI, missing features (trace docs/requirements.md), whole-app regression | [ ] |
