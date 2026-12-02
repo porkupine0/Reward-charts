@@ -20,3 +20,12 @@ the key points and the Iowa video notes (the first build to send those; the reci
 | w8d3q5, w8d3q6, w8d1q2-q3 | Minor: one two-part answer, one direction word, answers that follow from the rule rather than quote it | Kept |
 
 The 13 changed questions go to one fresh recheck before the pin.
+
+## Recheck of the 13 changed questions (fresh agent)
+All 13 keys agreed; no explanation went past its page. It found answers you could still spot from their form, all
+fixed with choice wording only (the keys didn't change): w8d1q5 was the only emergency service among everyday
+contacts (now against the Iowa DOT, the sheriff's office and a fire station); w8d4q2 and w8d4q4 were each the only
+choice without a condition (wrong choices without one were added: "it marks a loading zone", "it counts as street
+parking"); w8d3q4's both-times answer stood out and "When the car starts rolling" was half right (now "Before you get
+in, and again at the end"); w8d4q6's "street side" and "driver's side" were the same side once the stem said "right
+side" (the stem no longer does). Then unit 8 was pinned.

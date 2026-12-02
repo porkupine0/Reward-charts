@@ -1,3 +1,4 @@
+# FIRST DRAFT ONLY: unit 8 was fixed and pinned on Dec 2, 2026 (driving-course.js). Do not rerun --write.
 #!/usr/bin/env python3
 # Unit 8 (railroad, work zones, backing, parking): the lessons' data, written into driving-course.js in one edit (Dec 2, 2026).
 # Facts read on the manual's page pictures (pp. 12, 14, 21, 43). Plan: docs/driving-unit8-plan.md.
@@ -23,7 +24,7 @@ L = [
     'Gates down mean a train is coming. Don’t cross when the lights flash, and never go around the gate.', 12, 'Do not cross when lights are flashing or try to go around the gate'),
    ('w8d1q4', 'A crossing’s signal doesn’t seem to be working. Where do you find a number to call?', 'On the blue and white sign at the crossing', ['On the back of the white crossbuck post', 'On the yellow warning sign up the road', 'Painted on the road in front of the tracks'], 2,
     'Call the number on the blue and white Emergency Notification System (ENS) sign and give the crossing ID number.', 12, 'blue and white Emergency Notification System (ENS)'),
-   ('w8d1q5', 'Your car is stuck on the tracks, and no emergency number is posted at the crossing. Who do you call?', 'Call 911', ['Call a parent first', 'Call a tow company', 'Call your insurance'], 0,
+   ('w8d1q5', 'Your car is stuck on the tracks, and no emergency number is posted at the crossing. Who do you call?', 'Call 911', ['Call the Iowa DOT', 'Call the county sheriff’s office', 'Call the nearest fire station'], 0,
     'If there is no sign, call 911.', 12, 'If there is no sign, call 911'),
    ('w8d1q6', 'Two sets of tracks cross the road, and a train has just passed on the near one. What should you keep in mind?', 'Another train may be on the other track', ['A second train would sound its horn first', 'The gates may stay up for a second train', 'Only one train may use a crossing at a time'], 3,
     'Multiple tracks may mean multiple trains. Make sure you can see clearly down the tracks both ways before you go.', 12, 'Multiple tracks may mean multiple trains'),
@@ -62,7 +63,7 @@ L = [
     'Shift your hips, put your right arm over the seat back, hold the top of the wheel with your left hand, and look over your right shoulder through the rear window.', 43, 'look over your right shoulder through the rear window'),
    ('w8d3q3', 'When you back up the way the manual describes, where does your left hand go?', 'At the top of the steering wheel', ['At the bottom of the steering wheel', 'On the gear shift, ready to brake', 'Resting in your lap, off the wheel'], 3,
     'Grasp the top of the steering wheel with your left hand while you look back over your right shoulder.', 43, 'grasp the top of the steering wheel with your left hand'),
-   ('w8d3q4', 'When should you check behind the car and in its blind spots?', 'Before and while you back up', ['Only before you shift to reverse', 'When the car starts rolling', 'Once you’re halfway out'], 2,
+   ('w8d3q4', 'When should you check behind the car and in its blind spots?', 'Before and while you back up', ['Only before you shift into reverse', 'Before you get in, and again at the end', 'Once you’re halfway out of the space'], 2,
     'Check all areas behind the vehicle and in its blind spots before and while backing up.', 43, 'prior to and while backing up'),
    ('w8d3q5', 'How should you use the gas pedal while backing up?', 'Gently, and only when you need to', ['Firmly, to get clear of traffic', 'Steadily, the whole way back', 'In short, quick bursts of gas'], 1,
     'Release the brake, then use the accelerator gently, and only when necessary, to keep your speed slow.', 43, 'use the accelerator gently, and only when necessary'),
@@ -78,15 +79,15 @@ L = [
   qs=[
    ('w8d4q1', 'You’ve parked on a busy street. What should you do before you open your door?', 'Check for traffic', ['Turn your hazards on', 'Honk to warn others', 'Signal to the left'], 2,
     'Check traffic before you open the door, and get out on the curb side if necessary.', 21, 'Check traffic before you open the door'),
-   ('w8d4q2', 'The curb in front of a store is painted yellow. May you park there?', 'No, it marks a no-parking zone', ['No, unless your hazard lights are on', 'Yes, but only for up to 15 minutes at a time', 'Yes, if someone stays in the car'], 0,
+   ('w8d4q2', 'The curb in front of a store is painted yellow. May you park there?', 'No, it marks a no-parking zone', ['No, unless your hazard lights are on', 'Yes, it marks a loading zone', 'Yes, it marks short-term parking'], 0,
     'No-parking zones are usually marked with signs, yellow painted curbs, or pavement markings.', 21, 'yellow painted curbs'),
    ('w8d4q3', 'Where does the manual say you may NOT park?', 'On a bridge outside city limits', ['In a marked space on a city street', 'In a store’s parking lot', 'Along a curb on a quiet street'], 3,
     'Don’t park on any bridge outside city limits or in highway tunnels.', 21, 'On any bridge outside city limits'),
-   ('w8d4q4', 'Every space on the street is full. May you park alongside a car that’s already parked?', 'No, not even for a minute or two', ['Yes, if your hazard lights are on', 'Yes, for less than five minutes', 'No, unless it’s a one-way street'], 1,
+   ('w8d4q4', 'Every space on the street is full. May you park alongside a car that’s already parked?', 'No, that’s double parking', ['Yes, if your hazard lights are on', 'Yes, it counts as street parking', 'No, unless it’s a one-way street'], 1,
     'Don’t park alongside another stopped or parked car (double parking).', 21, 'parked car (double parking)'),
    ('w8d4q5', 'You park on a street near a stop sign. How far from the sign must you be, at least?', '10 feet', ['5 feet', '15 feet', '20 feet'], 1,
     'Don’t park closer than 10 feet from a stop sign.', 21, 'Closer than 10 feet from a stop sign', 'num', [10, 5, 15, 20]),
-   ('w8d4q6', 'You’ve parked on the right side of a busy city street. If you need to, which side should you get out on?', 'The curb side', ['The street side', 'The driver’s side', 'Either side'], 2,
+   ('w8d4q6', 'You’ve parked along a busy city street. If you need to, which side should you get out on?', 'The curb side', ['The traffic side', 'Whichever door is closer', 'The side with more room'], 2,
     'Get out of the vehicle on the curb side if necessary.', 21, 'Get out of the vehicle on the curb side if necessary'),
   ]),
 ]
