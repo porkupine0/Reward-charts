@@ -860,5 +860,112 @@ export const LESSONS = [
         'October, November and May are the peak months for deer collisions, but they can happen any time of year.', 57, 'October, November and May are the peak months for deer collisions')
     ]
   },
-  { id: 'w9d5', title: 'Unit 9 test', review: true, videos: [], questions: [] }
+  { id: 'w9d5', title: 'Unit 9 test', review: true, videos: [], questions: [] },
+  {
+    id: 'w10d1', title: 'Phones and distractions',
+    key: [k('Three kinds of distraction: visual (eyes off the road), manual (hands off the wheel), cognitive (mind off driving).', 36, 'There are three kinds of distractions'),
+      k('Iowa’s hands-free law: you can’t hold your phone in any way while driving.', 36, 'You can’t hold your phone in any way'),
+      k('Under 18 with a permit: no phone calls while driving, unless stopped off the road.', 36, 'are prohibited from making and receiving calls and talking on the phone while driving')],
+    videos: [{ yt: '-gB4m2LN9TU', title: 'Brain on Distractions | Classroom Video', channel: 'ImpactTeenDrivers', len: '6:25',
+      iowa: 'Iowa’s law: drivers can’t hold a phone at all while driving. Drivers under 18 with a permit can’t make or take calls, even hands-free, unless stopped off the road.' }],
+    questions: [
+      q('w10d1q1', 'Eating a burger while you drive is which kind of distraction?', ['A visual distraction', 'A manual distraction', 'A cognitive distraction', 'Not a distraction at all'], 1,
+        'A manual distraction takes one or both hands off the wheel, like eating or putting on makeup.', 36, 'requires the driver to take one or both hands off the wheel. (E.g., eating or putting on makeup)'),
+      q('w10d1q2', 'Listening to music while you drive is which kind of distraction?', ['A visual distraction', 'A manual distraction', 'A cognitive distraction', 'Not a distraction at all'], 2,
+        'A cognitive distraction makes your mind wander or focus elsewhere, like listening to music or having a conversation.', 36, 'causes the driver’s mind to wander or focus elsewhere. (E.g., listening to music or having a conversation)'),
+      q('w10d1q3', 'Under Iowa’s hands-free law, can you type an address into your GPS while driving?', ['No, not while driving', 'Yes, while stopped at a red light', 'Yes, if you go slowly', 'No, unless the road is empty'], 0,
+        'Hands-free means you can’t enter an address into a GPS while driving.', 36, 'You can’t enter in an address to GPS while driving'),
+      q('w10d1q4', 'You need to read a text message. Where must your car be first?', ['Stopped at a red light', 'Stopped in a turn lane', 'Moving under 20 mph', 'Stopped, off the traveled road'], 3,
+        'Before writing, sending or reading a text, bring the vehicle to a complete stop off the traveled part of the roadway.', 36, 'the vehicle must be brought to a complete stop off the traveled portion of the roadway'),
+      q('w10d1q5', 'You’re 15 and driving with a permit. May you talk on a hands-free phone?', ['Yes, if it’s hands-free', 'No, not unless stopped off the road', 'Yes, with an adult in the car', 'No, unless it’s a parent who is calling'], 1,
+        'Drivers under 18 with an instruction permit can’t make or receive calls while driving unless stopped off the traveled part of the roadway.', 36, 'are prohibited from making and receiving calls and talking on the phone while driving unless their vehicle is at a complete stop off the traveled portion of the roadway'),
+      q('w10d1q6', 'A driver who was texting causes a crash, and someone dies. What could the driver be charged with?', ['Reckless driving only', 'A simple traffic ticket', 'Vehicular homicide', 'Nothing beyond the fine'], 2,
+        'If you drive distracted and cause a death, you could face more than $1,000 in fines, a suspended license, and a vehicular homicide charge.', 36, 'be charged with vehicular homicide')
+    ]
+  },
+  {
+    id: 'w10d2', title: 'Alcohol and drugs',
+    key: [k('OWI: a BAC of .08 or more, or any amount of a controlled substance in your system.', 37, 'operating with any amount of controlled substance in your system'),
+      k('Under 21: .02 or more costs your license for at least 60 days; .08 or more, at least 180 days.', 37, 'An underage driver will have their driving privileges revoked for a minimum of 60 days'),
+      k('Refusing a breath test is worse than failing one: a one-year revocation and at least a $1,250 fine.', 37, 'The consequences for refusing a breathalyzer test are more severe than failing a test')],
+    videos: [{ yt: 'UgaT6n1N9mA', title: 'TDS Talks, Impaired Driving', channel: 'teensinthedriverseat', len: '10:13',
+      iowa: 'This video is from Texas. Iowa’s manual says: OWI means a BAC of .08 or more, or any amount of a controlled substance; drivers under 21 face penalties at .02 or more.' },
+      { yt: '6zl4dmpy0WQ', title: 'NDDOT - Teen Educational Video on how Alcohol and Drugs Impair Driving', channel: 'North Dakota Department of Transportation', len: '3:09',
+      iowa: 'This video is from North Dakota. Iowa’s limits: .08 for OWI, .02 for drivers under 21, and any amount of a controlled substance.' }],
+    questions: [
+      q('w10d2q1', 'Besides a BAC of .08 or more, what else counts as operating while intoxicated (OWI)?', ['Any amount of a controlled substance', 'A large amount of a drug', 'Drugs you smoked, but not pills', 'Drugs only if you also drank'], 0,
+        'OWI means a BAC of .08 or higher, or operating with any amount of a controlled substance in your system.', 37, 'operating with any amount of controlled substance in your system'),
+      q('w10d2q2', 'Someone drives intoxicated but isn’t convicted in criminal court. What happens to their license?', ['Nothing at all, since they weren’t convicted', 'It’s revoked only if they crashed', 'It’s suspended for one weekend', 'It’s still revoked for at least 180 days'], 3,
+        'Even without a conviction in criminal court, driving privileges are revoked for at least 180 days if you operate while intoxicated.', 37, 'your driving privileges will still be revoked for a minimum of 180 days if you operate while intoxicated'),
+      q('w10d2q3', 'A 17-year-old driver has a BAC of .03. What is the shortest time their license will be revoked?', ['30 days', '60 days', '90 days', '180 days'], 1,
+        'An underage driver with a BAC of .02 or more loses their driving privileges for at least 60 days (180 days at .08 or more).', 37, 'An underage driver will have their driving privileges revoked for a minimum of 60 days'),
+      q('w10d2q4', 'A 16-year-old’s license is revoked for OWI. Can they get a temporary restricted license?', ['Yes, to get to school and work', 'No, they’re not eligible', 'Yes, after the first 30 days', 'No, unless a parent signs for it'], 1,
+        'Offenders under 18 can’t get a temporary restricted license while their license is revoked for OWI.', 37, 'Offenders under age 18 are not eligible for a temporary restricted license'),
+      q('w10d2q5', 'Does refusing a breath test keep you from being convicted of OWI?', ['Yes, without a test there’s no proof', 'Yes, if you’re under 21', 'No, you can still be convicted', 'No, but the fine is smaller'], 2,
+        'Refusing a breath test doesn’t guarantee you won’t be convicted of OWI, and refusing is punished more than failing.', 37, 'Refusing a breathalyzer test does not guarantee that you won’t be convicted of an OWI'),
+      q('w10d2q6', 'A passenger has an open can of beer in the car. Who can be fined?', ['The driver alone', 'The one holding the can', 'No one, if the driver is sober', 'Each driver and passenger'], 3,
+        'Carrying an open container is a simple misdemeanor with up to a $200 fine for each driver and passenger in the vehicle.', 37, 'up to a $200 fine for each driver and passenger in the vehicle'),
+      q('w10d2q7', 'By holding an Iowa driver’s license, what have you agreed to?', ['A sobriety test when police ask', 'A yearly vision test', 'A search of your phone', 'A drug test at the DMV'], 0,
+        'Holding an Iowa license means you agree to a field sobriety test when law enforcement asks (implied consent).', 37, 'consent to a field sobriety test upon demand by law enforcement')
+    ]
+  },
+  {
+    id: 'w10d3', title: 'Drowsy driving, seat belts and permit rules',
+    key: [k('Drowsy driving is as dangerous as drunk driving: take a break, pull over to a safe spot, or switch drivers.', 37, 'Drowsy driving is just as dangerous as drunk driving'),
+      k('Seat belts: everyone under 18 buckles up in every seat; children under 6 ride in a safety or booster seat.', 35, 'in all seating positions (front and back)'),
+      k('Keep loose objects secured, and nothing on the floor that could roll under the brake pedal.', 35, 'could roll under the brake pedal'),
+      kd('With a permit, drive only with adult supervision: a parent, guardian, family member 21 or older, driving instructor, or someone 25 or older with your parent’s permission.', 'permit', 'Drive at any time with adult supervision'),
+      kd('With an intermediate license, you may drive alone only between 5 a.m. and 12:30 a.m.', 'license', 'Drive without adult supervision between 5 a.m. and 12:30 a.m.'),
+      k('Before a trip, check road conditions at 511ia.org or the free 511 app.', 38, 'download the free mobile app')],
+    videos: [{ yt: 'KdN-gySbNlw', title: 'TDS Talks, Drowsy & Nighttime Driving', channel: 'teensinthedriverseat', len: '9:47',
+      iowa: 'This video is from Texas. Iowa’s manual says: being awake 18 hours straight is as impairing as a .08 BAC. If you’re drowsy, take a break, pull over to a safe spot, or switch drivers.' },
+      { yt: 'tbRC0BXi108', title: 'Teen Driving Restrictions: Passengers', channel: 'Partners for Safe Teen Driving (PFSTD)', len: '1:26',
+      iowa: 'This video isn’t about Iowa. Iowa’s rules: with a permit, no more passengers than seat belts. For the first six months of an intermediate license, if your license shows the restriction, at most one unrelated minor passenger when you drive without an adult.' }],
+    questions: [
+      q('w10d3q1', 'Staying awake how long is as impairing as a .08 BAC?', ['12 hours straight', '15 hours straight', '18 hours straight', '24 hours straight'], 2,
+        'Being awake for 18 hours straight is as impairing as a BAC of .08, which is legally drunk.', 37, 'Being awake for 18 hours straight is as impairing as a blood alcohol concentration (BAC) of 0.08 percent'),
+      q('w10d3q2', 'You keep yawning and can’t remember the last few miles. What should you do?', ['Open a window and keep on driving home', 'Pull over to a safe spot for a break', 'Turn up the radio nice and loud to stay awake', 'Speed up to get home sooner'], 1,
+        'If you notice signs of drowsiness, take a break, pull over to a safe spot, or switch drivers.', 37, 'You should take a break, pull over to a safe spot, or switch drivers'),
+      q('w10d3q3', 'Your 15-year-old friend rides in the back seat. Must they wear a seat belt?', ['Yes, front and back', 'No, only in the front', 'No, not on short trips', 'Only on the interstate'], 0,
+        'Anyone from age 6 up to 18 must be in a child restraint or seat belt in every seating position, front and back.', 35, 'in all seating positions (front and back)'),
+      q('w10d3q4', 'You’re driving your 5-year-old cousin. What must they ride in?', ['A seat belt in the back seat', 'Any seat with a seat belt', 'The front seat, air bag off', 'A safety seat or booster seat'], 3,
+        'A child under six must be in a child restraint system (a safety seat or booster seat), not just a seat belt.', 35, 'A child under six years old must be secured in a child restraint system (a safety seat or booster seat, not a seat belt)'),
+      q('w10d3q5', 'Why keep a water bottle off the floor by the driver’s feet?', ['It could scratch and stain the floor mats', 'It could set off the air bag in a crash', 'It could roll under the brake pedal', 'It makes the car use up more gas over time'], 2,
+        'Make sure no objects on the floor could roll under the brake pedal and make it hard or impossible to brake.', 35, 'no objects on the floor that could roll under the brake pedal'),
+      qd('w10d3q6', 'You have an instruction permit. Which of these may supervise your driving?', ['Your 21-year-old sister', 'Your 18-year-old cousin', 'A 20-year-old family friend', 'Your 19-year-old brother'], 0,
+        'Adult supervision includes an immediate family member at least 21 years old, who has a valid driver’s license.', 'permit', 'An immediate family member at least 21 years of age'),
+      qd('w10d3q7', 'With an instruction permit, how many passengers may you carry?', ['One, plus the adult', 'Two, plus the adult', 'As many as can fit inside the car', 'No more than the seat belts'], 3,
+        'With a permit you can’t carry more passengers than the number of seat belts in your vehicle.', 'permit', 'Carry more passengers than the number of seat belts in your vehicle')
+    ]
+  },
+  {
+    id: 'w10d4', title: 'Your car, breakdowns and traffic stops',
+    key: [k('Check tire tread with a penny, Lincoln’s head first: if the tread doesn’t reach the top of his head, replace the tire.', 24, 'the tire is unsafe and should be replaced'),
+      k('Never leave the engine running in a garage: exhaust fumes can kill.', 25, 'Fumes from a leaky exhaust can cause death in a very short time'),
+      k('Brakes fail: pump the pedal, then set the parking brake slowly, then shift to lower gears.', 62, 'Pump the brake pedal several times'),
+      k('Pulled over: stop in a clear area out of traffic, turn off the car, keep your hands on the wheel, and follow the officer’s instructions.', 64, 'keep your hands visible (recommended on the steering wheel)')],
+    videos: [{ yt: 'SzBO1CkIP8M', title: 'TireWise: Life of a Tire', channel: 'SaferCarTV', len: '1:40' },
+      { yt: 'DswOF-reMRo', title: 'Dashboard Warning Lights Explained | Quick Tip', channel: 'Don Wheaton Chevrolet Buick GMC Cadillac Ltd', len: '2:08',
+      iowa: 'This video is from Canada. Iowa’s manual says: follow the maintenance schedule in your vehicle owner’s manual, and have a mechanic check brakes that are noisy, smell odd, or sink to the floor.' },
+      { yt: '6LrbFAvX4cA', title: 'What To Do If Your Car Brakes Fail', channel: 'Young Drivers', len: '1:55',
+      iowa: 'This video is from Canada. Iowa’s manual says: pump the brake pedal; if that doesn’t work, set the parking brake slowly; then shift to lower gears and find a safe place to stop.' },
+      { yt: 'C_t-AOUrm0w', title: 'Here\'s what to do when you get pulled over', channel: 'KCCI', len: '1:55' }],
+    questions: [
+      q('w10d4q1', 'You push a penny into your tire’s tread, Lincoln’s head first. When is the tire unsafe?', ['When the tread hides all of his head', 'When you can see the top of his head', 'When the penny won’t go in the tread', 'When the penny comes out dirty'], 1,
+        'If the tread does not come at least to the top of Lincoln’s head, the tire is unsafe and should be replaced.', 24, 'If the tread does not come at least to the top of Lincoln’s head, the tire is unsafe'),
+      q('w10d4q2', 'When should you check your tires’ air pressure?', ['Right after a long drive', 'When the tires are warm', 'When the tires are cold', 'Only when one looks flat'], 2,
+        'Check tire pressure with a gauge when the tires are cold.', 24, 'Check tire air pressure with an air pressure gauge when the tires are cold'),
+      q('w10d4q3', 'Your brakes suddenly stop working. What should you try first?', ['Pump the brake pedal several times', 'Shift into park right away to stop the car', 'Turn the engine off right away to stop', 'Wait and see if the car slows on its own'], 0,
+        'Pump the brake pedal several times; this often builds enough pressure to stop.', 62, 'Pump the brake pedal several times'),
+      q('w10d4q4', 'Your brakes have failed and you reach for the parking brake. How should you set it?', ['All at once, pulling as hard as you can', 'Only after shifting into park', 'In short, hard yanks', 'Slowly, so the rear wheels don’t lock'], 3,
+        'Engage the parking brake slowly so you don’t lock the rear wheels and skid; be ready to release it if the car starts to skid.', 62, 'Engage the parking brake slowly so you do not lock the rear wheels'),
+      q('w10d4q5', 'Your headlights suddenly go out at night. What should you try first?', ['Your dome light, to see the road', 'The headlight switch, a few times', 'Driving on by the streetlights', 'Calling for a tow from your lane'], 1,
+        'If your headlights go out: try the headlight switch a few times, then the high beams, then the flashers, turn signals or fog lights, and pull off the road.', 62, 'Try the headlight switch a few times'),
+      q('w10d4q6', 'A police car signals you to stop. Where should you pull over?', ['Right where you are, in your own lane', 'In the left lane, close to the median', 'A clear area, out of the travel lane', 'Wherever you can stop the fastest'], 2,
+        'Carefully pull over to a clear area when it’s safe; don’t stop in the travel lane. On busy roads a parking lot or quiet side street may be safest.', 64, 'carefully pull over to a clear area when it is safe. Do not stop in the travel lane'),
+      q('w10d4q7', 'You’ve pulled over for an officer. Where should your hands be?', ['In your lap', 'Reaching for your papers', 'Out the open window', 'On the steering wheel'], 3,
+        'Turn off the vehicle, keep your hands visible (on the steering wheel is recommended), stay calm, and follow the officer’s instructions.', 64, 'keep your hands visible (recommended on the steering wheel)')
+    ]
+  },
+  { id: 'w10d5', title: 'Unit 10 test', review: true, videos: [], questions: [] }
 ];
