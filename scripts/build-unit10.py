@@ -1,3 +1,4 @@
+# FIRST DRAFT ONLY: unit 10 was fixed after its blind check and pinned on Dec 2, 2026 (driving-course.js). Do not rerun --write.
 #!/usr/bin/env python3
 # Unit 10 (the driver and the car): the lessons' data, written into driving-course.js in one edit (Dec 2, 2026).
 # Facts read on the manual's page pictures (pp. 23-25, 34-38, 62, 64) and the saved Iowa DOT permit page.
