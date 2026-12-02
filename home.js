@@ -1,11 +1,11 @@
 // Home: one button per person, each with a one-line "right now".
-import { watch, statusPill } from './store.js?v=1796251231';
-import { KIDS, applyConfig, timerResult } from './routines.js?v=1796251231';
-import * as L from './lists.js?v=1796251231';
-import { nowLine } from './nowview.js?v=1796251231';
-import { owedItems } from './owed.js?v=1796251231';
-import { isParent, isParentPhone, legacyUnlocked, setParent } from './parent.js?v=1796251231';
-import { addDays } from './store.js?v=1796251231';
+import { watch, statusPill } from './store.js?v=1796251353';
+import { KIDS, applyConfig, timerResult } from './routines.js?v=1796251353';
+import * as L from './lists.js?v=1796251353';
+import { nowLine } from './nowview.js?v=1796251353';
+import { owedItems } from './owed.js?v=1796251353';
+import { isParent, isParentPhone, legacyUnlocked, setParent } from './parent.js?v=1796251353';
+import { addDays } from './store.js?v=1796251353';
 
 const $ = (id) => document.getElementById(id);
 const IDS = ['routines', 'eli-run', 'eli-drive', 'isaiah', 'eli', 'trombone', 'zay', 'eli-trials', 'config'];
