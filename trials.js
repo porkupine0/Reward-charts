@@ -1,12 +1,12 @@
-import { watch, save, ymd, parseYmd, addDays, mondayOf, shortDate, esc, statusPill } from './store.js?v=1796195542';
-import { askParent } from './parent.js?v=1796195542';
-import { celebrate } from './streaks.js?v=1796195542';
-import { PLAN_START, trialOn } from './plan.js?v=1796195542';
+import { watch, save, ymd, parseYmd, addDays, mondayOf, shortDate, esc, statusPill } from './store.js?v=1796196202';
+import { askParent } from './parent.js?v=1796196202';
+import { celebrate } from './streaks.js?v=1796196202';
+import { PLAN_START, trialOn } from './plan.js?v=1796196202';
 
 const ID = 'eli-trials';
 
 // Prize levels, smallest to biggest. The lists can be changed on the Settings page.
-import { SETTINGS, applySettings } from './settings.js?v=1796195542';
+import { SETTINGS, applySettings } from './settings.js?v=1796196202';
 export const LEVELS = ['Small', 'Medium', 'Big', 'Huge', 'Grand'];
 const T1 = 'Small', T2 = 'Medium', T3 = 'Big', T4 = 'Huge', T5 = 'Grand';
 const tierName = (lvl) => lvl;

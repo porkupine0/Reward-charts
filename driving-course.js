@@ -582,5 +582,96 @@ export const LESSONS = [
         'Avoid passing where a vehicle may enter the road ahead of you, such as intersections and driveways.', 45, 'Avoid passing in places where a vehicle may enter the roadway ahead of you such as intersections and driveways.')
     ]
   },
-  { id: 'w6d5', title: 'Unit 6 test', review: true, videos: [], questions: [] }
+  { id: 'w6d5', title: 'Unit 6 test', review: true, videos: [], questions: [] },
+  {
+    id: 'w7d1', title: 'School buses',
+    key: [k('Bus coming toward you with amber lights flashing: slow to 20 mph or less and be ready to stop.', 20, 'slow your vehicle to no more than 20 mph and be prepared to stop.'),
+      k('Behind a stopped bus: stop no closer than 15 feet, and stay stopped until the arm is in and the bus moves.', 20, 'Stop no closer than 15 feet from the rear of the bus'),
+      k('Four or more lanes, bus in the opposite lanes: you don’t need to stop.', 20, 'you do not need to stop, even if the bus has stopped with lights flashing and stop arm out.')],
+    videos: [{ yt: '06ertMlQ8Ig', title: 'When to stop for school buses in Iowa', channel: 'KWQC News', len: '1:53' },
+      { yt: 'dOjXX0dZx3s', title: 'School Bus Stop Laws Explained: When Do You Have to Stop?', channel: 'Driving Explained', len: '4:48',
+      iowa: 'Iowa’s rules: on a road with three lanes or fewer, everyone stops for a stopped school bus; with four or more lanes, only traffic coming up behind it stops. Where this video differs, Iowa’s manual wins.' }],
+    questions: [
+      q('w7d1q1', 'On a two-lane road, a school bus coming toward you starts flashing amber lights. How fast may you go, at most?', ['15 mph', '20 mph', '25 mph', '30 mph'], 1,
+        'When a bus coming toward you flashes amber lights, slow to no more than 20 mph and be ready to stop.', 20, 'slow your vehicle to no more than 20 mph and be prepared to stop.'),
+      q('w7d1q2', 'You stop behind a school bus with its stop arm out. How much room do you leave behind it, at least?', ['5 feet', '10 feet', '15 feet', '25 feet'], 2,
+        'Stop no closer than 15 feet from the rear of the bus.', 20, 'Stop no closer than 15 feet from the rear of the bus'),
+      q('w7d1q3', 'You’re stopped in front of a school bus that has its stop arm out, facing it. When may you go?', ['Once the last child reaches the curb', 'Once the stop arm is pulled back in', 'Once the bus driver waves you on', 'Once the red lights start to flash amber'], 1,
+        'Meeting the bus from the front, stay stopped until the stop arm is retracted, then go with caution.', 20, 'Remain stopped until the stop arm is retracted.'),
+      q('w7d1q4', 'You’re stopped behind a school bus with its stop arm out. When may you go?', ['Once the arm is in, even if it hasn’t moved', 'Once the children are off the road', 'Once the red lights stop flashing', 'Once the arm is in and the bus moves'], 3,
+        'From behind, stay stopped until the stop arm is retracted and the bus starts moving again.', 20, 'remain stopped until the stop arm is retracted and the school bus starts moving again.'),
+      q('w7d1q5', 'On a four-lane highway, a school bus in the opposite lanes stops with its arm out. What do you do?', ['Stop, as on any two-lane road', 'Slow to 20 mph and stop if children cross', 'Keep going carefully, without stopping', 'Stop only if there’s no median'], 2,
+        'Meeting a bus in one of the two (or more) opposite lanes, you don’t need to stop; it’s the only time you may pass a stopped bus.', 20, 'you do not need to stop, even if the bus has stopped with lights flashing and stop arm out.'),
+      q('w7d1q6', 'One lane each way plus a center turn lane: a bus across from you stops with its arm out. What do you do?', ['Keep going: it’s across the center lane', 'Stop: on three lanes, everyone stops', 'Slow down, but keep moving past it', 'Stop only if children are crossing'], 1,
+        'On a road of three lanes or fewer, all vehicles must stop for a stopped school bus.', 20, '3 lanes or fewer: all vehicles must stop')
+    ]
+  },
+  {
+    id: 'w7d2', title: 'Emergency vehicles, Move Over, and after a crash',
+    key: [k('Lights and siren from any direction: pull over to the right edge; stay 500 feet behind it.', 19, 'Pull over to the right edge of the road, or as near to the right as possible'),
+      k('Stopped vehicle with flashing lights: change lanes, or slow down and be ready to stop.', 22, 'you must slow down and be prepared to stop.'),
+      k('Crash with no injuries and the car can move: move it out of the traffic lanes.', 22, 'Iowa law requires that you move your vehicle out of the driving lanes of traffic if the vehicle is operable and can be safely moved.')],
+    videos: [{ yt: 'r2MYCsumOnI', title: 'Move Over or Slow Down', channel: 'Iowa DOT Answers', len: '2:51' },
+      { yt: '_4DApIKjEI0', title: 'What to Do After a Collision Video', channel: 'AAA', len: '1:38',
+      iowa: 'Iowa’s manual: if no one is hurt and your car can be moved, move it out of the traffic lanes first (Steer It-Clear It), then call 911.' }],
+    questions: [
+      q('w7d2q1', 'A fire truck with its lights and siren on comes up behind you. What do you do?', ['Speed up so you stay ahead of it', 'Stop right where you are in your lane', 'Move into the left lane to let it by', 'Pull over to the right as far as you can'], 3,
+        'Pull over to the right edge of the road, or as near to the right as you can, for an emergency vehicle from any direction.', 19, 'Pull over to the right edge of the road, or as near to the right as possible'),
+      q('w7d2q2', 'The fire truck has passed you. How far behind it should you stay?', ['At least 100 feet', 'At least 200 feet', 'At least 500 feet', 'At least 1,000 feet'], 2,
+        'Stay at least 500 feet behind any emergency vehicle using lights and sirens.', 19, 'Stay at least 500 feet behind any emergency vehicle using lights and sirens.'),
+      q('w7d2q3', 'Which of these stopped vehicles with flashing lights does the Move Over law cover?', ['A garbage or recycling truck', 'A school bus loading children', 'A car stopped at a red light', 'A parked car with no lights on'], 0,
+        'The law covers stopped emergency, tow, maintenance, construction, garbage and recycling vehicles with flashing lights.', 22, 'Any stopped emergency, tow, recovery, maintenance, construction, solid waste, or recycling collection vehicle'),
+      q('w7d2q4', 'A police car is stopped on the shoulder with flashing lights, and traffic blocks the next lane. What must you do?', ['Keep your speed and stay in your lane', 'Slow down and be ready to stop', 'Stop in your lane until it leaves', 'Honk so the officer knows you’re there'], 1,
+        'If you can’t change lanes, you must slow down and be prepared to stop.', 22, 'If a lane change is not possible, prohibited by law, or unsafe, you must slow down and be prepared to stop.'),
+      q('w7d2q5', 'You’re in a small crash. No one is hurt and your car still drives. What does Iowa law say to do first?', ['Leave it where it is for the police', 'Wait in the car for the tow truck', 'Move it out of the traffic lanes', 'Swap insurance details right there'], 2,
+        'With no injuries, Iowa law says to move your car out of the driving lanes if it’s safe to drive.', 22, 'Iowa law requires that you move your vehicle out of the driving lanes of traffic if the vehicle is operable and can be safely moved.'),
+      q('w7d2q6', 'The police arrive after your crash. What should you have ready to show them?', ['Insurance, registration and license', 'License, title and a repair estimate', 'Insurance card and photos of the damage', 'Registration and a witness’s phone number'], 0,
+        'Be ready to give the officer your insurance information, vehicle registration and driver’s license.', 63, 'Vehicle insurance information')
+    ]
+  },
+  {
+    id: 'w7d3', title: 'Large trucks and farm equipment',
+    key: [k('If you can’t see the truck driver in the truck’s mirror, the driver can’t see you.', 57, 'If you can’t see the truck driver in the truck’s mirror, the truck driver can’t see you.'),
+      k('Trucks take much longer to stop: don’t pull in front of one and slow down.', 57, 'Trucks and buses take much longer to stop in comparison to cars.'),
+      k('Trucks swing wide left to turn right: never cut in between a truck and the curb.', 57, 'Cutting in between the truck and the curb increase the possibility of a crash.')],
+    videos: [{ yt: 'rHNUZn4e1ps', title: 'Sharing the Road with Trucks: Episode 2', channel: 'VTTI’s Sharing the Road Video Series', len: '4:19' },
+      { yt: 'j_FfI8TDOD0', title: 'Our Roads, Our Safety Overview Video', channel: 'FMCSA', len: '1:54' }],
+    questions: [
+      q('w7d3q1', 'You’re beside a semi and can’t see its driver in the truck’s side mirror. What does that tell you?', ['You’re too far back to matter', 'The mirror is aimed at the trailer', 'The driver can’t see you either', 'The driver sees you on a camera'], 2,
+        'If you can’t see the truck driver in the truck’s mirror, the truck driver can’t see you: you’re in a no-zone.', 57, 'If you can’t see the truck driver in the truck’s mirror, the truck driver can’t see you.'),
+      q('w7d3q2', 'You’re passing a semi. When may you pull back in front of it?', ['As soon as your back bumper clears its cab', 'When its front shows in your rearview mirror', 'When its driver flashes the headlights', 'When you’re one car length ahead of it'], 1,
+        'Look for the front of the truck in your rearview mirror before you pull in front.', 57, 'look for the front of the truck in your rearview mirror before pulling in front'),
+      q('w7d3q3', 'Why is it dangerous to pull in front of a semi and then slow down?', ['Its driver can always see you in front', 'Its brakes work only at high speeds', 'It must keep its speed on a highway', 'It needs much longer to stop than a car'], 3,
+        'Trucks and buses take much longer to stop than cars, so cutting in front can force an emergency stop.', 57, 'Trucks and buses take much longer to stop in comparison to cars.'),
+      q('w7d3q4', 'At a corner, a semi ahead swings out to the left with its right signal on. What is it doing?', ['Making room for a right turn', 'Changing its mind about the turn', 'Getting ready to pass you', 'Pulling over to let you go first'], 0,
+        'Truck drivers sometimes need to swing wide to the left to make a right turn safely; watch their signals.', 57, 'Truck drivers sometimes need to swing widely to the left in order to safely negotiate a right turn.'),
+      q('w7d3q5', 'That semi turning right leaves a gap between it and the curb. What should you do?', ['Drive into the gap to turn right', 'Pass it on the right, quickly', 'Stay back and give it room', 'Honk so the driver sees you'], 2,
+        'Cutting in between a truck and the curb makes a crash more likely; give trucks lots of room.', 57, 'Cutting in between the truck and the curb increase the possibility of a crash.'),
+      q('w7d3q6', 'You’re behind a combine near a field entrance that has no sign. What should you expect?', ['It will signal clearly before turning', 'It must pull over to let you pass', 'It will keep going to a marked road', 'It may swing wide to turn in'], 3,
+        'Large farm equipment may make wide turns at unmarked entrances, and its turn signal may be hard to see.', 56, 'Large farm equipment may make wide turns at unmarked entrances.')
+    ]
+  },
+  {
+    id: 'w7d4', title: 'Motorcycles, bicycles, and hot cars',
+    key: [k('Passing a motorcycle: give it a full lane, like a car.', 58, 'When passing a motorcycle, allow a full lane for the motorcycle; never crowd into the same lane as the cycle.'),
+      k('Before a right turn, watch for bicyclists coming up from behind.', 58, 'Watch for bicyclists coming from behind, especially before turning right.'),
+      k('Never leave a child or pet alone in a closed car: it can pass 160 degrees in under 10 minutes.', 59, 'the inside of a vehicle can soar above 160 degrees in less than 10 minutes.')],
+    videos: [{ yt: '2gDCHSsOxmM', title: 'A Second Look: Sharing the Road with Motorcycles', channel: 'Notion Pictures', len: '8:14',
+      iowa: 'Iowa’s manual: give a motorcycle a full lane when you pass, and stay at least 3 to 4 seconds behind it, farther when the road is wet.' }],
+    questions: [
+      q('w7d4q1', 'You’re passing a motorcycle on a two-lane road. How much room do you give it?', ['Half the lane is enough room', 'A full lane, the same as a car', 'Just enough to clear its mirror', 'Share its lane if it rides to the right'], 1,
+        'Give a motorcycle a full lane when you pass; never crowd into its lane.', 58, 'When passing a motorcycle, allow a full lane for the motorcycle; never crowd into the same lane as the cycle.'),
+      q('w7d4q2', 'The road is wet and you’re behind a motorcycle. What should you do?', ['Stay even farther back than usual', 'Follow closer so the rider sees you', 'Keep the usual two seconds back', 'Pass it before it has to stop'], 0,
+        'When the road is wet or slippery, stay farther behind: a motorcycle can be unstable when it stops quickly.', 58, 'When the road is wet or slippery, stay further behind.'),
+      q('w7d4q3', 'You’re about to turn right. What does the manual say to watch for coming from behind?', ['Buses', 'Police cars', 'Bicyclists', 'Delivery trucks'], 2,
+        'Watch for bicyclists coming from behind, especially before turning right.', 58, 'Watch for bicyclists coming from behind, especially before turning right.'),
+      q('w7d4q4', 'How does the manual say to spot bicyclists at night?', ['Listen for their bike bells', 'Look for them on the sidewalk', 'Use your high beams in town', 'Watch for their reflectors or lights'], 3,
+        'Look for bicyclists at night and watch for their reflectors or lights.', 58, 'Look for bicyclists at night and watch for their reflectors or lights.'),
+      q('w7d4q5', 'On a mild 78-degree day, how hot can the inside of a parked car get in just minutes?', ['85 degrees', '90 degrees', '100 degrees', '120 degrees'], 2,
+        'Even on a mild 78-degree day, a parked car can reach 100 degrees inside in minutes; on hot days it can pass 160.', 59, 'Even on a mild, 78 degree day, the inside of a parked vehicle can reach 100 degrees in minutes.'),
+      q('w7d4q6', 'A child is locked in a hot car and seems to be suffering from the heat. What does Iowa law allow?', ['Only waiting by the car for police', 'Breaking a window to help them', 'Pushing the car into the shade', 'Nothing unless you’re a parent'], 1,
+        'Call 911; in Iowa it’s legal to break a vehicle’s window to give medical help to a person or animal trapped inside.', 59, 'In Iowa it is legal for you to break a vehicle’s window in order to provide medical attention to a person or animal trapped inside.')
+    ]
+  },
+  { id: 'w7d5', title: 'Unit 7 test', review: true, videos: [], questions: [] }
 ];
