@@ -1,0 +1,20 @@
+  // Progress test 3 (Form D) opens once the Unit 6 test is done: shown first, 25 questions, its four drawn signs.
+  await p.clock.setFixedTime(new Date(2027, 0, 11, 16, 0)); // Mon Jan 11
+  await p.goto(B + 'index.html');
+  await p.evaluate(async () => {
+    const T = await import('./driving-tests.js?v=' + window.__V), C = await import('./driving-course.js?v=' + window.__V);
+    const answers = {}, done = {}, approved = {};
+    for (const f of ['A', 'B', 'C']) T.FORMS[f].forEach((q) => { answers[q.id] = { [{ A: 'base', B: 'p1', C: 'p2' }[f]]: { ok: true, pick: q.answer, on: '2026-11-21' } }; });
+    let d = new Date(2026, 10, 23);
+    C.LESSONS.slice(0, C.LESSONS.findIndex((l) => l.id === 'w6d5') + 1).forEach((l) => { const k = d.toISOString().slice(0, 10); done[l.id] = k; approved[l.id] = '2026-11-21'; d.setDate(d.getDate() + 1); });
+    const days = {};
+    for (let x = new Date(2027, 0, 4); x <= new Date(2027, 0, 11); x.setDate(x.getDate() + 1)) days[x.toISOString().slice(0, 10)] = { eli: { chore: true, chore2: true, xchore: true } };
+    localStorage.clear();
+    sessionStorage.setItem('mockdb', JSON.stringify({ charts: { routines: { days }, 'eli-drive': { approved, done, answers, watched: { base: '2026-11-21', p1: '2026-12-04', p2: '2026-12-18' } } } }));
+  });
+  await visit('drive.html', 'form-d-open');
+  const h2s = await p.$$eval('#tests h2', (els) => els.map((e) => e.textContent));
+  check(h2s[0] === 'Progress test 3', 'after the Unit 6 test: Progress test 3 shown first (' + h2s.join(', ') + ')');
+  const start = await p.$('[data-tstart="p3"]');
+  if (start) { await start.click(); await p.waitForTimeout(200); }
+  check((await p.$$('#tests .dq')).length === 25 && (await p.$$('#tests .dq svg')).length >= 4, 'Form D: 25 questions, its four sign shapes drawn');
