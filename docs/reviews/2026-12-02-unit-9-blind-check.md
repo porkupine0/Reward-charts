@@ -18,3 +18,11 @@ the manual's only skid advice is in the brake-failure section (p.62), so "doesn'
 | w9d1q2, w9d1 key point | The quote left out the words tying it to glare | The quote now runs to "can help to reduce headlight glare" |
 
 The changed questions and key points go to one fresh recheck before the pin.
+
+## Recheck of the changed questions (fresh agent)
+All six keys agreed. Every explanation and quote is supported by its page and includes the deciding words.
+- **w9d4q4:** the answer was still the only hedge. The question now asks what to do next: "Watch for more deer nearby", against speeding up, honking, and swerving wide (which the manual warns against).
+- **Kept, fair traps:**
+  - w9d1q1 D: high beams are allowed on empty roads, but not "the whole way".
+  - w9d3q6 A: walking to a farmhouse.
+- **Export bug:** the first copy of the key-point file showed "undefined" in place of each point's text. The fixed file went back to the same reviewer, along with the new w9d4q4.
