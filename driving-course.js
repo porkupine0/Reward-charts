@@ -772,7 +772,7 @@ export const LESSONS = [
     videos: [{ yt: '_SSInig5Fxc', title: 'How to Use High Beams - Car Lights Explained', channel: 'Zutobi Drivers Ed', len: '3:21' },
       { yt: 'VkHxit723uM', title: 'How to Use Low Beam Headlights - Car Lights Explained', channel: 'Zutobi Drivers Ed', len: '3:06' }],
     questions: [
-      q('w9d1q1', 'It’s dark out, and you can’t see as far ahead as you can in daylight. What should you change?', ['Use your high beams the whole way home', 'Speed up to get home before it gets late', 'Slow down and leave more following distance', 'Stay close so you can follow taillights'], 2,
+      q('w9d1q1', 'It’s dark out, and you can’t see as far ahead as you can in daylight. What should you change?', ['Stay close and follow the taillights ahead', 'Speed up to get home before it gets late', 'Slow down and leave more following distance', 'Use your high beams the whole way home'], 2,
         'To make up for reduced visibility at night, lower your speed and increase your following distance.', 56, 'lower your speed and increase your following distance'),
       q('w9d1q2', 'An oncoming car’s headlights are glaring in your eyes. Where should you look?', ['Toward the right side of the road', 'Straight at the oncoming headlights', 'Toward the center line on your left', 'Down at the dashboard until it passes'], 0,
         'Looking toward the right side of the road helps reduce glare from oncoming headlights.', 56, 'Looking toward the right side of the road'),
@@ -796,7 +796,7 @@ export const LESSONS = [
     questions: [
       q('w9d2q1', 'It starts to drizzle. When should you turn on your wipers?', ['As soon as the windshield gets wet', 'Once the rain starts coming down hard', 'When you can no longer see well', 'After the first few miles of rain'], 0,
         'Turn on the wipers as soon as the windshield becomes wet.', 60, 'Turn on the wipers as soon as the windshield becomes wet'),
-      q('w9d2q2', 'The road is wet from rain. Can you use cruise control?', ['Yes, if you set it below the limit', 'Yes, but only on straight roads', 'No, not in wet or slippery conditions', 'No, unless you’re on the interstate'], 2,
+      q('w9d2q2', 'The road is wet from rain. Can you use cruise control?', ['Yes, if you set it below the limit', 'Yes, it helps keep your speed steady', 'No, never on a slippery road', 'No, unless you’re on the interstate'], 2,
         'Do not use cruise control in wet or slippery conditions.', 60, 'DO NOT USE CRUISE CONTROL IN WET OR SLIPPERY CONDITIONS'),
       q('w9d2q3', 'Your car stalls in floodwater. What should you do?', ['Stay inside until the water goes down', 'Keep trying to restart it and drive on', 'Push it to the side of the road', 'Leave the car and go to higher ground'], 3,
         'Don’t stay in a flooded vehicle: abandon it and move to higher ground.', 60, 'abandon the vehicle and move to higher ground'),
@@ -832,7 +832,7 @@ export const LESSONS = [
         'Moisture on bridges and overpasses freezes quickly because air circulates both above and below the road surface.', 61, 'due to circulating air both above and below the road surface'),
       q('w9d3q5', 'You’re passing a snowplow. Why leave extra room beside it?', ['It may stop to unload its salt', 'Its blade may stick out past the truck', 'Its lights may blind you as you pass', 'Its tires throw rocks to the sides'], 1,
         'Allow plenty of room when passing: plow blades may stick out farther than the plow vehicle is wide.', 61, 'Plow blades may be sticking out further than the width of the plow vehicle'),
-      q('w9d3q6', 'You’re stranded in the snow on the shoulder. Where is the safest place to be?', ['Walking to the nearest farmhouse', 'Standing outside beside your car', 'Down in the ditch, away from traffic', 'Inside your car, seat belt on'], 3,
+      q('w9d3q6', 'You’re stranded in the snow on the shoulder. Where is the safest place to be?', ['Walking to the nearest farmhouse', 'Standing outside beside your car', 'Flagging down cars on the roadside', 'Inside your car, seat belt on'], 3,
         'The safest place is inside your vehicle with your seat belt on. It shelters you and helps rescuers find you.', 61, 'The safest location is to remain inside your vehicle with your seat belt on')
     ]
   },
@@ -847,13 +847,13 @@ export const LESSONS = [
       { yt: 'uMS1PClnAJQ', title: '8 Tips For Avoiding a Deer-Vehicle Collision', channel: 'National Deer Association', len: '3:09',
       iowa: 'Iowa’s manual says: if an animal is in the road and there isn’t time to stop, don’t swerve or veer. Deer travel in groups, so look for more.' }],
     questions: [
-      q('w9d4q1', 'On a gravel road, your right wheels drift onto the loose shoulder. What will the shoulder tend to do?', ['Pull your car toward the ditch', 'Help your tires grip the road better', 'Slow your car down safely', 'Push your car back to the center'], 0,
+      q('w9d4q1', 'On a gravel road, your right wheels drift onto the loose shoulder. What will the shoulder tend to do?', ['Pull your car toward the ditch', 'Help your tires grip the road better', 'Make steering a little easier', 'Push your car back to the center'], 0,
         'Rural shoulders are soft; loose gravel there makes the car harder to control and pulls it toward the ditch.', 55, 'will pull your vehicle toward the ditch'),
       q('w9d4q2', 'You come to a gravel-road intersection with no stop or yield signs. What should you do?', ['Keep your speed if no dust shows', 'Honk and go through first', 'Slow down and be ready to stop', 'Speed up to clear it quickly'], 2,
         'At uncontrolled intersections, all drivers should use caution, slow down, and be prepared to stop for oncoming traffic.', 55, 'All drivers should use caution, slow down, and be prepared to stop for oncoming traffic'),
       q('w9d4q3', 'When should you be most on the lookout for deer?', ['Around noon', 'At sunrise and sunset', 'Around midnight', 'In the early afternoon'], 1,
         'Watch for animals while driving, especially at sunrise and sunset.', 57, 'especially at sunrise and sunset'),
-      q('w9d4q4', 'A deer runs across the road ahead of you and into the ditch. What should you expect?', ['It may turn and run back across', 'It was most likely alone', 'Deer that cross won’t come back', 'More deer may be close behind'], 3,
+      q('w9d4q4', 'A deer runs across the road ahead of you and into the ditch. What should you expect?', ['Its herd has likely already crossed', 'It was most likely alone', 'Deer that cross won’t come back', 'More deer may be close behind'], 3,
         'Deer travel in groups, so always look for more animals if you see one.', 57, 'Deer travel in groups, so always look for more animals if one is seen'),
       q('w9d4q5', 'Which months are the peak months for deer crashes in Iowa?', ['October, November and May', 'June, July and August', 'December, January and February', 'March, April and September'], 0,
         'October, November and May are the peak months for deer collisions, but they can happen any time of year.', 57, 'October, November and May are the peak months for deer collisions')
