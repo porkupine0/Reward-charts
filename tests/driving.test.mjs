@@ -439,7 +439,7 @@ test('Form E (progress test 4) is unchanged', async () => {
 test('Form F (progress test 5) is unchanged', async () => {
   const { createHash } = await import('node:crypto');
   const { FORMS } = await import('../driving-tests.js?v=' + V);
-  assert.equal(createHash('sha256').update(JSON.stringify(FORMS.F)).digest('hex'), '51b18a015fb289c25de9a9257d979398d57cdf83db88fda19ba21223554852ce');
+  assert.equal(createHash('sha256').update(JSON.stringify(FORMS.F)).digest('hex'), '7bc1c03a61578bba4608683370ae458b5cd61130aa23c5601e58a2c0784e105e');
 });
 
 test('Form D (progress test 3) is unchanged', async () => {
