@@ -46,7 +46,10 @@
  {
   "src": "p.20",
   "topic": "School buses and emergency vehicles",
-  "used": [],
+  "used": [
+   "tB08",
+   "tC08"
+  ],
   "text": "stop no closer than 15 feet from the rear of the bus, and remain stopped until the stop arm is retracted and the school bus starts moving again."
  },
  {
@@ -68,7 +71,10 @@
  {
   "src": "p.20",
   "topic": "School buses and emergency vehicles",
-  "used": [],
+  "used": [
+   "tB08",
+   "tC08"
+  ],
   "text": "stop no closer than 15 feet from the rear of the bus, and remain stopped until the stop arm is retracted and the school bus starts moving again."
  },
  {
@@ -90,13 +96,17 @@
  {
   "src": "p.21",
   "topic": "Other",
-  "used": [],
+  "used": [
+   "tC19"
+  ],
   "text": "closer than 20 feet from a fire station entrance."
  },
  {
   "src": "p.21",
   "topic": "Railroad crossings and work zones",
-  "used": [],
+  "used": [
+   "tC18"
+  ],
   "text": "closer than 50 feet from a railroad crossing."
  },
  {
@@ -110,7 +120,9 @@
  {
   "src": "p.21",
   "topic": "Signs",
-  "used": [],
+  "used": [
+   "tC17"
+  ],
   "text": "closer than 10 feet from a stop sign."
  },
  {
@@ -218,7 +230,9 @@
  {
   "src": "p.37",
   "topic": "Alcohol and phones",
-  "used": [],
+  "used": [
+   "tC14"
+  ],
   "text": "oper ating while intoxic ated (owi) the official name for the offense of drunk driving is \"operating while intoxicated\" and is defined as having a blood alcohol concentration (bac) of .08 or higher or operating with any amount of controlled substance in your system."
  },
  {
@@ -258,46 +272,58 @@
  {
   "src": "p.37",
   "topic": "Alcohol and phones",
-  "used": [],
+  "used": [
+   "tC14"
+  ],
   "text": "an underage driver is considered to be operating while intoxicated being awake for 18 hours straight is as impairing as a blood alcohol concentration (bac) of 0.08 percent, which is legally drunk and leaves you at equal risk for a crash."
  },
  {
   "src": "p.40",
   "topic": "Speed, turns, passing and lights",
-  "used": [],
+  "used": [
+   "w5d4q1",
+   "w5d4q6",
+   "w5d4 key 1"
+  ],
   "text": "(see figure 4.1) figure 4. 1: stopping distance stopping distance reaction distance + braking distance = stopping distance mph 20 44ft + 25ft = 69ft 30 66ft + 40 88ft 50 110ft 60 132ft 70 154ft pag e 40 57ft + = 123ft 101ft + = 158ft + 189ft = 227ft + 268ft = 310ft 359ft = 464ft"
  },
  {
   "src": "p.41",
   "topic": "Speed, turns, passing and lights",
-  "used": [],
+  "used": [
+   "tC16"
+  ],
   "text": "at speeds of 40 mph, a four- to five-second following distance is recommended."
  },
  {
   "src": "p.41",
   "topic": "Speed, turns, passing and lights",
-  "used": [],
+  "used": [
+   "w5d4q2"
+  ],
   "text": "figure 4.2: 3- to 4- second rule using br ake lights to communic ate with other drivers if you are going to stop or slow down at a place where another driver does not expect it, or if the vehicle behind you is following too closely, tap your brake pedal three or four times quickly."
  },
  {
   "src": "p.42",
   "topic": "Speed, turns, passing and lights",
-  "used": [],
+  "used": [
+   "w5d1q5"
+  ],
   "text": "for example, a vehicle traveling 60 mph will travel 3 times further than a vehicle traveling 30 mph before coming to a stop."
  },
  {
   "src": "p.42",
   "topic": "Speed, turns, passing and lights",
-  "used": [
-   "tB15"
-  ],
+  "used": [],
   "text": "20 mph in any business district"
  },
  {
   "src": "p.42",
   "topic": "Speed, turns, passing and lights",
   "used": [
-   "tA15"
+   "tA15",
+   "w5d1q2",
+   "w5d1 key 3"
   ],
   "text": "25 mph in a residential district or school district"
  },
@@ -310,39 +336,49 @@
  {
   "src": "p.42",
   "topic": "Speed, turns, passing and lights",
-  "used": [],
+  "used": [
+   "w5d1q6"
+  ],
   "text": "45 mph for any vehicle pulling another vehicle"
  },
  {
   "src": "p.42",
   "topic": "Speed, turns, passing and lights",
-  "used": [],
+  "used": [
+   "tB15"
+  ],
   "text": "50 mph on unsurfaced secondary roads from sunset until sunrise, and for all trucks on secondary roads at any time of day"
  },
  {
   "src": "p.42",
   "topic": "Highways, weather and road types",
-  "used": [],
+  "used": [
+   "tC15",
+   "w6d2q3"
+  ],
   "text": "60 mph on all primary roads, urban interstate highways, and secondary roads, including unpaved roads from sunrise to sunset"
  },
  {
   "src": "p.42",
   "topic": "Highways, weather and road types",
-  "used": [],
+  "used": [
+   "w5d1q4"
+  ],
   "text": "70 mph on rural interstate highways a lower limit may be set for any conditions listed above."
  },
  {
   "src": "p.42",
   "topic": "Highways, weather and road types",
-  "used": [],
+  "used": [
+   "tB16"
+  ],
   "text": "on the interstate system there is a minimum speed of 40 mph."
  },
  {
   "src": "p.43",
   "topic": "Speed, turns, passing and lights",
   "used": [
-   "tA16",
-   "tB16"
+   "tA16"
   ],
   "text": "iowa law requires you to signal at least 100 feet before a turn if the speed limit is 45 mph or less and if the speed limit is faster than 45 mph, you must signal at least 300 feet before you turn."
  },
@@ -350,7 +386,8 @@
   "src": "p.46",
   "topic": "Speed, turns, passing and lights",
   "used": [
-   "tB17"
+   "tB17",
+   "w6d4q4"
   ],
   "text": "do not pass within 100 feet of an intersection."
  },
@@ -358,7 +395,8 @@
   "src": "p.46",
   "topic": "Speed, turns, passing and lights",
   "used": [
-   "tB17"
+   "tB17",
+   "w6d4q4"
   ],
   "text": "pag e 46 do not pass within 100 feet of a narrow bridge, viaduct, or tunnel that has a sign posted to let you know it is there."
  },
@@ -366,7 +404,8 @@
   "src": "p.46",
   "topic": "Railroad crossings and work zones",
   "used": [
-   "tB17"
+   "tB17",
+   "w6d4q4"
   ],
   "text": "do not pass within 100 feet of a railroad crossing."
  },
@@ -422,7 +461,9 @@
  {
   "src": "p.60",
   "topic": "Other",
-  "used": [],
+  "used": [
+   "tC22"
+  ],
   "text": "as little as 6 inches of water may sweep away a vehicle, including suvs and pickups."
  },
  {
@@ -442,7 +483,9 @@
  {
   "src": "p.63",
   "topic": "Highways, weather and road types",
-  "used": [],
+  "used": [
+   "tC23"
+  ],
   "text": "it is state law to report a crash to the police involving injury or death to another person, or property damage of more than $1,500."
  },
  {
