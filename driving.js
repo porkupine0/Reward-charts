@@ -1,4 +1,4 @@
-import { checkSign } from './signs.js?v=1796304512';
+import { checkSign } from './signs.js?v=1796305233';
 // Eli's driving course: the rules, with no page and no content (content lives in driving-course.js later).
 // A lesson is { id, title, review?, videos: [...], questions: [{ id, q, choices, answer, why, ref }] }.
 // Progress (stored per lesson and question, never as lists):
@@ -357,3 +357,10 @@ export function guessReport(name, qs) {
   });
   return { ranks, worst, issues, lone };
 }
+
+// Iowa DOT's online practice test, scores a parent types in (Parents page): eli-drive/dot/<date>_<id> = { right, total }.
+// He needs DOT_PASSES passes of 80% or better before booking the real test.
+export const DOT_PASSES = 3;
+export const dotTries = (drive) => Object.entries((drive || {}).dot || {}).filter(([, v]) => v && v.total > 0 && v.right >= 0 && v.right <= v.total)
+  .map(([k, v]) => ({ key: k, on: k.slice(0, 10), right: v.right, total: v.total, pass: v.right / v.total >= 0.8 })).sort((a, b) => a.key < b.key ? -1 : 1);
+export const dotPasses = (drive) => dotTries(drive).filter((t) => t.pass).length;

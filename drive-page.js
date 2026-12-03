@@ -1,13 +1,13 @@
 // Eli's Driving page: today's lesson (video, Watched, 5 questions), past lessons' answers, and the
 // parent preview (approve or skip each lesson before Eli sees it).
-import { watch, save, isLive, ymd, parseYmd, mondayOf, esc, statusPill } from './store.js?v=1796304512';
-import { applyConfig } from './routines.js?v=1796304512';
-import { askParent } from './parent.js?v=1796304512';
-import * as L from './lists.js?v=1796304512';
-import { lessonFor, quizFor, FINAL_PER_LESSON, isApproved, isSkipped, testScore, openSittings, refLabel } from './driving.js?v=1796304512';
-import { signSvg } from './signs.js?v=1796304512';
-import * as COURSE from './driving-course.js?v=1796304512';
-import { FORMS, SITTINGS, PASS } from './driving-tests.js?v=1796304512';
+import { watch, save, isLive, ymd, parseYmd, mondayOf, esc, statusPill } from './store.js?v=1796305233';
+import { applyConfig } from './routines.js?v=1796305233';
+import { askParent } from './parent.js?v=1796305233';
+import * as L from './lists.js?v=1796305233';
+import { lessonFor, quizFor, FINAL_PER_LESSON, isApproved, isSkipped, testScore, openSittings, refLabel, dotTries, dotPasses, DOT_PASSES } from './driving.js?v=1796305233';
+import { signSvg } from './signs.js?v=1796305233';
+import * as COURSE from './driving-course.js?v=1796305233';
+import { FORMS, SITTINGS, PASS } from './driving-tests.js?v=1796305233';
 
 const $ = (id) => document.getElementById(id);
 const ID = 'eli-drive';
@@ -45,6 +45,7 @@ function questionHtml(q, a, lessonId, hide) {
     '<p class="dq-result">' + (a.ok ? '✓ Right: ' : '✗ You picked “' + esc(q.choices[a.pick] || '') + '”. Right answer: ') + '<b>' + esc(q.choices[q.answer]) + '</b></p>' +
     '<p class="dq-why">' + esc(q.why) + ' <small>(' + esc(q.ref) + ')</small></p></div>';
 }
+const dotLine = (d) => { const n = dotTries(d).length; return n ? '<p class="note">Iowa DOT practice test: ' + dotPasses(d) + ' of ' + DOT_PASSES + ' passes at 80% so far (' + n + ' tried). Three passes, then Mom or Dad can book the real test.</p>' : ''; };
 const answerOf = (qid, lessonId) => (((ctx.drive.answers || {})[qid] || {})[lessonId]) || null;
 
 function render() {
@@ -54,7 +55,7 @@ function render() {
   const now = new Date(), key = ymd(now), dow = (now.getDay() + 6) % 7;
   const st = lessonFor(course, d, key);
   if (!course.length) { $('today').innerHTML = '<h2>No lessons yet</h2><p class="note">The first week of lessons is on its way.</p>'; return; }
-  if (st.status === 'finished') { $('today').innerHTML = course.length < (COURSE.PLANNED || 0) ? '<h2>More lessons coming</h2><p class="note">You’ve done every lesson so far. The next ones are being written; nothing is due until they’re approved.</p>' : '<h2>Course finished!</h2><p class="note">Every lesson done. Nice work.</p>'; return; }
+  if (st.status === 'finished') { $('today').innerHTML = course.length < (COURSE.PLANNED || 0) ? '<h2>More lessons coming</h2><p class="note">You’ve done every lesson so far. The next ones are being written; nothing is due until they’re approved.</p>' : '<h2>Course finished!</h2><p class="note">Every lesson done. Nice work.</p>' + dotLine(d); return; }
   if (st.status === 'waiting') { $('today').innerHTML = '<h2>Next lesson: ' + esc(st.lesson.title) + '</h2><p class="note">Waiting for Mom or Dad to preview and approve it.</p>'; return; }
   if (st.status !== 'done' && dow > 4) { $('today').innerHTML = '<h2>See you Monday</h2><p class="note">Driving lessons are Monday to Friday.</p>'; return; }
   const lock = st.status === 'done' ? false : L.computerLock(ctx, 'eli', now);
@@ -80,7 +81,7 @@ function render() {
   // the key points show until the questions do (then they'd give the answers away)
   // once the questions show, the video stays (to rewatch) but its Iowa note hides, like the key points (it can state answers)
   else if (watched) post += '<p class="dv-done">✓ ' + (noVideo ? 'Key points read' : 'Watched') + '</p>';
-  else if (noVideo) { h += '<p class="note">' + (skippedVideo ? 'No video for this one (Mom or Dad skipped it): read the key points, then the questions.' : 'No video today: read what to do, then answer the questions (the ones you missed come first).') + '</p>' + keyCard(lesson); post += '<button class="tt-save" type="button" data-watched="' + esc(lesson.id) + '">I’ve read these</button>'; }
+  else if (noVideo) { h += '<p class="note">' + (skippedVideo ? 'No video for this one (Mom or Dad skipped it): read the key points, then the questions.' : 'No video today: read what to do, then answer the questions (the ones you missed come first).') + '</p>' + (lesson.practice ? dotLine(d) : '') + keyCard(lesson); post += '<button class="tt-save" type="button" data-watched="' + esc(lesson.id) + '">I’ve read these</button>'; }
   else { h += keyCard(lesson); post += '<button class="tt-save" type="button" data-watched="' + esc(lesson.id) + '">I watched it</button>'; }
   if (watched || lesson.review) post += '<div class="dquiz"><h3>' + quiz.length + ' questions</h3>' + quiz.map((q) => questionHtml(q, answerOf(q.id, lesson.id), lesson.id, lesson.review && !fin)).join('') + '</div>';
   if (lesson.review && allIn && !fin) post += '<p class="dt-count">' + quiz.length + ' of ' + quiz.length + ' answered. Check them, then tap Finish.</p><button class="tt-save" type="button" data-ufinish="' + esc(lesson.id) + '">' + (lesson.final ? 'Finish the final exam' : 'Finish the unit test') + '</button>';

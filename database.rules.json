@@ -51,6 +51,7 @@
         "done": { "$lesson": { ".write": true } },
         "watched": { "$lesson": { ".write": true } },
         "rides": { "$week": { ".write": true } },
+        "dot": { "$try": { ".write": true } },
         "answers": { "$question": { "$lesson": { ".write": true } } }
       },
       "isaiah": {

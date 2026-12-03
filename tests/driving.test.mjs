@@ -537,6 +537,15 @@ test('checkCourse: the final exam must be the last lesson and a review', () => {
   assert.match(D.checkCourse([...four, { ...fin, review: false }]).join(' | '), /FIN: the final exam must be the last lesson and a review/);
   assert.match(D.checkCourse([...four, fin, ...course(6).slice(0, 0), { ...course(1)[0], id: 'X1' }]).join(' | '), /FIN: the final exam must be the last/);
 });
+test('DOT practice scores: 80% of the total passes, bad entries are ignored, three passes needed', () => {
+  const drive = { dot: { '2027-02-17_a': { right: 20, total: 25 }, '2027-02-18_b': { right: 19, total: 25 }, '2027-02-19_c': { right: 25, total: 25 }, '2027-02-19_d': { right: 30, total: 25 }, '2027-02-20_e': 'x' } };
+  assert.equal(D.dotTries(drive).length, 3);
+  assert.equal(D.dotPasses(drive), 2);
+  assert.equal(D.DOT_PASSES, 3);
+  assert.deepEqual(D.dotTries({}), []);
+  assert.equal(D.dotPasses(undefined), 0);
+});
+
 test('the real final exam covers every lesson of the course: 40 lessons x 4 questions', async () => {
   const C = await import('../driving-course.js?v=' + V), DD = await import('../driving.js?v=' + V);
   const i = C.LESSONS.length - 1, last = C.LESSONS[i];
