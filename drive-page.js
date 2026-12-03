@@ -1,13 +1,13 @@
 // Eli's Driving page: today's lesson (video, Watched, 5 questions), past lessons' answers, and the
 // parent preview (approve or skip each lesson before Eli sees it).
-import { watch, save, isLive, ymd, parseYmd, mondayOf, esc, statusPill } from './store.js?v=1796257896';
-import { applyConfig } from './routines.js?v=1796257896';
-import { askParent } from './parent.js?v=1796257896';
-import * as L from './lists.js?v=1796257896';
-import { lessonFor, quizFor, isApproved, isSkipped, testScore, openSittings, refLabel } from './driving.js?v=1796257896';
-import { signSvg } from './signs.js?v=1796257896';
-import * as COURSE from './driving-course.js?v=1796257896';
-import { FORMS, SITTINGS, PASS } from './driving-tests.js?v=1796257896';
+import { watch, save, isLive, ymd, parseYmd, mondayOf, esc, statusPill } from './store.js?v=1796280742';
+import { applyConfig } from './routines.js?v=1796280742';
+import { askParent } from './parent.js?v=1796280742';
+import * as L from './lists.js?v=1796280742';
+import { lessonFor, quizFor, isApproved, isSkipped, testScore, openSittings, refLabel } from './driving.js?v=1796280742';
+import { signSvg } from './signs.js?v=1796280742';
+import * as COURSE from './driving-course.js?v=1796280742';
+import { FORMS, SITTINGS, PASS } from './driving-tests.js?v=1796280742';
 
 const $ = (id) => document.getElementById(id);
 const ID = 'eli-drive';
@@ -64,7 +64,7 @@ function render() {
   const begun = (l) => !!(d.watched || {})[l.id] || Object.values(d.answers || {}).some((a) => a[l.id]);
   if (st.status === 'ready' && !begun(st.lesson) && baselineOpen(d, key)) { $('today').innerHTML = '<h2>' + esc(st.lesson.title) + '</h2><p class="note">First, take the baseline knowledge test above. Today’s lesson opens as soon as it’s done.</p>'; return; }
   // a skipped video: the lesson runs without it (straight to the questions)
-  const lesson = st.lesson, noVideo = isSkipped((d.approved || {})[lesson.id]), watched = !!(d.watched || {})[lesson.id];
+  const lesson = st.lesson, skippedVideo = isSkipped((d.approved || {})[lesson.id]), noVideo = skippedVideo || (!lesson.review && !(lesson.videos || []).length), watched = !!(d.watched || {})[lesson.id];
   // the quiz is built without today's answers, so it stays the same while he takes it
   const quiz = st.status === 'done' ? storedQuiz(course, lesson.id) : quizFor(course, st.index, d);
   // a unit test: no right/wrong until every question is answered, then the score and every answer
@@ -80,7 +80,7 @@ function render() {
   // the key points show until the questions do (then they'd give the answers away)
   // once the questions show, the video stays (to rewatch) but its Iowa note hides, like the key points (it can state answers)
   else if (watched) post += '<p class="dv-done">✓ ' + (noVideo ? 'Key points read' : 'Watched') + '</p>';
-  else if (noVideo) { h += '<p class="note">No video for this one (Mom or Dad skipped it): read the key points, then the questions.</p>' + keyCard(lesson); post += '<button class="tt-save" type="button" data-watched="' + esc(lesson.id) + '">I’ve read these</button>'; }
+  else if (noVideo) { h += '<p class="note">' + (skippedVideo ? 'No video for this one (Mom or Dad skipped it): read the key points, then the questions.' : 'No video today: read what to do, then answer the questions (the ones you missed come first).') + '</p>' + keyCard(lesson); post += '<button class="tt-save" type="button" data-watched="' + esc(lesson.id) + '">I’ve read these</button>'; }
   else { h += keyCard(lesson); post += '<button class="tt-save" type="button" data-watched="' + esc(lesson.id) + '">I watched it</button>'; }
   if (watched || lesson.review) post += '<div class="dquiz"><h3>' + quiz.length + ' questions</h3>' + quiz.map((q) => questionHtml(q, answerOf(q.id, lesson.id), lesson.id, lesson.review && !fin)).join('') + '</div>';
   if (lesson.review && allIn && !fin) post += '<p class="dt-count">' + quiz.length + ' of ' + quiz.length + ' answered. Check them, then tap Finish.</p><button class="tt-save" type="button" data-ufinish="' + esc(lesson.id) + '">Finish the unit test</button>';

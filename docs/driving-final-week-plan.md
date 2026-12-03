@@ -1,4 +1,4 @@
-# Final week (unit 11): design plan (Dec 3, 2026, 00:30 UTC)
+# Final week (unit 11): design plan (Dec 3, 2026, 00:30 UTC; slice (a), the practice-day type, built 06:48 UTC)
 
 Written after units 8-10 and Forms E and F were pinned. **Not built.** The next nightly run builds it in the order
 below, with the advisor before starting and at sign-off. Source of the course shape: docs/driving-syllabus.md
@@ -22,8 +22,7 @@ Options:
    Form F's pin covers `FORMS.F` only, so the sitting edit doesn't touch the pin. Change the browser case drive-form-f
    (its fixed date and finished lessons) to match, and the sitting title in the tests that name `p5`.
 2. Keep it as Progress test 5 and write a seventh form for the Final. Costs a full build, check and recheck.
-Do not change the sitting until the parent answers (asked in the Dec 2 report). If there's no answer by the time the
-final week is built, build to option 1: it's a smaller change and it matches the syllabus.
+Do not change the sitting until the parent answers (asked in the Dec 2 report). Default until they answer: **Form F stays `p5`**. (Dec 3 correction: an earlier line here said to build option 1 on silence; the parent never answered that, so don't.) Day 5 and the end screen wait for the answer.
 
 ## What has to change in the code (seams found Dec 3)
 1. **driving.js `checkCourse`:**

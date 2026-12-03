@@ -1,10 +1,10 @@
-import { askParent } from './parent.js?v=1796257896';
-import { watch, save, ymd, parseYmd, mondayOf, addDays, shortDate, esc, statusPill, isLive } from './store.js?v=1796257896';
-import { touchedOn } from './lists.js?v=1796257896';
+import { askParent } from './parent.js?v=1796280742';
+import { watch, save, ymd, parseYmd, mondayOf, addDays, shortDate, esc, statusPill, isLive } from './store.js?v=1796280742';
+import { touchedOn } from './lists.js?v=1796280742';
 
 const ID = 'isaiah';
 const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-import { LEVELS, WEEKLY, CHAMPION } from './bm.js?v=1796257896';
+import { LEVELS, WEEKLY, CHAMPION } from './bm.js?v=1796280742';
 export { LEVELS };
 
 const $ = (id) => document.getElementById(id);

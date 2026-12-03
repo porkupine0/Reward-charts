@@ -470,3 +470,45 @@ test('two-digit units: the Unit 1 test never draws unit 10 questions, and the Un
   const u10 = pool('w10d5');
   for (const d of [1, 2, 3, 4]) assert.ok(u10.some((x) => x.startsWith('w10d' + d + 'q')), 'w10d' + d);
 });
+
+// ---- practice days (the final week): no questions of their own, no video needed ----
+const practiceDay = (id) => ({ id, title: 'Practice', practice: true, videos: [], key: [{ t: 'Do the practice test today.', family: true }], questions: [] });
+test('checkCourse: a practice day needs no questions or video, but not a review and not questions', () => {
+  const four = course(4);
+  assert.deepEqual(D.checkCourse([...four, practiceDay('P1')].slice(0, 5)).filter((x) => /^P1/.test(x)), ['P1: lesson 5 should be a review']);
+  const ok = course(5).slice(0, 4); // L1-L4, then L5 would be the review: put the practice day first instead
+  assert.deepEqual(D.checkCourse([practiceDay('P1'), ...ok]).filter((x) => /^P1/.test(x)), []);
+  const bad = { ...practiceDay('P1'), questions: [q('P1q1')] };
+  assert.match(D.checkCourse([bad, ...ok]).join(' | '), /P1: a practice day has no questions of its own/);
+  assert.match(D.checkCourse([{ ...practiceDay('P1'), key: [] }, ...ok]).join(' | '), /P1: needs at least 1 key point/);
+  assert.match(D.checkCourse([{ ...ok[0], videos: [] }, ...ok.slice(1)]).join(' | '), /needs a video/); // ordinary lessons still need one
+});
+test('a day with no video is ready without approval and due like an approved one', () => {
+  const lessons = [practiceDay('P1'), ...course(3)];
+  assert.equal(D.lessonFor(lessons, {}, '2027-02-01').status, 'ready');
+  assert.equal(D.lessonFor(lessons, {}, '2027-02-01').lesson.id, 'P1');
+  assert.equal(D.dueOn(lessons, {}, '2027-02-01', 0).due, 'required');
+  const after = D.lessonFor(lessons, { done: { P1: '2027-02-01' } }, '2027-02-02');
+  assert.equal(after.lesson.id, 'L1'); assert.equal(after.status, 'waiting'); // an ordinary lesson still waits for a parent
+});
+test('a practice day quiz is 5 earlier questions, missed ones first, none of its own', () => {
+  const lessons = [...course(3), practiceDay('P1')];
+  const progress = { done: { L1: '2027-02-01', L2: '2027-02-02', L3: '2027-02-03' }, answers: { L2q3: { L2: { ok: false, on: '2027-02-02' } } } };
+  const quiz = D.quizFor(lessons, 3, progress);
+  assert.equal(quiz.length, 5); assert.equal(quiz[0].id, 'L2q3');
+  assert.ok(quiz.every((x) => !/^P1/.test(x.id)));
+  assert.deepEqual(D.quizFor(lessons, 3, { done: {} }), []); // nothing finished yet: nothing to ask, and nothing breaks
+});
+test('the daily quiz and unit tests of the first 50 lessons are unchanged by practice days', async () => {
+  const { createHash } = await import('node:crypto');
+  const C = await import('../driving-course.js?v=' + V), DD = await import('../driving.js?v=' + V);
+  const Ls = C.LESSONS.slice(0, 50), out = {};
+  for (const st of ['none', 'right', 'wrong']) {
+    const done = {}, answers = {}; let n = 0;
+    if (st !== 'none') Ls.forEach((l, i) => { done[l.id] = '2026-12-' + String(1 + (i % 28)).padStart(2, '0'); });
+    if (st !== 'none') Ls.forEach((l) => (l.questions || []).forEach((x) => { n++; answers[x.id] = { [l.id]: { ok: st === 'right' ? true : n % 4 !== 0, on: '2026-11-30' } }; }));
+    const prog = { done, answers };
+    out[st] = Ls.map((l, i) => [l.id, DD.quizFor(Ls, i, prog).map((x) => x.id), l.review ? DD.unitTestFor(Ls, i, prog).map((x) => x.id) : null, DD.lessonFor(Ls, prog, '2026-12-30').lesson?.id]);
+  }
+  assert.equal(createHash('sha256').update(JSON.stringify(out)).digest('hex'), 'bd7e0f3f91597289c442c40284921b99b6020fcbdde4f1e18cedeeaf34f666a0');
+});

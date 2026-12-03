@@ -1,4 +1,4 @@
-import { checkSign } from './signs.js?v=1796257896';
+import { checkSign } from './signs.js?v=1796280742';
 // Eli's driving course: the rules, with no page and no content (content lives in driving-course.js later).
 // A lesson is { id, title, review?, videos: [...], questions: [{ id, q, choices, answer, why, ref }] }.
 // Progress (stored per lesson and question, never as lists):
@@ -29,6 +29,8 @@ export const isApproved = (v) => v === true || (typeof v === 'string' && /^\d{4}
 export const isSkipped = (v) => v === 'skip' || (typeof v === 'string' && v.startsWith('skip:'));
 const skipDay = (v) => (typeof v === 'string' && v.startsWith('skip:') ? v.slice(5) : '');
 // The first lesson of the unit that lesson i belongs to (the lesson after the previous unit test).
+// A day with no video (the final week's practice days) has nothing for a parent to preview, so it needs no approval.
+const videoless = (l) => !l.review && !(l.videos || []).length;
 const unitStart = (lessons, i) => { let s = i; while (s > 0 && !lessons[s - 1].review) s--; return s; };
 
 export function lessonFor(lessons, progress, dayKey) {
@@ -41,7 +43,7 @@ export function lessonFor(lessons, progress, dayKey) {
     // a unit test has no video to approve: it's ready once a lesson of its own unit is finished (else, e.g.
     // every lesson of the unit skipped, it's passed over: it would have no questions)
     if (l.review) { if (lessons.slice(unitStart(lessons, i), i).some((x) => done[x.id])) return { lesson: l, index: i, status: 'ready' }; continue; }
-    return { lesson: l, index: i, status: isApproved(approved[l.id]) || isSkipped(approved[l.id]) ? 'ready' : 'waiting' };
+    return { lesson: l, index: i, status: isApproved(approved[l.id]) || isSkipped(approved[l.id]) || videoless(l) ? 'ready' : 'waiting' };
   }
   return { lesson: null, index: lessons.length, status: 'finished' };
 }
@@ -58,7 +60,7 @@ export function dueOn(lessons, progress, dayKey, dow) {
   for (let i = 0; i < lessons.length; i++) {
     const l = lessons[i];
     // a skip (the video only) counts like an approval on its day; an old undated skip like an old approval
-    const a = isSkipped(approved[l.id]) ? (skipDay(approved[l.id]) || true) : approved[l.id];
+    const a = videoless(l) ? true : isSkipped(approved[l.id]) ? (skipDay(approved[l.id]) || true) : approved[l.id];
     if (done[l.id] && done[l.id] < dayKey) continue;
     if (done[l.id] === dayKey) return { lesson: l, due: 'required' };
     if (l.review) {
@@ -154,10 +156,12 @@ export function checkCourse(lessons) {
     const shouldReview = (i + 1) % 5 === 0;
     if (shouldReview !== !!l.review) out.push(l.id + ': lesson ' + (i + 1) + (shouldReview ? ' should be a review' : ' should not be a review'));
     if (l.review && (l.questions || []).length) out.push(l.id + ': a review has no questions of its own');
-    if (!l.review && (l.questions || []).length < 5) out.push(l.id + ': needs at least 5 questions');
+    // a practice day (the final week) has no questions of its own: its quiz is all earlier questions, missed ones first
+    if (l.practice) { if (l.review || (l.questions || []).length) out.push(l.id + ': a practice day has no questions of its own and is not a review'); }
+    else if (!l.review && (l.questions || []).length < 5) out.push(l.id + ': needs at least 5 questions');
     if (!/^[A-Za-z0-9]+$/.test(l.id || '')) out.push((l.id || '?') + ': lesson id must be letters and digits');
-    if (!l.review && !(l.videos || []).length) out.push(l.id + ': needs a video');
-    if (!l.review && (l.key || []).length < 2) out.push(l.id + ': needs at least 2 key points');
+    if (!l.review && !l.practice && !(l.videos || []).length) out.push(l.id + ': needs a video');
+    if (!l.review && (l.key || []).length < (l.practice ? 1 : 2)) out.push(l.id + ': needs at least ' + (l.practice ? 1 : 2) + ' key point' + (l.practice ? '' : 's'));
     (l.key || []).forEach((x, ki) => {
       if (!x.t) out.push(l.id + ': key point ' + (ki + 1) + ' needs text');
       if (!x.family && !(isSourced(x.ref) && x.quote)) out.push(l.id + ': key point ' + (ki + 1) + ' needs a manual page and quote (or to be marked a family rule)');
