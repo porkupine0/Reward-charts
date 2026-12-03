@@ -1,0 +1,67 @@
+# Final week (unit 11): design plan (Dec 3, 2026, 00:30 UTC)
+
+Written after units 8-10 and Forms E and F were pinned. **Not built.** The next nightly run builds it in the order
+below, with the advisor before starting and at sign-off. Source of the course shape: docs/driving-syllabus.md
+(row 11, "Final week") and the Work queue row 9.
+
+## What the syllabus says
+- Days 1-4 each end with 5 in-app questions, his missed ones first, plus:
+  - day 1: video yrIxUbBuB7Q (13:50, third-party Iowa practice questions: answers may be wrong or not Iowa; needs an Iowa note);
+  - day 2: Iowa DOT's own online practice test (no video);
+  - day 3: video owwsk636beU (11:48, Iowa road signs, third-party: same note);
+  - day 4: Iowa DOT's online practice test again (no video).
+- Day 5: the **Final knowledge test (a new form)**.
+- He needs three passes at 80% or better on the DOT practice test before booking the real one.
+
+## The one decision to settle first: is Form F the Final?
+Form F (25 questions, pinned Dec 2) was built as sitting `p5`, "Progress test 5", opening after the Unit 10 test
+(the parent said yes to that on Dec 2, reading it as a progress test). The syllabus says the **Final** is the last
+form, at the end of the final week. Forms A-F are six forms: baseline, four progress tests (B-E), and the Final (F).
+Options:
+1. **(Recommended)** Make Form F the Final: change its sitting to `{ id: 'final', form: 'F', title: 'Final knowledge test', after: 'w11d5' }`.
+   Form F's pin covers `FORMS.F` only, so the sitting edit doesn't touch the pin. Change the browser case drive-form-f
+   (its fixed date and finished lessons) to match, and the sitting title in the tests that name `p5`.
+2. Keep it as Progress test 5 and write a seventh form for the Final. Costs a full build, check and recheck.
+Do not change the sitting until the parent answers (asked in the Dec 2 report). If there's no answer by the time the
+final week is built, build to option 1: it's a smaller change and it matches the syllabus.
+
+## What has to change in the code (seams found Dec 3)
+1. **driving.js `checkCourse`:**
+   - Every 5th lesson must be a review (`shouldReview`); a non-review needs 5+ questions, a video and 2 key points.
+   - Final-week days 1-4 have no questions of their own and days 2 and 4 have no video, so they need a new lesson
+     flag, say `practice: true`: no own questions or key points, 0 or 1 video, and the daily quiz comes entirely from
+     finished lessons.
+   - The `practice` lessons must still be one per day, ids `w11d1`-`w11d4`, and the id check, video checks and
+     "no lone tells" tests must skip an empty question list (they already do for reviews).
+2. **driving.js `quizFor`:** it takes 3 questions from the lesson itself and the rest from finished lessons; for a
+   `practice` lesson all 5 come from finished lessons (missed ones first). The review branch already does this for the
+   unit test, so reuse its pool code with `size = 5`. Add a unit test: a practice lesson returns 5 questions, none from itself.
+3. **driving.js `lessonFor`:** `unitStart` walks back to the previous review, so the final week is one unit (`w11d1`-`w11d5`);
+   check the "ready" status and the 2-day approval rule still work with practice lessons.
+4. **Lesson `w11d5`:** a review (lesson 55). Its unit test would draw 4 questions from each of `w11d1`-`w11d4`, which have none. Make
+   `w11d5` the day of the Final sitting instead: `unitTestFor` returns [] for it, the Driving page shows the Final
+   sitting for that day, and finishing the Final finishes `w11d5`. Check `testDoneOn` and `openSittings` for this.
+5. **drive-page.js and parents.js:**
+   - The Parents page gets a **DOT practice-test score entry** (date and score out of 25, for each of days 2 and 4 and any extra tries),
+     stored under `eli-drive/dot/<date>` = { right, total } through `askParent` (parent PIN).
+   - New database path: it needs a rule in `database.rules.json` and a line in `tests/rules.test.mjs`.
+   - The parent must republish rules for it to save once rules are applied (none have been since Nov 18: "no changes to
+     database": **ask the parent before adding a path**; fall back to storing it under an existing path such as
+     `answers` if they say no).
+   - The Driving page shows "3 passes of 80% to book the real test", counting entered scores of 20 or more.
+6. **End-of-course state:** after `w11d5` and the Final, the Driving page shows a finished screen (score of every sitting, the DOT
+   passes, a "book the real test" reminder, and nothing more due). Also a browser case.
+7. **A simulated Eli walk** (the Work queue item): a test that steps through all 55 lesson days with real functions,
+   answering all questions right, then with 1 in 4 wrong, and checks nothing is stranded (every lesson reachable, every
+   question asked at least once, every sitting opens once).
+
+## Order
+1. Ask/decide the Form F question (above); 2. `practice` lessons in checkCourse and quizFor with unit tests;
+3. `w11d1`-`w11d5` in driving-course.js (two third-party videos with Iowa notes, two no-video days);
+4. the Final sitting; 5. DOT score entry on the Parents page (after the parent's OK on a new path); 6. the end screen; 7. the
+simulated walk; 8. the fresh blind check of anything with questions (only Form F, already done) and the usual
+stamp, tests, browser cases and screenshots at phone width.
+
+## Facts for the practice videos (check before writing the Iowa notes)
+- yrIxUbBuB7Q and owwsk636beU are third-party: say in each note which rules differ from Iowa's manual, from the manual text.
+- The DOT practice test link is the parent's to open; the app just says "Do Iowa DOT's practice test today" and takes the score.
