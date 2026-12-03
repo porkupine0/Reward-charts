@@ -499,6 +499,8 @@ test('a practice day quiz is 5 earlier questions, missed ones first, none of its
   assert.ok(quiz.every((x) => !/^P1/.test(x.id)));
   assert.deepEqual(D.quizFor(lessons, 3, { done: {} }), []); // nothing finished yet: nothing to ask, and nothing breaks
 });
+// If a later session APPENDS a question to an early lesson (allowed), this hash changes on purpose: check that the diff is
+// only that question, then re-pin. It guards against the practice-day code changing the live quiz, not against content edits.
 test('the daily quiz and unit tests of the first 50 lessons are unchanged by practice days', async () => {
   const { createHash } = await import('node:crypto');
   const C = await import('../driving-course.js?v=' + V), DD = await import('../driving.js?v=' + V);

@@ -45,8 +45,7 @@ Do not change the sitting until the parent answers (asked in the Dec 2 report). 
      stored under `eli-drive/dot/<date>` = { right, total } through `askParent` (parent PIN).
    - New database path: it needs a rule in `database.rules.json` and a line in `tests/rules.test.mjs`.
    - The parent must republish rules for it to save once rules are applied (none have been since Nov 18: "no changes to
-     database": **ask the parent before adding a path**; fall back to storing it under an existing path such as
-     `answers` if they say no).
+     database": **ask the parent before adding a path**; if they say no, DON'T build the score entry (question history is read from the `answers` path, so scores must not go there); just have the parent open the DOT test and tell the day's key point).
    - The Driving page shows "3 passes of 80% to book the real test", counting entered scores of 20 or more.
 6. **End-of-course state:** after `w11d5` and the Final, the Driving page shows a finished screen (score of every sitting, the DOT
    passes, a "book the real test" reminder, and nothing more due). Also a browser case.
@@ -61,6 +60,10 @@ Do not change the sitting until the parent answers (asked in the Dec 2 report). 
 simulated walk; 8. the fresh blind check of anything with questions (only Form F, already done) and the usual
 stamp, tests, browser cases and screenshots at phone width.
 
-## Facts for the practice videos (check before writing the Iowa notes)
-- yrIxUbBuB7Q and owwsk636beU are third-party: say in each note which rules differ from Iowa's manual, from the manual text.
+## Status (Dec 3)
+- DONE: the `practice` lesson type (steps 1-3, checkCourse, lessonFor, dueOn; quizFor needed no change); w11d1-w11d4 in driving-course.js; browser case drive-practice.
+- NOT DONE: w11d5 / the Final sitting (waits on the parent's Form F answer), the Parents-page DOT score entry (waits on a new database path OK), the end screen, the simulated 55-day walk.
+
+## Facts for the practice videos
+- yrIxUbBuB7Q and owwsk636beU are third-party and unwatched: each carries only the general caution (not Iowa DOT's quiz; where it disagrees with the manual, the manual wins) and sits on the parent's preview list.
 - The DOT practice test link is the parent's to open; the app just says "Do Iowa DOT's practice test today" and takes the score.
