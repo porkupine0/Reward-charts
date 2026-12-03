@@ -128,7 +128,16 @@ function render() {
   // finished unit tests: his score from the answers stored under the test
   const units = L.course().filter((l) => l.review && (dv.done || {})[l.id]).map((l) => {
     const mine = Object.values(dv.answers || {}).map((a) => a[l.id]).filter(Boolean);
-    return row('Eli', KIDS.eli.accent, '<b>' + esc(l.title) + '</b>: ' + mine.filter((a) => a.ok).length + ' of ' + mine.length + ' right', shortDate(parseYmd(dv.done[l.id])));
+    const right = mine.filter((a) => a.ok).length;
+    // the final exam: the percent against the pass mark, and the lessons he missed the most (a question belongs to its own lesson)
+    let extra = '';
+    if (l.final && mine.length) {
+      const missed = {};
+      L.course().forEach((x) => (x.questions || []).forEach((q) => { const a = ((dv.answers || {})[q.id] || {})[l.id]; if (a && !a.ok) missed[x.title] = (missed[x.title] || 0) + 1; }));
+      const top = Object.entries(missed).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([t, n]) => t + ' (' + n + ' missed)').join(', ');
+      extra = ' (' + Math.round(100 * right / mine.length) + '%, ' + (right / mine.length >= PASS ? 'passing' : 'below the ' + Math.round(PASS * 100) + '% pass mark') + ')' + (top ? '<br>Weakest lessons: ' + esc(top) : '<br>No lessons missed');
+    }
+    return row('Eli', KIDS.eli.accent, '<b>' + esc(l.title) + '</b>: ' + right + ' of ' + mine.length + ' right' + extra, shortDate(parseYmd(dv.done[l.id])));
   });
   const rideOn = ((dv.rides || {})[ymd(mon)]);
   units.unshift(row('Eli', KIDS.eli.accent, '<b>Hazard ride</b>: ' + (rideOn ? 'done this week' : 'not yet this week'), rideOn ? shortDate(parseYmd(rideOn)) : '', rideOn ? '' : '<a class="tbtn approve" href="drive.html#ride">Open</a>'));

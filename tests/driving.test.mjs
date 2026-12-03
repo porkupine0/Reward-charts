@@ -514,3 +514,39 @@ test('the daily quiz and unit tests of the first 50 lessons are unchanged by pra
   }
   assert.equal(createHash('sha256').update(JSON.stringify(out)).digest('hex'), 'bd7e0f3f91597289c442c40284921b99b6020fcbdde4f1e18cedeeaf34f666a0');
 });
+
+// ---- the final exam (last lesson, final: true): FINAL_PER_LESSON questions from EVERY lesson ----
+test('finalExamFor: 4 from every lesson with questions, missed first, in course order, never from reviews or practice days', () => {
+  const lessons = [...course(4), practiceDay('P1'), { id: 'FIN', title: 'Final exam', review: true, final: true, videos: [], questions: [] }];
+  const progress = { answers: { L2q5: { L2: { ok: false, on: '2027-02-02' } }, L3q1: { L3: { ok: true, on: '2027-02-03' } } } };
+  const exam = D.finalExamFor(lessons, lessons.length - 1, progress), ids = exam.map((x) => x.id);
+  assert.equal(exam.length, 16);
+  for (const l of ['L1', 'L2', 'L3', 'L4']) assert.equal(ids.filter((x) => x.startsWith(l + 'q')).length, D.FINAL_PER_LESSON, l);
+  assert.ok(ids.includes('L2q5'), 'a question he missed is in the exam even though it is the 5th');
+  assert.ok(!ids.includes('L3q1') || ids.filter((x) => x.startsWith('L3q')).length === 4);
+  assert.deepEqual(ids, [...ids].sort((a, b) => lessons.findIndex((l) => a.startsWith(l.id + 'q')) - lessons.findIndex((l) => b.startsWith(l.id + 'q'))), 'course order');
+  assert.deepEqual(D.quizFor(lessons, lessons.length - 1, progress).map((x) => x.id), ids); // quizFor serves the exam
+  // answers given in the exam itself don't change it while he takes it
+  const mid = { answers: { ...progress.answers, L1q1: { FIN: { ok: true, on: '2027-02-05' } }, L2q1: { FIN: { ok: false, on: '2027-02-05' } } } };
+  assert.deepEqual(D.quizFor(lessons, lessons.length - 1, mid).map((x) => x.id), ids);
+});
+test('checkCourse: the final exam must be the last lesson and a review', () => {
+  const fin = { id: 'FIN', title: 'Final exam', review: true, final: true, videos: [], questions: [] };
+  const four = course(4);
+  assert.deepEqual(D.checkCourse([...four, fin]).filter((x) => /^FIN/.test(x)), []);
+  assert.match(D.checkCourse([...four, { ...fin, review: false }]).join(' | '), /FIN: the final exam must be the last lesson and a review/);
+  assert.match(D.checkCourse([...four, fin, ...course(6).slice(0, 0), { ...course(1)[0], id: 'X1' }]).join(' | '), /FIN: the final exam must be the last/);
+});
+test('the real final exam covers every lesson of the course: 40 lessons x 4 questions', async () => {
+  const C = await import('../driving-course.js?v=' + V), DD = await import('../driving.js?v=' + V);
+  const i = C.LESSONS.length - 1, last = C.LESSONS[i];
+  assert.equal(last.id, 'w11d5'); assert.ok(last.final && last.review);
+  const exam = DD.quizFor(C.LESSONS, i, {});
+  const owner = (qid) => C.LESSONS.find((l) => (l.questions || []).some((x) => x.id === qid)).id;
+  const per = {}; exam.forEach((x) => { per[owner(x.id)] = (per[owner(x.id)] || 0) + 1; });
+  const lessonsWithQuestions = C.LESSONS.filter((l) => (l.questions || []).length);
+  assert.equal(Object.keys(per).length, lessonsWithQuestions.length);
+  assert.ok(Object.values(per).every((n) => n === DD.FINAL_PER_LESSON));
+  assert.equal(exam.length, lessonsWithQuestions.length * DD.FINAL_PER_LESSON);
+  assert.equal(new Set(exam.map((x) => x.id)).size, exam.length); // no repeats
+});

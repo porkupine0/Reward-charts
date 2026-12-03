@@ -95,7 +95,7 @@ function priority(h) {
 export function quizFor(lessons, index, progress, size = 5) {
   const lesson = lessons[index];
   if (!lesson) return [];
-  if (lesson.review) return unitTestFor(lessons, index, progress);
+  if (lesson.review) return lesson.final ? finalExamFor(lessons, index, progress) : unitTestFor(lessons, index, progress);
   const done = (progress || {}).done || {};
   const fromToday = lesson.review ? [] : (lesson.questions || []).slice(0, 3);
   const pool = [];
@@ -114,6 +114,24 @@ export function quizFor(lessons, index, progress, size = 5) {
   // too few finished lessons (the first days): fill from this lesson
   const more = (lesson.questions || []).slice(fromToday.length);
   return [...fromToday, ...fromBefore, ...more].slice(0, size);
+}
+
+// The final exam (the last lesson, `final: true`): FINAL_PER_LESSON questions from EVERY lesson of the course, so no
+// lesson is left out: ones he missed first, then ones never asked, then the least recently asked, then course order;
+// shown in course order. Answers given in the exam itself are left out, so the exam stays the same while he takes it.
+export const FINAL_PER_LESSON = 4;
+export function finalExamFor(lessons, index, progress) {
+  const lesson = lessons[index], out = [];
+  if (!lesson) return out;
+  lessons.forEach((l, li) => {
+    if (li >= index || l.review || !(l.questions || []).length) return;
+    const ranked = l.questions.map((q, qi) => {
+      const h = history(progress, q.id, lesson.id);
+      return { q, qi, rank: h.length && priority(h) < 2 ? 0 : !h.length ? 1 : 2, last: h.length ? h[h.length - 1].on : '' };
+    }).sort((a, b) => a.rank - b.rank || (a.last < b.last ? -1 : a.last > b.last ? 1 : 0) || a.qi - b.qi);
+    ranked.slice(0, FINAL_PER_LESSON).sort((a, b) => a.qi - b.qi).forEach((x) => out.push(x.q));
+  });
+  return out;
 }
 
 // The unit test (every 5th lesson): PER_LESSON questions from each finished lesson of its unit (the lessons
@@ -156,6 +174,7 @@ export function checkCourse(lessons) {
     const shouldReview = (i + 1) % 5 === 0;
     if (shouldReview !== !!l.review) out.push(l.id + ': lesson ' + (i + 1) + (shouldReview ? ' should be a review' : ' should not be a review'));
     if (l.review && (l.questions || []).length) out.push(l.id + ': a review has no questions of its own');
+    if (l.final && (!l.review || i !== lessons.length - 1)) out.push(l.id + ': the final exam must be the last lesson and a review');
     // a practice day (the final week) has no questions of its own: its quiz is all earlier questions, missed ones first
     if (l.practice) { if (l.review || (l.questions || []).length) out.push(l.id + ': a practice day has no questions of its own and is not a review'); }
     else if (!l.review && (l.questions || []).length < 5) out.push(l.id + ': needs at least 5 questions');

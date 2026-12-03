@@ -993,5 +993,6 @@ export const LESSONS = [
     key: [fam('Do Iowa DOT’s online practice test again today. Tell Mom or Dad your score: 20 right is a pass, and three passes means you’re ready to book. Then answer today’s 5 questions.')],
     videos: [],
     questions: []
-  }
+  },
+  { id: 'w11d5', title: 'Final exam', review: true, final: true, videos: [], questions: [] }
 ];
