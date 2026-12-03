@@ -31,4 +31,19 @@
   if (fin) { await fin.click(); await p.waitForTimeout(500); }
   const t2 = await p.$eval('#today', (e) => e.textContent);
   check(/Final exam done/.test(t2) && /pass mark\)/.test(t2) && /of 160/.test(t2), 'finished: score, percent and pass mark show (' + (t2.match(/\d+ of 160[^.]*/) || [''])[0].slice(0, 90) + ')');
+  const inView = () => p.evaluate(() => { const r = document.querySelector('#today .dt-score').getBoundingClientRect(); return r.top >= 0 && r.bottom <= window.innerHeight; });
+  check(await inView(), 'the score is on screen after Finish (not buried above 160 questions)');
   await p.screenshot({ path: OUT + 'final-exam-done.png' });
+  // the Parents page lists the score, percent, pass mark and weakest lessons
+  await visit('parents.html', 'final-parents');
+  const ps = await p.$eval('#testscores', (e) => e.textContent).catch(() => '');
+  check(/Final exam: \d+ of 160 right \(\d+%, (passing|below the 80% pass mark)\)/.test(ps) && /Weakest lessons: /.test(ps), 'Parents page: the final exam score, percent, pass mark and weakest lessons (' + ps.slice(ps.indexOf('Final exam'), ps.indexOf('Final exam') + 120) + ')');
+  // the day after: the course is finished
+  await p.clock.setFixedTime(new Date(2027, 1, 22, 16, 0)); // Mon Feb 22
+  await visit('drive.html', 'course-finished');
+  check(/Course finished/.test(await p.$eval('#today', (e) => e.textContent)), 'the day after the final exam: Course finished');
+  // the checklist label for the day the exam is due
+  await p.evaluate(() => { const m = JSON.parse(sessionStorage.getItem('mockdb')); delete m.charts['eli-drive'].done.w11d5; sessionStorage.setItem('mockdb', JSON.stringify(m)); localStorage.clear(); });
+  await p.clock.setFixedTime(new Date(2027, 1, 19, 16, 0));
+  await visit('checklist.html?kid=eli', 'final-checklist');
+  check(/Driving: final exam/.test(await p.$eval('body', (e) => e.textContent)), 'Eli’s checklist names it “Driving: final exam” (' + (await p.$eval('body', (e) => e.textContent)).replace(/\s+/g, ' ').slice(0, 400) + ')');

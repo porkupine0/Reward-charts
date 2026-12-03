@@ -13,10 +13,10 @@ below, with the advisor before starting and at sign-off. Source of the course sh
 - Day 5: the **Final knowledge test (a new form)**.
 - He needs three passes at 80% or better on the DOT practice test before booking the real one.
 
-## DECIDED Dec 3: the Final is a comprehensive exam, and Form F stays Progress test 5
-The parent asked (Dec 3) for "a comprehensive and long test for the final week that fully tests all of his knowledge". Built: `w11d5` is the **Final exam** (`final: true`, a review lesson, the last lesson): `finalExamFor` takes 4 questions from each of the 40 lessons (160, in course order; missed first, then never asked, then least recent). It reuses the unit-test screen (answers change until Finish). Parents page: score, percent, pass mark and the 5 lessons he missed most. Constant `FINAL_PER_LESSON` (driving.js) sets the length. Form F stays sitting `p5` (the old question below is closed).
+## Built Dec 3 (parent's request): the Final is a comprehensive exam. Form F stays Progress test 5 unless the parent says otherwise
+The parent asked (Dec 3) for "a comprehensive and long test for the final week that fully tests all of his knowledge". Built: `w11d5` is the **Final exam** (`final: true`, a review lesson, the last lesson): `finalExamFor` takes 4 questions from each of the 40 lessons (160, in course order; missed first, then never asked, then least recent). It reuses the unit-test screen (answers change until Finish). Parents page: score, percent, pass mark and the 5 lessons he missed most. Constant `FINAL_PER_LESSON` (driving.js) sets the length. Form F stays sitting `p5` until the parent answers (the question below is still open; the parent never answered it). The exam uses 160 of the 256 existing lesson questions and NO new ones; the Nov 18 decision said the final is "all new questions", so ask which they meant. An unfinished exam stays a required daily Driving item (streak and full-day cost each school day it stays open; weekends are free): not changed, asked. "159 of 160 answered" gives no pointer to the missing question (known, not fixed).
 
-### (Old question, now closed) Is Form F the Final?
+### (Open question) Is Form F the Final?
 Form F (25 questions, pinned Dec 2) was built as sitting `p5`, "Progress test 5", opening after the Unit 10 test
 (the parent said yes to that on Dec 2, reading it as a progress test). The syllabus says the **Final** is the last
 form, at the end of the final week. Forms A-F are six forms: baseline, four progress tests (B-E), and the Final (F).

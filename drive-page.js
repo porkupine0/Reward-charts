@@ -1,13 +1,13 @@
 // Eli's Driving page: today's lesson (video, Watched, 5 questions), past lessons' answers, and the
 // parent preview (approve or skip each lesson before Eli sees it).
-import { watch, save, isLive, ymd, parseYmd, mondayOf, esc, statusPill } from './store.js?v=1796303701';
-import { applyConfig } from './routines.js?v=1796303701';
-import { askParent } from './parent.js?v=1796303701';
-import * as L from './lists.js?v=1796303701';
-import { lessonFor, quizFor, FINAL_PER_LESSON, isApproved, isSkipped, testScore, openSittings, refLabel } from './driving.js?v=1796303701';
-import { signSvg } from './signs.js?v=1796303701';
-import * as COURSE from './driving-course.js?v=1796303701';
-import { FORMS, SITTINGS, PASS } from './driving-tests.js?v=1796303701';
+import { watch, save, isLive, ymd, parseYmd, mondayOf, esc, statusPill } from './store.js?v=1796304512';
+import { applyConfig } from './routines.js?v=1796304512';
+import { askParent } from './parent.js?v=1796304512';
+import * as L from './lists.js?v=1796304512';
+import { lessonFor, quizFor, FINAL_PER_LESSON, isApproved, isSkipped, testScore, openSittings, refLabel } from './driving.js?v=1796304512';
+import { signSvg } from './signs.js?v=1796304512';
+import * as COURSE from './driving-course.js?v=1796304512';
+import { FORMS, SITTINGS, PASS } from './driving-tests.js?v=1796304512';
 
 const $ = (id) => document.getElementById(id);
 const ID = 'eli-drive';
@@ -76,7 +76,7 @@ function render() {
   let h = '<p class="eyebrow">' + (lesson.final ? 'Final exam' : lesson.review ? 'Unit test' : 'Today’s lesson') + '</p><h2>' + esc(lesson.title) + '</h2>', post = '';
   const vids = lesson.review || noVideo ? [] : (lesson.videos || []);
   if (lesson.review) h += fin ? '<p class="dt-score"><b>' + answered.filter((q) => answerOf(q.id, lesson.id).ok).length + ' of ' + quiz.length + '</b>' + (lesson.final ? ' (' + Math.round(100 * answered.filter((q) => answerOf(q.id, lesson.id).ok).length / Math.max(1, quiz.length)) + '%, ' + (answered.filter((q) => answerOf(q.id, lesson.id).ok).length / Math.max(1, quiz.length) >= PASS ? 'at or above' : 'below') + ' the ' + Math.round(PASS * 100) + '% pass mark)' : '') + ' right. Your answers and the right ones are below.</p>'
-    : '<p class="note">' + (lesson.final ? 'The final exam: ' + quiz.length + ' questions, ' + FINAL_PER_LESSON + ' from every lesson in the course. Your answers save as you tap, so you can stop and come back. Tap' : 'No video today: ' + quiz.length + ' questions on this unit’s lessons (and a few from earlier units). Tap') + ' a different choice to change an answer. When all are answered, tap Finish to see your score and the answers.</p><p class="dt-count">' + answered.length + ' of ' + quiz.length + ' answered</p>';
+    : '<p class="note">' + (lesson.final ? 'The final exam: ' + quiz.length + ' questions, ' + FINAL_PER_LESSON + ' from every lesson in the course. Your answers save as you tap, so you can stop and come back; it stays due each school day until you finish. Tap' : 'No video today: ' + quiz.length + ' questions on this unit’s lessons (and a few from earlier units). Tap') + ' a different choice to change an answer. When all are answered, tap Finish to see your score and the answers.</p><p class="dt-count">' + answered.length + ' of ' + quiz.length + ' answered</p>';
   // the key points show until the questions do (then they'd give the answers away)
   // once the questions show, the video stays (to rewatch) but its Iowa note hides, like the key points (it can state answers)
   else if (watched) post += '<p class="dv-done">✓ ' + (noVideo ? 'Key points read' : 'Watched') + '</p>';
@@ -84,7 +84,7 @@ function render() {
   else { h += keyCard(lesson); post += '<button class="tt-save" type="button" data-watched="' + esc(lesson.id) + '">I watched it</button>'; }
   if (watched || lesson.review) post += '<div class="dquiz"><h3>' + quiz.length + ' questions</h3>' + quiz.map((q) => questionHtml(q, answerOf(q.id, lesson.id), lesson.id, lesson.review && !fin)).join('') + '</div>';
   if (lesson.review && allIn && !fin) post += '<p class="dt-count">' + quiz.length + ' of ' + quiz.length + ' answered. Check them, then tap Finish.</p><button class="tt-save" type="button" data-ufinish="' + esc(lesson.id) + '">' + (lesson.final ? 'Finish the final exam' : 'Finish the unit test') + '</button>';
-  if (st.status === 'done') post += '<p class="dv-done big">' + (lesson.final ? 'Final exam done ✓' : lesson.review ? 'Unit test done ✓' : 'Lesson done for today ✓') + '</p>';
+  if (st.status === 'done') post += '<p class="dv-done big">' + (lesson.final ? 'Final exam done ✓ ' + answered.filter((q) => answerOf(q.id, lesson.id).ok).length + ' of ' + quiz.length + ' right' : lesson.review ? 'Unit test done ✓' : 'Lesson done for today ✓') + '</p>';
   const el = $('today'), vkey = lesson.id + '|' + vids.map((v) => v.yt).join(','), box = el.querySelector(':scope > .dvbox');
   if (vids.length && box && box.dataset.vkey === vkey && el.querySelector(':scope > .dpre')) {
     el.querySelector(':scope > .dpre').innerHTML = h;
@@ -205,7 +205,8 @@ document.addEventListener('click', async (e) => {
   const tf = e.target.closest('[data-tfinish]');
   if (tf) { const s = SITTINGS.find((x) => x.id === tf.dataset.tfinish); if (s && testScore(FORMS[s.form] || [], ctx.drive || {}, s.id, PASS).allIn) save(ID, 'watched/' + s.id, ymd(new Date())); return; }
   const uf = e.target.closest('[data-ufinish]');
-  if (uf) { finishUnitTest(uf.dataset.ufinish); return; }
+  // after Finish the score is at the top of the card, above every question: bring it into view
+  if (uf) { finishUnitTest(uf.dataset.ufinish); setTimeout(() => $('today').scrollIntoView({ block: 'start' }), 350); return; }
   const sa = e.target.closest('[data-ans]');
   if (sa) { const [sid, on] = sa.dataset.ans.split('|'); ansOpen[sid] = on === '1'; if (!ansOpen[sid] && location.hash) history.replaceState(null, '', location.pathname + location.search); renderTests(); return; }
   const ts = e.target.closest('[data-tstart]');
