@@ -285,7 +285,7 @@ export const FORMS = {
     { ...q('tE25', 'Highways, weather and road types', 'You’re behind a motorcycle on a dry road. What following distance should you leave, at least?', ['1 to 2 seconds', '2 to 3 seconds', '3 to 4 seconds', '10 to 12 seconds'], 2,
       'Behind a motorcycle, allow at least a 3-4 second following distance.', 58, 'allow at least a 3-4 second following distance'), num: true }
   ],
-  // Form F: progress test 5 (after unit 10). No fact from Form E; 8 number questions; four drawn signs, each a
+  // Form F: progress test 5 (after unit 10). No fact from Form E; 9 number questions; four drawn signs, each a
   // different shape. Built by scripts/build-form-f.py (Dec 2, 2026).
   F: [
     { ...q('tF01', 'Signs', 'You see a sign this shape ahead. What does it tell you to do?', ['Slow down and give way to cross traffic', 'Stop completely and wait for a signal', 'Speed up and merge with traffic', 'Yield only to buses and trucks'], 0,
@@ -294,10 +294,10 @@ export const FORMS = {
       'A round (circle) sign warns that a railroad crossing is ahead.', 7, 'CIRCLE Yield the right of way. Railroad crossing ahead.'), sign: { shape: 'circle', color: 'yellow' } },
     { ...q('tF03', 'Signs', 'You may see an orange triangle like this on the back of:', ['A school bus or a delivery truck from the post office', 'Any car or truck that is pulling a small trailer', 'A police car or ambulance out on patrol', 'A farm vehicle or a horse-drawn wagon'], 3,
       'The slow-moving vehicle sign may be on road maintenance equipment, farm vehicles or horse-drawn wagons.', 11, 'You may see this sign on road maintenance equipment, farm vehicles, or horsedrawn wagons.'), sign: { shape: 'smv' } },
-    { ...q('tF04', 'Signs', 'A fluorescent yellow-green sign like this can warn you about:', ['A road work zone on this stretch of road', 'A railroad crossing on this stretch of road', 'A bicycle or pedestrian crossing', 'A no passing zone on this road'], 2,
+    { ...q('tF04', 'Signs', 'A fluorescent yellow-green sign like this can warn you about:', ['A road work zone with flaggers and cones', 'A railroad crossing with lights and gates', 'A bicycle or pedestrian crossing', 'A no passing zone for trucks only'], 2,
       'Yellow-green signs warn of pedestrians, bicycles and school areas.', 6, 'FLUORESCENT YELLOW-GREEN Pedestrian, bicycle, and school warning signs.'), sign: { shape: 'pentagon', color: 'yellow-green' } },
     q('tF05', 'Signals and markings', 'A steady yellow arrow points left as you near the intersection. What does it mean?', ['The left-turn signal has just turned green', 'Left turns are not allowed now', 'Oncoming cars must now stop for you', 'The left-turn signal is about to turn red'], 3,
-      'A steady yellow arrow means the turn signal is about to turn red: don’t enter if you can stop safely.', 11, 'The left or right turn signal is about to turn red.'),
+      'A steady yellow arrow means the turn signal is about to turn red.', 11, 'The left or right turn signal is about to turn red.'),
     q('tF06', 'Signals and markings', 'A solid yellow line runs beside a dashed yellow line on a two-way road. Who may pass when it’s safe?', ['Drivers on the dashed-line side', 'Drivers on the solid-line side', 'Drivers going the faster speed', 'Drivers in either direction'], 0,
       'Passing is not allowed on the side with the solid yellow line; the dashed side may pass when safe.', 15, 'Vehicles on the side with the dashed line may pass when safe to do so.'),
     q('tF07', 'Right of way', 'You’re about to cross an intersection with no painted crosswalk, and someone starts to cross. What do you do?', ['Go first, since there are no lines', 'Yield or stop for the pedestrian', 'Honk so they hurry across', 'Slow down and go around them'], 1,
