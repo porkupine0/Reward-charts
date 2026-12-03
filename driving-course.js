@@ -967,5 +967,31 @@ export const LESSONS = [
         'Turn off the vehicle, keep your hands visible (on the steering wheel is recommended), stay calm, and follow the officer’s instructions.', 64, 'keep your hands visible (recommended on the steering wheel)')
     ]
   },
-  { id: 'w10d5', title: 'Unit 10 test', review: true, videos: [], questions: [] }
+  { id: 'w10d5', title: 'Unit 10 test', review: true, videos: [], questions: [] },
+  {
+    id: 'w11d1', title: 'Practice questions', practice: true,
+    key: [fam('Watch the practice questions. Pause before each answer and say yours out loud, then check it. Then answer today’s 5 questions: the ones you missed come first.')],
+    videos: [{ yt: 'yrIxUbBuB7Q', title: 'Iowa DOT Learner Permit Test Questions 2026 – Complete Written Test', channel: 'MyTestMyPrep', len: '13:50',
+      iowa: 'This video is from a test-prep company, not Iowa DOT, and its answers may be wrong or not Iowa’s. Where it disagrees with the Iowa manual, the manual wins.' }],
+    questions: []
+  },
+  {
+    id: 'w11d2', title: 'Iowa DOT practice test', practice: true,
+    key: [fam('Do Iowa DOT’s online practice test today (25 questions). Tell Mom or Dad your score: 20 right is a pass. You need three passes before you book the real test. Then answer today’s 5 questions.')],
+    videos: [],
+    questions: []
+  },
+  {
+    id: 'w11d3', title: 'Road signs review', practice: true,
+    key: [fam('Watch the road signs video. Before each sign’s answer shows, name its shape, its color and what it means. Then answer today’s 5 questions: the ones you missed come first.')],
+    videos: [{ yt: 'owwsk636beU', title: '22 Iowa Road Signs You Need To Pass Your 2025 DOT Learner\'s Permit Test', channel: 'Pass My DMV Test', len: '11:48',
+      iowa: 'This video is from a test-prep company, not Iowa DOT, and its answers may be wrong or not Iowa’s. Where it disagrees with the Iowa manual, the manual wins.' }],
+    questions: []
+  },
+  {
+    id: 'w11d4', title: 'Iowa DOT practice test, again', practice: true,
+    key: [fam('Do Iowa DOT’s online practice test again today. Tell Mom or Dad your score: 20 right is a pass, and three passes means you’re ready to book. Then answer today’s 5 questions.')],
+    videos: [],
+    questions: []
+  }
 ];
