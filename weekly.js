@@ -1,11 +1,11 @@
-import { watch, save, ymd, parseYmd, mondayOf, addDays, shortDate, esc, statusPill, dateParam } from './store.js?v=1796256210';
-import { askParent } from './parent.js?v=1796256210';
-import { CHARTS, weekProgress, rowsFor, TIED_FROM } from './charts.js?v=1796256210';
-import { applySettings, SETTINGS } from './settings.js?v=1796256210';
-import { weekStreak, cheerIf } from './streaks.js?v=1796256210';
-import { gameWeek } from './lists.js?v=1796256210';
-import * as L from './lists.js?v=1796256210';
-import { cellOn, derivedCell, effectiveWeek } from './lists.js?v=1796256210';
+import { watch, save, ymd, parseYmd, mondayOf, addDays, shortDate, esc, statusPill, dateParam } from './store.js?v=1796257896';
+import { askParent } from './parent.js?v=1796257896';
+import { CHARTS, weekProgress, rowsFor, TIED_FROM } from './charts.js?v=1796257896';
+import { applySettings, SETTINGS } from './settings.js?v=1796257896';
+import { weekStreak, cheerIf } from './streaks.js?v=1796257896';
+import { gameWeek } from './lists.js?v=1796257896';
+import * as L from './lists.js?v=1796257896';
+import { cellOn, derivedCell, effectiveWeek } from './lists.js?v=1796257896';
 
 const fmtMin = (m) => (m >= 60 ? Math.floor(m / 60) + ' hr' + (m % 60 ? ' ' + (m % 60) + ' min' : '') : m + ' min');
 const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];

@@ -1,14 +1,14 @@
 // One place that decides what's on each kid's list for a day and whether each item is done.
 // The checklist page, the home "Today" list and the parent page all use these.
-import { ymd, addDays, mondayOf, parseYmd } from './store.js?v=1796256210';
-import { WEEKLY, afterSchool, weekend, bedtime, morning, choreItems, isDone, SKIP, EXCUSED, timerResult, atDate, STARTS, isSchoolDay, MEDS2, noSchoolTomorrow, trombone } from './routines.js?v=1796256210';
-import { SETTINGS, onSettings } from './settings.js?v=1796256210';
-import { stepShows, CADENCE_START, norm, choreSteps } from './chorelists.js?v=1796256210';
-import { rowsFor, TIED_FROM } from './charts.js?v=1796256210';
-import { LESSONS } from './driving-course.js?v=1796256210';
-import { dueOn, testDoneOn, openSittings } from './driving.js?v=1796256210';
-import * as TESTS from './driving-tests.js?v=1796256210';
-import { planFor, dayDone, planEndYmd } from './plan.js?v=1796256210';
+import { ymd, addDays, mondayOf, parseYmd } from './store.js?v=1796257896';
+import { WEEKLY, afterSchool, weekend, bedtime, morning, choreItems, isDone, SKIP, EXCUSED, timerResult, atDate, STARTS, isSchoolDay, MEDS2, noSchoolTomorrow, trombone } from './routines.js?v=1796257896';
+import { SETTINGS, onSettings } from './settings.js?v=1796257896';
+import { stepShows, CADENCE_START, norm, choreSteps } from './chorelists.js?v=1796257896';
+import { rowsFor, TIED_FROM } from './charts.js?v=1796257896';
+import { LESSONS } from './driving-course.js?v=1796257896';
+import { dueOn, testDoneOn, openSittings } from './driving.js?v=1796257896';
+import * as TESTS from './driving-tests.js?v=1796257896';
+import { planFor, dayDone, planEndYmd } from './plan.js?v=1796257896';
 
 export const dowOf = (d) => (d.getDay() + 6) % 7; // Mon = 0
 // The baseline knowledge test on a day: 'open' (not finished by the end of that day), 'today' (finished that
