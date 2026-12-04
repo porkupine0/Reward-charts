@@ -1,6 +1,6 @@
-import { planFor, planEndYmd } from './plan.js?v=1796351458';
-import { isSchoolDay } from './routines.js?v=1796351458';
-import { SETTINGS } from './settings.js?v=1796351458';
+import { planFor, planEndYmd } from './plan.js?v=1796367179';
+import { isSchoolDay } from './routines.js?v=1796367179';
+import { SETTINGS } from './settings.js?v=1796367179';
 // The weekly charts. Cell codes: 'x' = required box, '-' = off day,
 // {t:'20 min'} = required box with a label, {t:'Bonus', opt:true} = optional.
 const X = 'x', O = '-';

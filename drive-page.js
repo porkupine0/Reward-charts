@@ -1,13 +1,13 @@
 // Eli's Driving page: today's lesson (video, Watched, 5 questions), past lessons' answers, and the
 // parent preview (approve or skip each lesson before Eli sees it).
-import { watch, save, isLive, ymd, parseYmd, mondayOf, esc, statusPill } from './store.js?v=1796351458';
-import { applyConfig } from './routines.js?v=1796351458';
-import { askParent } from './parent.js?v=1796351458';
-import * as L from './lists.js?v=1796351458';
-import { lessonFor, quizFor, FINAL_PER_LESSON, isApproved, isSkipped, testScore, openSittings, refLabel, dotTries, dotPasses, DOT_PASSES } from './driving.js?v=1796351458';
-import { signSvg } from './signs.js?v=1796351458';
-import * as COURSE from './driving-course.js?v=1796351458';
-import { FORMS, SITTINGS, PASS } from './driving-tests.js?v=1796351458';
+import { watch, save, isLive, ymd, parseYmd, mondayOf, esc, statusPill } from './store.js?v=1796367179';
+import { applyConfig } from './routines.js?v=1796367179';
+import { askParent } from './parent.js?v=1796367179';
+import * as L from './lists.js?v=1796367179';
+import { lessonFor, quizFor, FINAL_PER_LESSON, isApproved, isSkipped, testScore, openSittings, refLabel, videoless, dotTries, dotPasses, DOT_PASSES } from './driving.js?v=1796367179';
+import { signSvg } from './signs.js?v=1796367179';
+import * as COURSE from './driving-course.js?v=1796367179';
+import { FORMS, SITTINGS, PASS } from './driving-tests.js?v=1796367179';
 
 const $ = (id) => document.getElementById(id);
 const ID = 'eli-drive';
@@ -177,11 +177,11 @@ function renderPreview() {
   if (!previewOpen) { $('preview').innerHTML = ''; return; }
   const course = L.course(), d = ctx.drive || {}, ap = d.approved || {};
   const upcoming = course.filter((l) => !l.review && !(d.done || {})[l.id]).slice(0, 10);
-  $('preview').innerHTML = upcoming.length ? upcoming.map((l) => '<div class="dprev"><h3>' + esc(l.title) + ' <span class="rcount">' + (isApproved(ap[l.id]) ? 'Approved ✓' : isSkipped(ap[l.id]) ? 'Video skipped' : 'Not reviewed') + '</span></h3>' +
+  $('preview').innerHTML = upcoming.length ? upcoming.map((l) => '<div class="dprev"><h3>' + esc(l.title) + ' <span class="rcount">' + (videoless(l) ? 'No video: nothing to approve' : isApproved(ap[l.id]) ? 'Approved ✓' : isSkipped(ap[l.id]) ? 'Video skipped' : 'Not reviewed') + '</span></h3>' +
     keyCard(l) + (l.videos || []).map(video).join('') +
     '<ol class="dprev-q">' + (l.questions || []).map((q) => '<li>' + (q.sign ? signSvg(q.sign) + ' ' : '') + esc(q.q) + ' <b>' + esc(q.choices[q.answer]) + '</b> <small>(' + esc(q.ref) + ')</small></li>').join('') + '</ol>' +
-    '<span class="exbtns"><button class="tbtn approve" data-approve="' + esc(l.id) + '|yes">Approve</button><button class="linkbtn" data-approve="' + esc(l.id) + '|skip">Skip the video</button>' +
-    (ap[l.id] !== undefined ? '<button class="linkbtn" data-approve="' + esc(l.id) + '|undo">Undo</button>' : '') + '</span></div>').join('') : '<p class="muted">No upcoming lessons.</p>';
+    (videoless(l) ? '' : '<span class="exbtns"><button class="tbtn approve" data-approve="' + esc(l.id) + '|yes">Approve</button><button class="linkbtn" data-approve="' + esc(l.id) + '|skip">Skip the video</button>' +
+    (ap[l.id] !== undefined ? '<button class="linkbtn" data-approve="' + esc(l.id) + '|undo">Undo</button>' : '') + '</span>') + '</div>').join('') : '<p class="muted">No upcoming lessons.</p>';
 }
 
 document.addEventListener('click', async (e) => {

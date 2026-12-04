@@ -10,7 +10,7 @@
     const days = {};
     for (let x = new Date(2027, 1, 8); x <= new Date(2027, 1, 16); x.setDate(x.getDate() + 1)) days[x.toISOString().slice(0, 10)] = { eli: { chore: true, chore2: true, xchore: true } };
     localStorage.clear();
-    sessionStorage.setItem('mockdb', JSON.stringify({ charts: { routines: { days }, 'eli-drive': { approved, done, answers, watched: { base: '2026-11-21', p1: '2026-12-04', p2: '2026-12-18', p3: '2027-01-11', p4: '2027-01-25' } } } }));
+    sessionStorage.setItem('mockdb', JSON.stringify({ charts: { routines: { days }, 'eli-drive': { approved, done, answers, watched: { base: '2026-11-21', p1: '2026-12-04', p2: '2026-12-18', p3: '2027-01-11', p4: '2027-01-25' }, dot: { '2027-02-10_a': { right: 22, total: 25 }, '2027-02-12_b': { right: 17, total: 25 } } } } }));
   }, throughId);
   await p.goto(B + 'index.html');
   await setup('w10d5');
@@ -22,6 +22,7 @@
   const t2 = await p.$eval('#today', (e) => e.textContent);
   check(/Iowa DOT practice test/.test(t2) && /No video today/.test(t2) && !/Waiting for Mom or Dad/.test(t2) && !/skipped/.test(t2), 'a no-video practice day is ready with no approval and says what to do (' + t2.slice(0, 120) + ')');
   check(!(await p.$('#today iframe')), 'no video player on a no-video day');
+  check(/Iowa DOT practice test: 1 of 3 passes at 80% so far \(2 tried\)/.test(t2), 'the practice day shows the DOT passes so far (1 of 3)');
   await p.setViewportSize({ width: 375, height: 800 }); await p.waitForTimeout(150);
   await p.screenshot({ path: OUT + 'practice-no-video.png', fullPage: true });
   await p.click('#today [data-watched="w11d2"]'); await p.waitForTimeout(300);

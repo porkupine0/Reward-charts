@@ -17,3 +17,17 @@
   await p.screenshot({ path: OUT + 'dot-parents.png', fullPage: true });
   await p.click('[data-dotdel]'); if (await p.$('.pindlg input')) await pin(); await p.waitForTimeout(250);
   check((await p.$$('[data-dotdel]')).length === 2, 'Remove deletes one try');
+  // a score above the total says so and saves nothing
+  await p.fill('#dotright', '30'); await p.fill('#dottotal', '25'); await p.click('#dotform button[type=submit]'); await p.waitForTimeout(200);
+  check(/more than the number/.test(await p.$eval('#dotmsg', (e) => e.textContent)) && (await p.$$('[data-dotdel]')).length === 2, 'right above the total: a message, nothing saved');
+  // the approval list doesn't ask a parent to preview a lesson with no video (w11d2): with w11d1 done and the earlier
+  // lessons approved, the next to preview is the road signs video (w11d3)
+  await p.evaluate(async () => {
+    const C = await import('./driving-course.js?v=' + window.__V), m = JSON.parse(sessionStorage.getItem('mockdb')), d = { approved: {}, done: {} };
+    const x = new Date(2026, 10, 23);
+    C.LESSONS.slice(0, C.LESSONS.findIndex((l) => l.id === 'w11d1') + 1).forEach((l) => { d.approved[l.id] = '2026-11-21'; d.done[l.id] = x.toISOString().slice(0, 10); x.setDate(x.getDate() + 1); });
+    m.charts['eli-drive'] = d; sessionStorage.setItem('mockdb', JSON.stringify(m));
+  });
+  await visit('parents.html', 'dot-approvals');
+  const ex = await p.$eval('#excuses', (e) => e.textContent);
+  check(/Next to preview: Road signs review/.test(ex) && !/Iowa DOT practice test/.test(ex), 'approvals skip the no-video day (' + ex.slice(0, 140) + ')');

@@ -1,17 +1,17 @@
 // Parents page: what's owed, late nights, this week, Calendar reminders, backup and cleanup.
-import { watch, save, isLive, ymd, parseYmd, mondayOf, addDays, shortDate, esc, statusPill } from './store.js?v=1796351458';
-import { CHARTS, weekProgress } from './charts.js?v=1796351458';
-import { KIDS, timerResult, bedtime, applyConfig, SKIP, EXCUSED, atDate } from './routines.js?v=1796351458';
-import * as L from './lists.js?v=1796351458';
-import { owed, score, planned, fmt } from './trials.js?v=1796351458';
-import { LEVELS, WEEKLY, CHAMPION } from './bm.js?v=1796351458';
-import { askParent, setParent, changePin } from './parent.js?v=1796351458';
-import { dayFull } from './streaks.js?v=1796351458';
-import { owedItems } from './owed.js?v=1796351458';
-import { pruneList, pruneCutoff } from './prune.js?v=1796351458';
-import { testScore, testDoneOn, openSittings, dotTries, dotPasses, DOT_PASSES } from './driving.js?v=1796351458';
-import { FORMS, SITTINGS, PASS } from './driving-tests.js?v=1796351458';
-import { nowHtml } from './nowview.js?v=1796351458';
+import { watch, save, isLive, ymd, parseYmd, mondayOf, addDays, shortDate, esc, statusPill } from './store.js?v=1796367179';
+import { CHARTS, weekProgress } from './charts.js?v=1796367179';
+import { KIDS, timerResult, bedtime, applyConfig, SKIP, EXCUSED, atDate } from './routines.js?v=1796367179';
+import * as L from './lists.js?v=1796367179';
+import { owed, score, planned, fmt } from './trials.js?v=1796367179';
+import { LEVELS, WEEKLY, CHAMPION } from './bm.js?v=1796367179';
+import { askParent, setParent, changePin } from './parent.js?v=1796367179';
+import { dayFull } from './streaks.js?v=1796367179';
+import { owedItems } from './owed.js?v=1796367179';
+import { pruneList, pruneCutoff } from './prune.js?v=1796367179';
+import { testScore, testDoneOn, openSittings, dotTries, dotPasses, DOT_PASSES } from './driving.js?v=1796367179';
+import { FORMS, SITTINGS, PASS } from './driving-tests.js?v=1796367179';
+import { nowHtml } from './nowview.js?v=1796367179';
 
 const $ = (id) => document.getElementById(id);
 const IDS = ['routines', 'eli-run', 'eli-drive', 'isaiah', 'eli', 'trombone', 'zay', 'eli-trials', 'config'];
@@ -117,7 +117,7 @@ function render() {
   }
   // Eli's next driving lesson needs a parent's preview
   // ahead of time: fewer than two upcoming lessons approved
-  const dv = D['eli-drive'] || {}, upcoming = L.course().filter((l) => !l.review && !(dv.done || {})[l.id] && !/^skip/.test(String((dv.approved || {})[l.id])));
+  const dv = D['eli-drive'] || {}, upcoming = L.course().filter((l) => !l.review && (l.videos || []).length && !(dv.done || {})[l.id] && !/^skip/.test(String((dv.approved || {})[l.id])));
   const okOf = (l) => { const v = (dv.approved || {})[l.id]; return v === true || /^\d{4}-/.test(String(v)); };
   const okd = upcoming.slice(0, 2).filter(okOf).length;
   if (upcoming.length && okd < Math.min(2, upcoming.length)) ex.unshift(row('Eli', KIDS.eli.accent, 'Driving: ' + okd + ' of the next ' + Math.min(2, upcoming.length) + ' lessons approved. Next to preview: ' + esc(upcoming.find((l) => !okOf(l)).title), '', '<a class="tbtn approve" href="drive.html#preview">Preview</a>'));
@@ -144,7 +144,7 @@ function render() {
   $('testcard').hidden = false;
   const tries = dotTries(dv);
   $('dotlist').innerHTML = row('Eli', KIDS.eli.accent, '<b>Iowa DOT practice test</b>: ' + dotPasses(dv) + ' of ' + DOT_PASSES + ' passes at 80%' + (tries.length ? '' : ' (no scores entered yet)')) +
-    tries.map((t) => row('Eli', KIDS.eli.accent, t.right + ' of ' + t.total + ' (' + Math.round(100 * t.right / t.total) + '%), ' + (t.pass ? 'pass' : 'below 80%'), shortDate(parseYmd(t.on)), '<button class="tbtn" type="button" data-dotdel="' + esc(t.key) + '">Remove</button>')).join('');
+    tries.map((t) => row('Eli', KIDS.eli.accent, t.right + ' of ' + t.total + ' (' + Math.round(100 * t.right / t.total) + '%), ' + (t.pass ? 'pass' : 'below 80%'), shortDate(parseYmd(t.on)), '<button class="tbtn deny" type="button" data-dotdel="' + esc(t.key) + '">Remove</button>')).join('');
   $('testscores').innerHTML = sat.map(({ st, sc, on }) => row('Eli', KIDS.eli.accent, '<b>' + esc(st.title) + '</b>: ' + (sc.done ? sc.right + ' of ' + sc.total + ' (' + sc.pct + '%), ' + (sc.passed ? 'passing' : 'below the ' + Math.round(PASS * 100) + '% pass mark') +
     '<br>Weakest: ' + esc(sc.byTopic.filter((t) => t.right < t.total).sort((a, b) => (b.total - b.right) - (a.total - a.right) || b.total - a.total).slice(0, 3).map((t) => t.topic + ' ' + t.right + '/' + t.total).join(', ') || 'none') : sc.answered ? 'in progress, ' + sc.answered + ' of ' + sc.total + ' answered' : 'not started' + (st.id === 'base' ? ' (best taken before his first lesson)' : '')),
     on ? shortDate(parseYmd(on)) : '', sc.done ? '<a class="tbtn" href="drive.html#ans-' + esc(st.id) + '">His answers</a>' : '')).join('') + units.join('');
@@ -186,7 +186,9 @@ $('dotdate').value = ymd(new Date());
 $('dotform').addEventListener('submit', async (e) => {
   e.preventDefault();
   const on = $('dotdate').value, right = Math.round(+$('dotright').value), total = Math.round(+$('dottotal').value);
-  if (!/^\d{4}-\d\d-\d\d$/.test(on) || !(total > 0) || !(right >= 0 && right <= total)) return;
+  const bad = !/^\d{4}-\d\d-\d\d$/.test(on) ? 'Pick the date.' : !(total > 0) ? 'Enter how many questions the test had.' : !(right >= 0 && right <= total) ? 'Right can’t be more than the number of questions.' : '';
+  $('dotmsg').hidden = !bad; $('dotmsg').textContent = bad;
+  if (bad) return;
   if (!isLive('eli-drive') || !(await askParent())) return;
   save('eli-drive', 'dot/' + on + '_' + Math.random().toString(36).slice(2, 7), { right, total });
   $('dotright').value = '';

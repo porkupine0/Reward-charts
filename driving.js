@@ -1,4 +1,4 @@
-import { checkSign } from './signs.js?v=1796351458';
+import { checkSign } from './signs.js?v=1796367179';
 // Eli's driving course: the rules, with no page and no content (content lives in driving-course.js later).
 // A lesson is { id, title, review?, videos: [...], questions: [{ id, q, choices, answer, why, ref }] }.
 // Progress (stored per lesson and question, never as lists):
@@ -30,7 +30,7 @@ export const isSkipped = (v) => v === 'skip' || (typeof v === 'string' && v.star
 const skipDay = (v) => (typeof v === 'string' && v.startsWith('skip:') ? v.slice(5) : '');
 // The first lesson of the unit that lesson i belongs to (the lesson after the previous unit test).
 // A day with no video (the final week's practice days) has nothing for a parent to preview, so it needs no approval.
-const videoless = (l) => !l.review && !(l.videos || []).length;
+export const videoless = (l) => !l.review && !(l.videos || []).length;
 const unitStart = (lessons, i) => { let s = i; while (s > 0 && !lessons[s - 1].review) s--; return s; };
 
 export function lessonFor(lessons, progress, dayKey) {
