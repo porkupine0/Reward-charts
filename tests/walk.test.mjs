@@ -66,6 +66,7 @@ function walk(wrongEvery) {
     }
     if (l.final && !finalPending) { finalPending = quiz0; assert.equal(quiz0.length, 160); continue; }
     if (l.final) { assert.deepEqual(quiz0, finalPending, 'the unfinished final exam is the same questions the next school day'); log.finalIds = quiz0; }
+    assert.deepEqual(D.openSittings(T.SITTINGS, P, key).filter((s) => s.id !== 'base' && !P.watched[s.id]).map((s) => s.id), [], 'no sitting is open before the lesson it comes after is finished (' + l.id + ')');
     P.done[l.id] = key;
     takeSittings(key);
   }

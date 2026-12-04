@@ -482,6 +482,7 @@ input[type="time"], .field input, select { background: var(--surface); color: va
 .dotform .note { flex-basis: 100%; margin: 0; }
 .dotform label { display: grid; gap: 2px; font-size: .85rem; }
 .dotform input { width: 6.5rem; font: inherit; padding: 8px; }
+.dotform input[type=date] { width: 10rem; }
 .pwho { font-family: 'Archivo Black', sans-serif; font-size: 14px; color: var(--accent-ink); }
 .pwhat { font-size: 14px; font-weight: 600; min-width: 0; }
 .pwhat small { display: block; font-weight: 400; color: var(--muted); font-size: 12px; }

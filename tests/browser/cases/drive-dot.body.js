@@ -30,4 +30,10 @@
   });
   await visit('parents.html', 'dot-approvals');
   const ex = await p.$eval('#excuses', (e) => e.textContent);
+  // the Driving page's preview (PIN): the no-video day is labelled and has no Approve or Skip buttons
+  await visit('drive.html', 'dot-preview');
+  await p.click('#previewbtn'); if (await p.$('.pindlg input')) await pin(); await p.waitForTimeout(300);
+  const pv = await p.$eval('#preview', (e) => e.innerHTML);
+  check(/No video: nothing to approve/.test(pv) && !/data-approve="w11d2\|/.test(pv) && /data-approve="w11d3\|yes"/.test(pv), 'preview: the no-video day says nothing to approve and has no buttons; the video day keeps Approve');
+  await visit('parents.html', 'dot-approvals');
   check(/Next to preview: Road signs review/.test(ex) && !/Iowa DOT practice test/.test(ex), 'approvals skip the no-video day (' + ex.slice(0, 140) + ')');

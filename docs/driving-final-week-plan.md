@@ -67,7 +67,8 @@ stamp, tests, browser cases and screenshots at phone width.
 - DONE: the `practice` lesson type (steps 1-3, checkCourse, lessonFor, dueOn; quizFor needed no change); w11d1-w11d4 in driving-course.js; browser case drive-practice.
 - DONE Dec 3: w11d5, the comprehensive Final exam (160 questions) with its tests, browser case drive-final and the Parents-page score and weakest lessons.
 - DONE Dec 3: the Parents-page DOT score entry (the parent OK'd the new path `eli-drive/dot`).
-- NOT DONE: the simulated 55-day walk (the end screen already exists: "course finished").
+- DONE Dec 4: the simulated 55-day walk (tests/walk.test.mjs).
+- NOT BUILT (plan items dropped or deferred): the finished screen is the short one ("Course finished!" plus the DOT passes line once a score exists); the plan's per-sitting scores and "book the real test" reminder on it were not built. The Parents page already lists every score.
 
 ## Facts for the practice videos
 - yrIxUbBuB7Q and owwsk636beU are third-party and unwatched: each carries only the general caution (not Iowa DOT's quiz; where it disagrees with the manual, the manual wins) and sits on the parent's preview list.
