@@ -1,14 +1,14 @@
 // One place that decides what's on each kid's list for a day and whether each item is done.
 // The checklist page, the home "Today" list and the parent page all use these.
-import { ymd, addDays, mondayOf, parseYmd } from './store.js?v=1796305233';
-import { WEEKLY, afterSchool, weekend, bedtime, morning, choreItems, isDone, SKIP, EXCUSED, timerResult, atDate, STARTS, isSchoolDay, MEDS2, noSchoolTomorrow, trombone } from './routines.js?v=1796305233';
-import { SETTINGS, onSettings } from './settings.js?v=1796305233';
-import { stepShows, CADENCE_START, norm, choreSteps } from './chorelists.js?v=1796305233';
-import { rowsFor, TIED_FROM } from './charts.js?v=1796305233';
-import { LESSONS } from './driving-course.js?v=1796305233';
-import { dueOn, testDoneOn, openSittings } from './driving.js?v=1796305233';
-import * as TESTS from './driving-tests.js?v=1796305233';
-import { planFor, dayDone, planEndYmd } from './plan.js?v=1796305233';
+import { ymd, addDays, mondayOf, parseYmd } from './store.js?v=1796351458';
+import { WEEKLY, afterSchool, weekend, bedtime, morning, choreItems, isDone, SKIP, EXCUSED, timerResult, atDate, STARTS, isSchoolDay, MEDS2, noSchoolTomorrow, trombone } from './routines.js?v=1796351458';
+import { SETTINGS, onSettings } from './settings.js?v=1796351458';
+import { stepShows, CADENCE_START, norm, choreSteps } from './chorelists.js?v=1796351458';
+import { rowsFor, TIED_FROM } from './charts.js?v=1796351458';
+import { LESSONS } from './driving-course.js?v=1796351458';
+import { dueOn, testDoneOn, openSittings } from './driving.js?v=1796351458';
+import * as TESTS from './driving-tests.js?v=1796351458';
+import { planFor, dayDone, planEndYmd } from './plan.js?v=1796351458';
 
 export const dowOf = (d) => (d.getDay() + 6) % 7; // Mon = 0
 // The baseline knowledge test on a day: 'open' (not finished by the end of that day), 'today' (finished that
@@ -142,6 +142,13 @@ function listsOn(ctx, kid, date) {
     morn.forEach((i, n) => { if (i.key === 'mGlasses') morn[n] = Object.assign({}, i, { label: school ? 'Put on your school glasses' : 'Put on your home glasses' }); });
     for (let n = day.length - 1; n >= 0; n--) if (day[n].key === 'glassesHome' && !school) day.splice(n, 1);
     day.forEach((i, n) => { if ((i.key === 'clothes' || i.key === 'weather') && ymd(date) >= '2026-11-24') day[n] = Object.assign({}, i, { tag: tomorrow ? 'with your school glasses' : 'with your home glasses' }); });
+    // A snack for school goes in his backpack on any day with school tomorrow (Sunday too), next to his backpack/clothes items
+    if (tomorrow && ymd(date) >= STARTS.packSnack) {
+      let at = day.findIndex((i) => i.key === 'organize');
+      if (at < 0) at = day.findIndex((i) => i.key === 'clothes' || i.key === 'weather');
+      const snack = { key: 'packSnack', label: 'Put a snack in your backpack', sub: 'For school tomorrow' };
+      if (at < 0) { const w = day.findIndex((i) => i.weekly); day.splice(w >= 0 ? w : day.length, 0, snack); } else day.splice(at + 1, 0, snack);
+    }
   }
   const extra = (EXTRA_CHORES[kid] || {})[ymd(date)];
   if (extra) {

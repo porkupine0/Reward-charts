@@ -1,6 +1,6 @@
-import { SETTINGS, applySettings, toMin, atDate } from './settings.js?v=1796305233';
-import { choreSteps } from './chorelists.js?v=1796305233';
-import { ALL as BIBLE_ALL } from './bible.js?v=1796305233';
+import { SETTINGS, applySettings, toMin, atDate } from './settings.js?v=1796351458';
+import { choreSteps } from './chorelists.js?v=1796351458';
+import { ALL as BIBLE_ALL } from './bible.js?v=1796351458';
 // After-school + bedtime routines for each kid. dow: 0 = Mon … 6 = Sun.
 export const KIDS = {
   eli: { name: 'Eli', accent: '#C2501C', chart: 'eli' },
@@ -282,7 +282,9 @@ export const BIBLE_KEYS = ['mBible', 'bibleRead', 'pray'];
 // Items added later, with the first day they show (earlier days keep the lists they had).
 export const STARTS = { mBrush: '2026-11-25', mDeo: '2026-11-25', mBible: BIBLE_FROM, bibleRead: BIBLE_FROM, pray: BIBLE_FROM, mMeds: '2026-11-21', meds2: '2026-11-21',
   // Isaiah's glasses: each from the first day its time hadn't passed when it was added (Tue Nov 24, 10:30 am)
-  mRead: '2026-11-29', rBibleRead: '2026-11-29', mGlasses: '2026-11-25', glassesHome: '2026-11-24', glasses: '2026-11-24' };
+  mRead: '2026-11-29', rBibleRead: '2026-11-29', mGlasses: '2026-11-25', glassesHome: '2026-11-24', glasses: '2026-11-24',
+  // Isaiah's school snack in his backpack, on any day before a school day (added Thu Dec 3)
+  packSnack: '2026-12-03' };
 // Eli's Ritalin on Saturday and Sunday: the morning dose records its time (mMedsAt); the second dose is due 4 hours later.
 const MEDS = { key: 'mMeds', label: 'Take your Ritalin', sub: 'Records the time, so you know when the second dose is due' };
 export const MEDS2 = { key: 'meds2', label: 'Second dose of Ritalin', sub: '4 hours after your morning dose' };

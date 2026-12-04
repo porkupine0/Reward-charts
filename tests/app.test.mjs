@@ -765,3 +765,14 @@ test("leftover game time: an unanswered week stays on the list; a late answer ad
   assert.equal(g(ctx, 'rhett', d('2026-11-30'), now).carriedIn, 25);
   assert.equal(g(ctx, 'rhett', d('2026-11-23'), now).carriedIn, 0, 'not the week after');
 });
+
+test('Isaiah packs a school snack only on days before a school day (from Dec 3, 2026)', () => {
+  const ctx = { routines: { days: {} }, run: {}, isaiah: {} };
+  const has = (s) => L.lists(ctx, 'isaiah', d(s)).day.some((i) => i.key === 'packSnack');
+  assert.equal(has('2026-12-03'), true);  // Thursday
+  assert.equal(has('2026-12-04'), false); // Friday
+  assert.equal(has('2026-12-05'), false); // Saturday
+  assert.equal(has('2026-12-06'), true);  // Sunday
+  assert.equal(has('2026-12-02'), false); // before it started
+  assert.equal(L.lists(ctx, 'rhett', d('2026-12-03')).day.some((i) => i.key === 'packSnack'), false);
+});
