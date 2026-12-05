@@ -1,14 +1,14 @@
 // One place that decides what's on each kid's list for a day and whether each item is done.
 // The checklist page, the home "Today" list and the parent page all use these.
-import { ymd, addDays, mondayOf, parseYmd } from './store.js?v=1796437455';
-import { WEEKLY, afterSchool, weekend, bedtime, morning, choreItems, isDone, SKIP, EXCUSED, timerResult, atDate, STARTS, isSchoolDay, MEDS2, noSchoolTomorrow, trombone } from './routines.js?v=1796437455';
-import { SETTINGS, onSettings } from './settings.js?v=1796437455';
-import { stepShows, CADENCE_START, norm, choreSteps } from './chorelists.js?v=1796437455';
-import { rowsFor, TIED_FROM } from './charts.js?v=1796437455';
-import { LESSONS } from './driving-course.js?v=1796437455';
-import { dueOn, testDoneOn, openSittings } from './driving.js?v=1796437455';
-import * as TESTS from './driving-tests.js?v=1796437455';
-import { planFor, dayDone, planEndYmd } from './plan.js?v=1796437455';
+import { ymd, addDays, mondayOf, parseYmd } from './store.js?v=1796438089';
+import { WEEKLY, afterSchool, weekend, bedtime, morning, choreItems, isDone, SKIP, EXCUSED, timerResult, atDate, STARTS, isSchoolDay, MEDS2, noSchoolTomorrow, trombone } from './routines.js?v=1796438089';
+import { SETTINGS, onSettings } from './settings.js?v=1796438089';
+import { stepShows, CADENCE_START, norm, choreSteps } from './chorelists.js?v=1796438089';
+import { rowsFor, TIED_FROM } from './charts.js?v=1796438089';
+import { LESSONS } from './driving-course.js?v=1796438089';
+import { dueOn, testDoneOn, openSittings } from './driving.js?v=1796438089';
+import * as TESTS from './driving-tests.js?v=1796438089';
+import { planFor, dayDone, planEndYmd } from './plan.js?v=1796438089';
 
 export const dowOf = (d) => (d.getDay() + 6) % 7; // Mon = 0
 // The baseline knowledge test on a day: 'open' (not finished by the end of that day), 'today' (finished that
@@ -88,8 +88,18 @@ export const EXTRA_CHORES = { eli: { '2026-11-23': 'Bathrooms', '2026-11-24': 'K
   '2026-11-27': 'Stairs, landing + upstairs hallway', '2026-11-28': 'Kitchen', '2026-11-29': 'Trash: empty every trash can in the house' },
   // Isaiah, Wed Nov 25, 2026 (the parent asked that morning)
   isaiah: { '2026-11-25': 'Restock + organize the mini fridge and downstairs fridge' } };
-// One-off afternoon boxes on a single day: { kid: { 'YYYY-MM-DD': item } }. Counts toward game time like his other after-school items.
-export const ONE_OFF = { isaiah: { '2026-11-27': { key: 'outside', label: 'Outside time · 30 min', sub: 'Get outside for 30 minutes today (parent’s request, Thanksgiving weekend)' } } };
+// One-off boxes on a single day: { kid: { 'YYYY-MM-DD': item or [items] } }. An item goes on the afternoon list
+// unless it says list: 'morning' (after `after`, or at the end) or list: 'bed' (at the top, at the first bedtime
+// row's time). Afternoon and bedtime ones count toward game time like his other items there; morning ones are
+// part of his morning (Isaiah's candy).
+export const ONE_OFF = { isaiah: {
+  '2026-11-27': { key: 'outside', label: 'Outside time · 30 min', sub: 'Get outside for 30 minutes today (parent’s request, Thanksgiving weekend)' },
+  // Pajama + stuffy day at school, Mon Dec 7, 2026 (parent, Dec 4): heads-up Sunday afternoon, set out Sunday night, wear Monday
+  '2026-12-06': [
+    { key: 'pjHeadsUp', label: 'Tomorrow is pajama + stuffy day!', sub: 'Pick the pajamas you’ll wear and the stuffy you’ll bring to school' },
+    { key: 'pjReady', list: 'bed', label: 'Lay out your pajamas + stuffy', sub: 'Next to your backpack, ready for pajama + stuffy day tomorrow' }],
+  '2026-12-07': { key: 'mPjDay', list: 'morning', after: 'mDress', label: 'Pajama + stuffy day: wear your PJs', sub: 'And put your stuffy in your backpack' }
+} };
 // Weeks a boy earns no game time (a parent's decision): { kid: [{ from, to, why }] } (dates inclusive).
 export const GAME_OFF = { eli: [{ from: '2026-11-23', to: '2026-11-29', why: 'No game time this week (video games lost)' }] };
 export const gameOffOn = (kid, date) => (GAME_OFF[kid] || []).find((o) => ymd(date) >= o.from && ymd(date) <= o.to) || null;
@@ -158,9 +168,10 @@ function listsOn(ctx, kid, date) {
     let at = -1; day.forEach((x, n) => { if (x.chore) at = n; });
     day.splice(at + 1, 0, it); // right after his usual chore(s)
   }
-  // One-off afternoon items (a single day, like an extra chore): { kid: { 'YYYY-MM-DD': item } }.
-  const once = (ONE_OFF[kid] || {})[ymd(date)];
-  if (once) { const w = day.findIndex((x) => x.weekly); day.splice(w >= 0 ? w : day.length, 0, Object.assign({}, once)); }
+  // One-off items (a single day, like an extra chore): see ONE_OFF. Bedtime ones are added below.
+  const onceAll = [].concat((ONE_OFF[kid] || {})[ymd(date)] || []);
+  onceAll.filter((o) => !o.list).forEach((once) => { const w = day.findIndex((x) => x.weekly); day.splice(w >= 0 ? w : day.length, 0, Object.assign({}, once)); });
+  onceAll.filter((o) => o.list === 'morning').forEach((once) => { const a = morn.findIndex((x) => x.key === once.after); const it = Object.assign({}, once); delete it.list; delete it.after; morn.splice(a >= 0 ? a + 1 : morn.length, 0, it); });
   // "every other time" and "monthly" chore steps: only on the days they're due
   day.forEach((it, n) => {
     if (!it.chore || !it.steps || !it.steps.some((s) => s.when)) return;
@@ -199,7 +210,9 @@ function listsOn(ctx, kid, date) {
     if (i.key === 'activity' && kid === 'eli') i.derived = 'run';
     if (i.key === 'activity' && kid === 'isaiah') i.derived = 'touches';
   });
-  return { morning: morn, day, bed: bedtime(kid, dow, date).filter(bibleOk) };
+  const bed = bedtime(kid, dow, date).filter(bibleOk);
+  onceAll.filter((o) => o.list === 'bed').forEach((once) => { const it = Object.assign({}, once, bed.length ? { time: bed[0].time, min: bed[0].min } : {}); delete it.list; bed.unshift(it); });
+  return { morning: morn, day, bed };
 }
 
 // A computer task (typing, Duolingo, checking assignments, homework) can't be ticked until every chore in the day's list is done.

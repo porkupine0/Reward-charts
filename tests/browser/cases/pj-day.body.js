@@ -1,0 +1,21 @@
+  // Isaiah's pajama + stuffy day (Mon Dec 7): heads-up Sunday afternoon, lay out Sunday night, wear Monday morning
+  await p.clock.setFixedTime(new Date(2026, 11, 6, 15, 0));
+  await p.goto(B + 'index.html');
+  await p.evaluate(() => { sessionStorage.setItem('mockdb', JSON.stringify({ charts: { routines: { days: {} } } })); localStorage.setItem('rc:unlock', JSON.stringify({ always: true })); });
+  await visit('checklist.html?kid=isaiah', 'pj-sun');
+  check(/pajama \+ stuffy day/.test(await p.$eval('#day', (e) => e.textContent)), 'Sunday afternoon heads-up');
+  check(/Lay out your pajamas \+ stuffy/.test(await p.$eval('#bed', (e) => e.textContent)), 'Sunday bedtime item');
+  await tap('.ckbtn[data-key="pjReady"]');
+  check((await db()).charts.routines.days['2026-12-06'].isaiah.pjReady === true, 'Sunday night box ticks and saves');
+  await p.locator('#bed').scrollIntoViewIfNeeded();
+  await p.screenshot({ path: OUT + 'pj-sun-bed.png' });
+  await p.clock.setFixedTime(new Date(2026, 11, 7, 7, 0));
+  await visit('checklist.html?kid=isaiah', 'pj-mon');
+  const morn = await p.$eval('body', (e) => e.textContent);
+  check(/Pajama \+ stuffy day: wear your PJs/.test(morn), 'Monday morning item');
+  await tap('.ckbtn[data-key="mPjDay"]');
+  check((await db()).charts.routines.days['2026-12-07'].isaiah.mPjDay === true, 'Monday box ticks and saves');
+  await visit('checklist.html?kid=isaiah&date=2026-12-08', 'pj-tue');
+  check(!/stuffy/.test(await p.$eval('body', (e) => e.textContent)), 'not on other days');
+  await visit('checklist.html?kid=rhett&date=2026-12-07', 'pj-rhett');
+  check(!/stuffy/.test(await p.$eval('body', (e) => e.textContent)), 'Isaiah only');
