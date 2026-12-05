@@ -1,6 +1,6 @@
-import { SETTINGS, applySettings, toMin, atDate } from './settings.js?v=1796438089';
-import { choreSteps } from './chorelists.js?v=1796438089';
-import { ALL as BIBLE_ALL } from './bible.js?v=1796438089';
+import { SETTINGS, applySettings, toMin, atDate } from './settings.js?v=1796438688';
+import { choreSteps } from './chorelists.js?v=1796438688';
+import { ALL as BIBLE_ALL } from './bible.js?v=1796438688';
 // After-school + bedtime routines for each kid. dow: 0 = Mon … 6 = Sun.
 export const KIDS = {
   eli: { name: 'Eli', accent: '#C2501C', chart: 'eli' },
@@ -25,8 +25,11 @@ export function isSchoolDay(date) {
   const dow = (date.getDay() + 6) % 7, k = ymdOf(date);
   return dow <= 4 && !NO_SCHOOL.some(([a, b]) => k >= a && k <= (b || a));
 }
-// Items a kid can mark "not able to do it": schoolwork, reading and practice, not chores or bedtime basics.
-export const EXCUSABLE = ['reading', 'homework', 'due', 'missing', 'duolingo', 'typing', 'trombone', 'organize', 'activity', 'drive']; // activity = Eli's run/swim, Isaiah's soccer, Rhett's move/racquetball; drive = Eli's driving lesson (holidays, sick days)
+// Items a kid can mark "not able to do it" (parent, Dec 4: most things): every box except lights out (the
+// bedtime timer and candy) and weekly items (stored per cycle, not per day). A parent approves with the PIN.
+export const NOT_EXCUSABLE = ['lights'];
+export const excusable = (it) => !!it && !it.weekly && !NOT_EXCUSABLE.includes(it.key) && (!it.derived || ['run', 'touches', 'drive'].includes(it.derived) || it.key === 'activity');
+export const EXCUSABLE = ['reading', 'homework', 'due', 'missing', 'duolingo', 'typing', 'trombone', 'organize', 'activity', 'drive']; // (before Dec 4) kept for reference
 
 // Chores, shower nights and lights out come from settings.js (editable on the Settings page).
 export { atDate };

@@ -1,17 +1,17 @@
 // Parents page: what's owed, late nights, this week, Calendar reminders, backup and cleanup.
-import { watch, save, isLive, ymd, parseYmd, mondayOf, addDays, shortDate, esc, statusPill } from './store.js?v=1796438089';
-import { CHARTS, weekProgress } from './charts.js?v=1796438089';
-import { KIDS, timerResult, bedtime, applyConfig, SKIP, EXCUSED, atDate } from './routines.js?v=1796438089';
-import * as L from './lists.js?v=1796438089';
-import { owed, score, planned, fmt } from './trials.js?v=1796438089';
-import { LEVELS, WEEKLY, CHAMPION } from './bm.js?v=1796438089';
-import { askParent, setParent, changePin } from './parent.js?v=1796438089';
-import { dayFull } from './streaks.js?v=1796438089';
-import { owedItems } from './owed.js?v=1796438089';
-import { pruneList, pruneCutoff } from './prune.js?v=1796438089';
-import { testScore, testDoneOn, openSittings, dotTries, dotPasses, DOT_PASSES } from './driving.js?v=1796438089';
-import { FORMS, SITTINGS, PASS } from './driving-tests.js?v=1796438089';
-import { nowHtml } from './nowview.js?v=1796438089';
+import { watch, save, isLive, ymd, parseYmd, mondayOf, addDays, shortDate, esc, statusPill } from './store.js?v=1796438688';
+import { CHARTS, weekProgress } from './charts.js?v=1796438688';
+import { KIDS, timerResult, bedtime, applyConfig, SKIP, EXCUSED, atDate } from './routines.js?v=1796438688';
+import * as L from './lists.js?v=1796438688';
+import { owed, score, planned, fmt } from './trials.js?v=1796438688';
+import { LEVELS, WEEKLY, CHAMPION } from './bm.js?v=1796438688';
+import { askParent, setParent, changePin } from './parent.js?v=1796438688';
+import { dayFull } from './streaks.js?v=1796438688';
+import { owedItems } from './owed.js?v=1796438688';
+import { pruneList, pruneCutoff } from './prune.js?v=1796438688';
+import { testScore, testDoneOn, openSittings, dotTries, dotPasses, DOT_PASSES } from './driving.js?v=1796438688';
+import { FORMS, SITTINGS, PASS } from './driving-tests.js?v=1796438688';
+import { nowHtml } from './nowview.js?v=1796438688';
 
 const $ = (id) => document.getElementById(id);
 const IDS = ['routines', 'eli-run', 'eli-drive', 'isaiah', 'eli', 'trombone', 'zay', 'eli-trials', 'config'];
@@ -54,9 +54,34 @@ function renderTonight(today) {
   }).join('');
 }
 
+// Not checked off this week: per boy and day, each box still open, with Done / Excuse (PIN), and evening
+// checks nobody answered (Yes / Not today, same as Tonight).
+const LIST_NAME = { morning: 'Morning', day: 'After school', bed: 'Bedtime' };
+function renderMissed(today) {
+  let n = 0;
+  const html = Object.entries(KIDS).map(([id, k]) => {
+    const days = L.missedWeek(ctx, id, today);
+    if (!days.length) return '';
+    return '<div class="tnkid misskid" style="--accent:' + k.accent + '"><div class="tnkid-top"><strong>' + esc(k.name) + '</strong></div>' + days.map((d) => {
+      const dk = ymd(d.date), isToday = dk === ymd(today);
+      n += d.items.length + d.checks.length;
+      const head = (isToday ? 'Today' : DAYS[(d.date.getDay() + 6) % 7] + ' ' + shortDate(d.date)) + (d.worth ? (d.earned ? '' : ' · ' + d.worth + ' min of game time waiting') : '');
+      const items = d.items.map((it) => '<div class="tnrow"><span>' + esc(it.label) + '<small class="tn-self">' + LIST_NAME[it.list] + (it.pending ? ' · he said not able to' : '') + '</small></span><span class="exbtns">' +
+        (it.derived ? '' : '<button class="tbtn approve" data-miss="' + dk + '|' + id + '|' + it.key + '|done">Done</button>') +
+        '<button class="tbtn deny" data-miss="' + dk + '|' + id + '|' + it.key + '|excuse">Excuse</button></span></div>').join('');
+      const checks = d.checks.map((c) => '<div class="tnrow"><span>' + esc(c.label) + '<small class="tn-self">Evening check</small></span><span class="dchk-btns">' +
+        '<button class="chip" data-tn="' + dk + '|' + id + '|' + c.key + '|yes">Yes</button><button class="chip" data-tn="' + dk + '|' + id + '|' + c.key + '|no">Not today</button></span></div>').join('');
+      return '<div class="missday"><b>' + esc(head) + '</b></div>' + items + checks;
+    }).join('') + '</div>';
+  }).join('');
+  $('misscount').textContent = n ? n + ' open' : 'All checked';
+  $('missed').innerHTML = html || '<p class="muted">Everything is checked off this week.</p>';
+}
+
 function render() {
   const today = new Date(), mon = mondayOf(today);
   renderTonight(today);
+  renderMissed(today);
   // Leftover game time from last week: add it to this week, or not (asked once per boy)
   const carry = allLive() ? L.carryPrompts(ctx, today, Object.keys(KIDS).filter((id) => CHARTS[KIDS[id].chart] && CHARTS[KIDS[id].chart].gameTime)) : [];
   $('carrycard').hidden = !carry.length;
@@ -198,6 +223,19 @@ document.addEventListener('click', async (e) => {
   if (t) { if (await askParent()) save(t.dataset.chart, t.dataset.path, t.dataset.chart === 'eli' || t.dataset.chart === 'trombone' ? true : ymd(new Date())); return; }
   const dd = e.target.closest('[data-dotdel]');
   if (dd) { if (isLive('eli-drive') && (await askParent())) save('eli-drive', 'dot/' + dd.dataset.dotdel, null); return; }
+  const mb = e.target.closest('[data-miss]');
+  if (mb) {
+    // Done: what a tick on his checklist saves (every part for a multi-part box). Excuse: counts, not done.
+    const [d, kid, key, a] = mb.dataset.miss.split('|');
+    if (!isLive('routines') || !(await askParent())) return;
+    const it = L.missedWeek(ctx, kid, new Date()).filter((x) => ymd(x.date) === d).flatMap((x) => x.items).find((x) => x.key === key);
+    if (!it) return;
+    const base = 'days/' + d + '/' + kid + '/';
+    if (a === 'excuse') save('routines', base + key, EXCUSED);
+    else if (it.parts) it.parts.forEach((p) => save('routines', base + L.partKey(key, p), true));
+    else save('routines', base + key, true);
+    return;
+  }
   const xb = e.target.closest('[data-ex]');
   if (xb) { const [d, kid, key, a] = xb.dataset.ex.split('|'); if (await askParent()) save('routines', 'days/' + d + '/' + kid + '/' + key, a === 'ok' ? EXCUSED : null); return; }
   const cb = e.target.closest('[data-carry]');

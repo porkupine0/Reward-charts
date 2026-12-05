@@ -1,14 +1,14 @@
 // One place that decides what's on each kid's list for a day and whether each item is done.
 // The checklist page, the home "Today" list and the parent page all use these.
-import { ymd, addDays, mondayOf, parseYmd } from './store.js?v=1796438089';
-import { WEEKLY, afterSchool, weekend, bedtime, morning, choreItems, isDone, SKIP, EXCUSED, timerResult, atDate, STARTS, isSchoolDay, MEDS2, noSchoolTomorrow, trombone } from './routines.js?v=1796438089';
-import { SETTINGS, onSettings } from './settings.js?v=1796438089';
-import { stepShows, CADENCE_START, norm, choreSteps } from './chorelists.js?v=1796438089';
-import { rowsFor, TIED_FROM } from './charts.js?v=1796438089';
-import { LESSONS } from './driving-course.js?v=1796438089';
-import { dueOn, testDoneOn, openSittings } from './driving.js?v=1796438089';
-import * as TESTS from './driving-tests.js?v=1796438089';
-import { planFor, dayDone, planEndYmd } from './plan.js?v=1796438089';
+import { ymd, addDays, mondayOf, parseYmd } from './store.js?v=1796438688';
+import { WEEKLY, afterSchool, weekend, bedtime, morning, choreItems, isDone, SKIP, EXCUSED, timerResult, atDate, STARTS, isSchoolDay, MEDS2, noSchoolTomorrow, trombone } from './routines.js?v=1796438688';
+import { SETTINGS, onSettings } from './settings.js?v=1796438688';
+import { stepShows, CADENCE_START, norm, choreSteps } from './chorelists.js?v=1796438688';
+import { rowsFor, TIED_FROM } from './charts.js?v=1796438688';
+import { LESSONS } from './driving-course.js?v=1796438688';
+import { dueOn, testDoneOn, openSittings } from './driving.js?v=1796438688';
+import * as TESTS from './driving-tests.js?v=1796438688';
+import { planFor, dayDone, planEndYmd } from './plan.js?v=1796438688';
 
 export const dowOf = (d) => (d.getDay() + 6) % 7; // Mon = 0
 // The baseline knowledge test on a day: 'open' (not finished by the end of that day), 'today' (finished that
@@ -278,7 +278,7 @@ export function isOn(ctx, kid, date, it) {
   if (it.derived === 'run') return eliRunDone(ctx.run, date);
   if (it.derived === 'drive') return Object.values(((ctx.drive || {}).done) || {}).includes(ymd(date));
   if (it.derived === 'touches') return touchedOn(ctx.isaiah, ymd(date));
-  if (it.parts) return it.parts.every((p) => checks[partKey(it.key, p)]);
+  if (it.parts) return checks[it.key] === EXCUSED || it.parts.every((p) => checks[partKey(it.key, p)]);
   return isDone(checks[it.key]);
 }
 
@@ -516,6 +516,26 @@ export const carryTarget = (from, today) => { const next = addDays(from, 7), mon
 
 // ---- Parents' "Tonight" card: everything a parent signs off on for one evening ----
 // The evening a parent is closing out: before 5 am it's still last night (same as nowStatus).
+// Not checked off this week (Parents page): for each day Monday through today, every required box left on
+// his morning, after-school and bedtime lists (weekly items excluded: they have their own card), plus evening
+// checks Mom or Dad hasn't answered. Each day: { date, items: [{ key, label, list, derived, parts, pending }],
+// checks: [{ key, label }], worth (game minutes the day is worth), earned }. Days with nothing left are dropped.
+export function missedWeek(ctx, kid, today) {
+  const out = [], mon = mondayOf(today);
+  for (let d = mon; ymd(d) <= ymd(today); d = addDays(d, 1)) {
+    const ls = lists(ctx, kid, d), c = dayChecks(ctx, kid, d);
+    const items = [];
+    [['morning', ls.morning], ['day', ls.day], ['bed', ls.bed]].forEach(([list, xs]) => progress(ctx, kid, d, xs).left.forEach((it) => {
+      if (it.weekly) return;
+      items.push({ key: it.key, label: it.label.replace(/^Chore: /, ''), list, derived: it.derived || '', parts: it.parts || null, pending: c[it.key] === SKIP });
+    }));
+    const checks = checksOn(kid, d).filter((k) => c[k.key] !== true && c[k.key] !== 'no').map((k) => ({ key: k.key, label: k.label }));
+    if (!items.length && !checks.length) continue;
+    const g = gameDay(ctx, kid, d);
+    out.push({ date: d, items, checks, worth: g.worth, earned: g.earned });
+  }
+  return out;
+}
 export function tonightDate(now) {
   const d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   return now.getHours() < 5 ? addDays(d, -1) : d;

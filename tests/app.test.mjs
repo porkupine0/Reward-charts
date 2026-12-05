@@ -776,3 +776,14 @@ test('Isaiah packs a school snack only on days before a school day (from Dec 3, 
   assert.equal(has('2026-12-02'), false); // before it started
   assert.equal(L.lists(ctx, 'rhett', d('2026-12-03')).day.some((i) => i.key === 'packSnack'), false);
 });
+
+test('missedWeek: open boxes and unanswered evening checks, Monday through today', () => {
+  const ctx = { routines: { days: { '2026-11-30': { rhett: { kind: true, listen: true, noArgue: true, teeth: true } } } } };
+  const w = L.missedWeek(ctx, 'rhett', new Date(2026, 11, 2, 21, 0));
+  assert.deepEqual(w.map((x) => ymd(x.date)), ['2026-11-30', '2026-12-01', '2026-12-02']);
+  assert.ok(!w[0].items.some((i) => i.key === 'teeth'), 'ticked box not listed');
+  assert.ok(w[0].items.some((i) => i.key === 'lights'));
+  assert.equal(w[0].checks.length, 0);
+  assert.equal(w[1].checks.length, 3);
+  assert.ok(w.every((x) => x.items.every((i) => !/^Chore: /.test(i.label))));
+});

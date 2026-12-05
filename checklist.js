@@ -1,10 +1,10 @@
-import { watch, save, ymd, parseYmd, mondayOf, addDays, esc, statusPill, dateParam } from './store.js?v=1796438089';
-import { MEDS_GAP_MIN, isSchoolDay, noSchoolTomorrow, atDate, applyConfig, KIDS, WEEKLY, afterSchool, weekend, bedtime, notes, fmtTime, timerResult, choreItems, morning, MORNING_REWARD, rewardWhen, isDone, SKIP, EXCUSED, EXCUSABLE } from './routines.js?v=1796438089';
-import { SETTINGS } from './settings.js?v=1796438089';
-import { askParent } from './parent.js?v=1796438089';
-import * as L from './lists.js?v=1796438089';
-import { chapters, parseRef, nextRef } from './bible.js?v=1796438089';
-import { dayStreak, cheerIf } from './streaks.js?v=1796438089';
+import { watch, save, ymd, parseYmd, mondayOf, addDays, esc, statusPill, dateParam } from './store.js?v=1796438688';
+import { MEDS_GAP_MIN, isSchoolDay, noSchoolTomorrow, atDate, applyConfig, KIDS, WEEKLY, afterSchool, weekend, bedtime, notes, fmtTime, timerResult, choreItems, morning, MORNING_REWARD, rewardWhen, isDone, SKIP, EXCUSED, EXCUSABLE, excusable } from './routines.js?v=1796438688';
+import { SETTINGS } from './settings.js?v=1796438688';
+import { askParent } from './parent.js?v=1796438688';
+import * as L from './lists.js?v=1796438688';
+import { chapters, parseRef, nextRef } from './bible.js?v=1796438688';
+import { dayStreak, cheerIf } from './streaks.js?v=1796438688';
 
 const ID = 'routines';
 const $ = (id) => document.getElementById(id);
@@ -86,7 +86,7 @@ function itemHtml(it, checks, extra) {
   // "Not able to complete": regular items only (not ones filled from other pages, weekly or multi-part ones)
   const raw = checks[it.key];
   // the driving lesson can be excused even while it's locked (a holiday: no lesson and no chores that day)
-  const canExcuse = EXCUSABLE.includes(it.key) && (!it.derived || it.key === 'activity' || it.key === 'drive') && (!locked || it.key === 'drive');
+  const canExcuse = excusable(it) && (!locked || it.key === 'drive');
   const excused = raw === EXCUSED, pending = raw === SKIP;
   let h = '<div class="ck' + (on ? ' on' : '') + (excused ? ' excused' : '') + (pending ? ' pending' : '') + (locked ? ' locked' : '') + (it.late ? ' late' : '') + (extra && extra.next ? ' next' : '') + '">';
   if (it.steps && !excused && !pending) h += stepsHtml(it, checks, ymd(date), it.sub);

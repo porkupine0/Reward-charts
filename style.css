@@ -776,3 +776,13 @@ body.locked main.wrap > :not(nav):not(.pagelock) { display: none !important; }
 .tnrow { flex-wrap: wrap; }
 .tnrow > span:first-child { flex: 1 1 60%; min-width: 0; }
 .tnrow .dchk-btns { flex: 1 1 100%; justify-content: flex-start; flex-wrap: wrap; gap: 6px; }
+
+/* Parents: not checked off this week */
+.misskid { margin-top: 10px; }
+.missday { margin: 10px 0 2px; font-size: 14px; color: var(--muted); }
+.missday b { color: var(--ink, inherit); }
+.misskid .tnrow { display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 8px; }
+.misskid .tnrow > span:first-child { flex: 1 1 auto; min-width: 0; }
+.misskid .tnrow .exbtns, .misskid .tnrow .dchk-btns { flex: none; display: flex; gap: 6px; }
+.misskid .tnrow .tbtn { min-height: 36px; padding: 4px 10px; font-size: 14px; }
+.misskid .tnrow .chip { min-height: 36px; padding: 4px 10px; }
