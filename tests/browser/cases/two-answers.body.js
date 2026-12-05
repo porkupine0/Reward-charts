@@ -10,6 +10,7 @@
   await tap('[data-self="noArgue|yes"]');
   const mine = (await db()).charts.routines.days['2026-11-30'].rhett;
   check(mine.self_kind === true && mine.self_noArgue === true && mine.kind === undefined, 'his answers saved apart from Mom or Dad’s');
+  check(!!(await p.$('[data-self="kind|yes"].on[aria-pressed="true"]')), 'his Yes lights up after he taps it');
   check(/Waiting for Mom or Dad/.test(await p.$eval('.dchk-parent', (e) => e.textContent)), 'shows waiting for Mom or Dad');
   await visit('parents.html', 'two-parent');
   check(/Says yes/.test(await p.$eval('#tonight', (e) => e.textContent)), 'Tonight shows what he said');
