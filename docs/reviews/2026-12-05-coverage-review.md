@@ -1,5 +1,8 @@
 # Coverage review: content, coverage, compliance (Dec 5, 2026)
 
+> **Dated correction (Dec 6):** four statements below were wrong or incomplete. (1) The 4.13 append belongs in **w5d3**, where the syllabus planned it, not w9d1, and by Dec 14 (row 9a): Eli can reach unit 5 from Dec 21, not "about Jan 18". (2) "45 of 47 stems have a lesson question" and "stems 31 and 55 are form-only" were wrong: only stems 3 (headlights) and 15 (100-foot turn signal) are form-only; see `2026-12-06-skill-gap-review.md`. (3) "Everything else is covered" was a page-level claim; two small sections (2.17 reserved lanes, 2.21 sight-impaired pedestrians) have no lesson quote. (4) The coverage numbers came from page citations, not section headings; `scripts/syllabus-coverage.mjs` now counts by heading.
+
+
 Review 1 of the whole-course reviews (Work queue row R). Findings only; nothing was changed in lessons or forms
 (pinned lessons are only reworded or appended; every item below needs a manual quote and a blind check first).
 Method: scripts in the Dec 5 scratchpad (page and section citation counts, from driving-course.js and driving-tests.js),
