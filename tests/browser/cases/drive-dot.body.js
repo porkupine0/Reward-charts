@@ -15,6 +15,9 @@
   check(/2 of 3 passes/.test(txt) && /21 of 25/.test(txt) && /18 of 25/.test(txt) && /below 80%/.test(txt), 'three scores saved; 2 passes counted (' + txt.slice(0, 160) + ')');
   await p.setViewportSize({ width: 375, height: 800 }); await p.waitForTimeout(150);
   await p.screenshot({ path: OUT + 'dot-parents.png', fullPage: true });
+  await p.emulateMedia({ colorScheme: 'dark' }); await p.waitForTimeout(200);
+  await (await p.$('#testcard')).screenshot({ path: OUT + 'dot-dark.png' });
+  await p.emulateMedia({ colorScheme: 'light' });
   await p.click('[data-dotdel]'); if (await p.$('.pindlg input')) await pin(); await p.waitForTimeout(250);
   check((await p.$$('[data-dotdel]')).length === 2, 'Remove deletes one try');
   // a score above the total says so and saves nothing
