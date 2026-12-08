@@ -378,9 +378,11 @@ test('driving: a unit test also takes up to 4 never-asked questions from earlier
   assert.deepEqual(D.unitTestFor(C, 9, p).map((x) => x.id), u2);
 });
 
+// w5d3 and w10d4 got an 8th question on Dec 8 (appended after they were pinned: row 9a); the walk (tests/walk.test.mjs) shows each is still asked.
+const EIGHT = ['w5d3', 'w10d4'];
 test('lessons in units 5+ have at most 7 questions (3 in the daily quiz + 4 in the unit test), so none go unasked', async () => {
   const { LESSONS } = await import('../driving-course.js?v=' + V);
-  const over = LESSONS.filter((l) => Number(l.id.match(/^w(\d+)/)[1]) >= 5 && (l.questions || []).length > 7).map((l) => l.id + ' (' + l.questions.length + ')');
+  const over = LESSONS.filter((l) => Number(l.id.match(/^w(\d+)/)[1]) >= 5 && (l.questions || []).length > (EIGHT.includes(l.id) ? 8 : 7)).map((l) => l.id + ' (' + l.questions.length + ')');
   assert.deepEqual(over, []);
 });
 

@@ -455,7 +455,11 @@ export const LESSONS = [
     id: 'w5d3', title: 'Turning and signaling',
     key: [k('Signal every time, even if you see no one.', 43, 'Signal even when you do not see anyone else around.'),
       k('Don’t cut corners or swing wide.', 43, 'Do not cut corners, and do not swing wide on your turns.'),
-      k('Make sure the signal is off after the turn.', 43, 'Ensure the turn signal is off after the turn.')],
+      k('Make sure the signal is off after the turn.', 43, 'Ensure the turn signal is off after the turn.'),
+      k('Iowa law: signal at least 100 feet before a turn if the speed limit is 45 mph or less, and at least 300 feet before if it is faster.', 43, 'you must signal at least 300 feet before you turn'),
+      k('Headlights on from sunset to sunrise, or whenever you can see 500 feet or less (fog, heavy rain, snow). Wipers on means headlights on.', 49, 'turn your headlights on whenever you turn your windshield wipers on'),
+      k('Use your horn when a pedestrian or bicyclist seems to be moving into your lane.', 49, 'A pedestrian or bicyclists appears to be moving into your lane of travel.'),
+      k('Broken down: get off the road if you can, and turn on your emergency hazard lights.', 49, 'Turn on your emergency hazard lights')],
     videos: [{ yt: 'mIrcBU-OXIk', title: 'How To Turn Left & Right Correctly (Avoid These Mistakes!)', channel: 'Zutobi Drivers Ed', len: '11:28' }],
     questions: [
       q('w5d3q1', 'When should you signal before turning?', ['When cars are close behind you or beside you', 'When a police car is near', 'On busy roads, not quiet ones', 'Every time, even if no one is around'], 3,
@@ -469,7 +473,11 @@ export const LESSONS = [
       q('w5d3q5', 'When may you turn left at a red light?', ['Any time, after a full stop', 'From any left-turn lane', 'From a two-way street onto a one-way street', 'From a one-way street onto another one-way street'], 3,
         'After a complete stop, yielding to all other traffic, you may turn left on red from the left lane of a one-way street onto another one-way street.', 43, 'You may also make a left turn at a red light if you are turning from the left lane of a one-way street onto another one-way street.'),
       q('w5d3q6', 'You need to turn around on a narrow street. What does the manual suggest?', ['Make a three-point turn right where you are', 'Make a U-turn wherever you are', 'Drive on to the nearest intersection', 'Back up to the last corner'], 2,
-        'Three-point turns are generally not safe; it’s better to go on to the nearest intersection.', 43, 'It is better to proceed to the nearest intersection.')
+        'Three-point turns are generally not safe; it’s better to go on to the nearest intersection.', 43, 'It is better to proceed to the nearest intersection.'),
+      q('w5d3q7', 'Fog or heavy rain means you can see only 500 feet ahead or less, even at noon. What does Iowa law say about your headlights?', ['On, both of them', 'Off, because it is still daytime', 'Off, unless the road has no streetlights', 'On, but only your high beams'], 0,
+        'Iowa law requires both headlights from sunset to sunrise or whenever visibility is 500 feet or less (fog, heavy rain, snow, etc.).', 49, 'Iowa law requires the use of both headlights from sunset to sunrise or whenever visibility is 500 feet or less'),
+      q('w5d3q8', 'You’re on a road with a 55 mph speed limit and will turn soon. How far before the turn must you signal, at least?', ['100 feet', '300 feet', '500 feet', '1,000 feet'], 1,
+        'Iowa law: at least 100 feet before a turn if the speed limit is 45 mph or less; if it is faster than 45 mph, at least 300 feet.', 43, 'you must signal at least 300 feet before you turn')
     ]
   },
   {
@@ -760,7 +768,9 @@ export const LESSONS = [
       q('w8d4q5', 'You park on a street near a stop sign. How far from the sign must you be, at least?', ['5 feet', '10 feet', '15 feet', '20 feet'], 1,
         'Don’t park closer than 10 feet from a stop sign.', 21, 'Closer than 10 feet from a stop sign'),
       q('w8d4q6', 'You’ve parked along a busy city street. If you need to, which side should you get out on?', ['The traffic side', 'Whichever door is closer', 'The curb side', 'The side with more room'], 2,
-        'Get out of the vehicle on the curb side if necessary.', 21, 'Get out of the vehicle on the curb side if necessary')
+        'Get out of the vehicle on the curb side if necessary.', 21, 'Get out of the vehicle on the curb side if necessary'),
+      q('w8d4q7', 'There is no lot, so you must park on the roadway. Where should you park?', ['Close to the travel lane, to leave fast', 'In the middle of the shoulder', 'Wherever there is a gap', 'As far away from traffic as possible'], 3,
+        'If you must park on a roadway, park as far away from traffic as possible; if there is a curb, within 18 inches of it or closer.', 21, 'park your vehicle as far away from traffic as possible')
     ]
   },
   { id: 'w8d5', title: 'Unit 8 test', review: true, videos: [], questions: [] },
@@ -964,7 +974,9 @@ export const LESSONS = [
       q('w10d4q6', 'A police car signals you to stop. Where should you pull over?', ['Right where you are, in your own lane', 'In the left lane, close to the median', 'A clear area, out of the travel lane', 'Wherever you can stop the fastest'], 2,
         'Carefully pull over to a clear area when it’s safe; don’t stop in the travel lane. On busy roads a parking lot or quiet side street may be safest.', 64, 'carefully pull over to a clear area when it is safe. Do not stop in the travel lane'),
       q('w10d4q7', 'You’ve pulled over for an officer. Where is the best place for your hands?', ['In your lap', 'Reaching for your papers', 'Down by your seat', 'On the steering wheel'], 3,
-        'Turn off the vehicle, keep your hands visible (on the steering wheel is recommended), stay calm, and follow the officer’s instructions.', 64, 'keep your hands visible (recommended on the steering wheel)')
+        'Turn off the vehicle, keep your hands visible (on the steering wheel is recommended), stay calm, and follow the officer’s instructions.', 64, 'keep your hands visible (recommended on the steering wheel)'),
+      q('w10d4q8', 'What can worn, bald tires do to your car?', ['Make it take longer to stop', 'Make it stop in a shorter distance', 'Give you better grip, with less rubber to slip', 'Save fuel, since they roll more easily'], 0,
+        'Worn, bald, or unbalanced tires can increase your stopping distance, cause hydroplaning, and make the vehicle harder to steer and stop.', 24, 'Worn, bald, or unbalanced tires can increase your stopping distance')
     ]
   },
   { id: 'w10d5', title: 'Unit 10 test', review: true, videos: [], questions: [] },
