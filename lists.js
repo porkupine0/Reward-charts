@@ -192,7 +192,7 @@ function listsOn(ctx, kid, date) {
       at >= 0 ? day.splice(at, 0, typing) : day.push(typing);
     }
     // Driving lesson (Mon–Fri) on days one was due (see dueOn): counts toward his full day and streak, not
-    // game time. Approved that same day: optional. Computer work (waits for chores).
+    // game time. Approved that same day: optional. The final exam is always optional (parent, Dec 8: an unfinished exam must not cost the streak). Computer work (waits for chores).
     if (dow <= 4) {
       const due = dueOn(driveCourse, ctx.drive || {}, ymd(date), dow);
       // The baseline knowledge test comes first (the Driving page holds lessons until it's done), so a lesson
@@ -200,7 +200,7 @@ function listsOn(ctx, kid, date) {
       const base = baselineBy(ctx.drive || {}, ymd(date));
       if (due) day.push(base === 'open'
         ? { key: 'drive', label: 'Driving: baseline test first', sub: 'Take the 25-question baseline test, then today’s lesson. Tap to open it.', link: 'drive.html', derived: 'drive', computer: true, noGame: true, opt: true }
-        : { key: 'drive', label: due.lesson.final ? 'Driving: final exam' : due.lesson.review ? 'Driving: unit test' : 'Driving lesson', sub: due.lesson.final ? 'The final exam: 160 questions from every lesson. Your answers save as you go. Tap to open it.' : due.lesson.review ? 'Questions on this unit (and a few from earlier), then tap Finish. Tap to open it.' : 'A short video and 5 questions. Tap to open it.', link: 'drive.html', derived: 'drive', computer: true, noGame: true, opt: due.due === 'optional' || base === 'today' });
+        : { key: 'drive', label: due.lesson.final ? 'Driving: final exam' : due.lesson.review ? 'Driving: unit test' : 'Driving lesson', sub: due.lesson.final ? 'The final exam: 160 questions from every lesson. Your answers save as you go. Tap to open it.' : due.lesson.review ? 'Questions on this unit (and a few from earlier), then tap Finish. Tap to open it.' : 'A short video and 5 questions. Tap to open it.', link: 'drive.html', derived: 'drive', computer: true, noGame: true, opt: due.due === 'optional' || base === 'today' || !!due.lesson.final });
     }
     // After the training plan ends there's nothing to check off, so no Running item
     if (!p && ymd(date) >= planEndYmd()) { const at = day.findIndex((i) => i.key === 'activity'); if (at >= 0) day.splice(at, 1); }

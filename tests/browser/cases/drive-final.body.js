@@ -47,3 +47,4 @@
   await p.clock.setFixedTime(new Date(2027, 1, 19, 16, 0));
   await visit('checklist.html?kid=eli', 'final-checklist');
   check(/Driving: final exam/.test(await p.$eval('body', (e) => e.textContent)), 'Eli’s checklist names it “Driving: final exam” (' + (await p.$eval('body', (e) => e.textContent)).replace(/\s+/g, ' ').slice(0, 400) + ')');
+  check(/Driving: final exam\s*optional/i.test(await p.$eval('body', (e) => e.textContent)), 'the unfinished final exam is marked optional: it never costs the streak (parent, Dec 8)');

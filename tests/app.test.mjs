@@ -703,6 +703,23 @@ test("driving row: due days (after the baseline test) count toward his full day 
   } finally { L.useCourse([]); }
 });
 
+test("the final exam never costs the streak: its checklist row is optional (parent, Dec 8), a unit test's is still required", async () => {
+  const T = await load('driving-tests.js'), answers = {};
+  T.FORMS.A.forEach((q) => { answers[q.id] = { base: { ok: true, pick: q.answer, on: '2026-11-01' } }; });
+  const empty = { routines: { days: {} }, run: {}, isaiah: {} };
+  const row = (course, doneMap, day) => { L.useCourse(course); return L.lists(Object.assign({}, empty, { drive: { approved: { A: '2026-11-01' }, done: doneMap, answers, watched: { base: '2026-11-01' } } }), 'eli', d(day)).day.find((i) => i.key === 'drive'); };
+  try {
+    const A = { id: 'A', title: 'A', videos: [], questions: [] };
+    const unitTest = { id: 'R', title: 'R', review: true, videos: [], questions: [] }, fin = { id: 'FIN', title: 'FIN', review: true, final: true, videos: [], questions: [] };
+    const r1 = row([A, unitTest], { A: '2026-11-18' }, '2026-11-23');
+    assert.ok(r1 && !r1.opt, 'an owed unit test is required');
+    const r2 = row([A, fin], { A: '2026-11-18' }, '2026-11-23');
+    assert.ok(r2 && r2.label === 'Driving: final exam' && r2.opt === true, 'an owed final exam is optional (costs no streak)');
+    assert.equal(S2(r2), true);
+  } finally { L.useCourse([]); }
+  function S2(r) { return r.noGame === true; }
+});
+
 test('driving row: before the baseline test is finished, a lesson is only optional (the page holds lessons until it is done)', async () => {
   const T = await load('driving-tests.js'), C = await load('driving-course.js');
   L.useCourse(C.LESSONS);
