@@ -350,7 +350,7 @@ test('guessReport finds a rank tell, a filler and a padded choice', () => {
 
 // Lessons 1-2 (w1d1, w1d2) are frozen as of Nov 21, 2026; w1d3-w1d4 and w2d1-w2d2 reworked, checked and pinned Nov 22-23 (last rewords before Eli starts). Like Form A: if this
 // fails, put them back; new questions are appended in a later lesson. Pin each later lesson once it is approved.
-const PINNED_LESSONS = { 'w1d1,w1d2': 'f9c22886d497ccf2353a2cba75213ba351cb48e33d86d07ffb47c926c9569ad6', 'w1d3,w1d4': '96ad6a9e592a75dcc0b3a7ae21aedbc726bb4c4b3c8f28086382b0fd61904f9d', 'w2d1,w2d2': '613200dc19121b691c4b21185572a183f102b370979112d923320a8b98e90603', 'w2d3,w2d4': '5e1d9e00ac2a489283326f159e23cc0d905fe044d3c94203906b453555f4173a', 'w3d1,w3d2,w3d3,w3d4': 'fa15229b8785d0e705fea8ec77e832593b2c3b8004c17181ee37b2268ca61930', 'w4d1,w4d2,w4d3,w4d4': 'd7f1a38e01a9ba96b431dac3d7903719457801949d5ed6b02e676a2a7d29a1ee', 'w5d1,w5d2,w5d3,w5d4': '6020cfca97df78c0553faa9fdc8de8d9277e306a740a02dbbc6c09ab7057b9d8', 'w6d1,w6d2,w6d3,w6d4': 'fba4e47040538bfe36c1f9fad5b278bd04915ec1f564c2f5a6d5ab41c9893cd6', 'w7d1,w7d2,w7d3,w7d4': '81cd8bae5ddd7c8a1899b1b6de3e3a358ca80bef5a935d66de71b1647c0e0436', 'w8d1,w8d2,w8d3,w8d4': 'e1427f61e4ea643e3e4df312290af7e0d188de85ca5134dab18bc4d25c563498', 'w9d1,w9d2,w9d3,w9d4': '15ec490dd742620c435441e74d30ba94d9938afa1d1d5ff5f2e6f631be99f036', 'w10d1,w10d2,w10d3,w10d4': 'a6c08210eabc7c84268944a8d6ff6a3a93c42a3776bba675a6fa975621c8dd0d' };
+const PINNED_LESSONS = { 'w1d1,w1d2': 'f9c22886d497ccf2353a2cba75213ba351cb48e33d86d07ffb47c926c9569ad6', 'w1d3,w1d4': '96ad6a9e592a75dcc0b3a7ae21aedbc726bb4c4b3c8f28086382b0fd61904f9d', 'w2d1,w2d2': '613200dc19121b691c4b21185572a183f102b370979112d923320a8b98e90603', 'w2d3,w2d4': '5e1d9e00ac2a489283326f159e23cc0d905fe044d3c94203906b453555f4173a', 'w3d1,w3d2,w3d3,w3d4': 'fa15229b8785d0e705fea8ec77e832593b2c3b8004c17181ee37b2268ca61930', 'w4d1,w4d2,w4d3,w4d4': 'd7f1a38e01a9ba96b431dac3d7903719457801949d5ed6b02e676a2a7d29a1ee', 'w5d1,w5d2,w5d3,w5d4': '7a20ecb5c741a7ce6a4fc378ed10f6bf2e1fa492d279fcdf9ad3288df2e90dba', 'w6d1,w6d2,w6d3,w6d4': 'fba4e47040538bfe36c1f9fad5b278bd04915ec1f564c2f5a6d5ab41c9893cd6', 'w7d1,w7d2,w7d3,w7d4': '81cd8bae5ddd7c8a1899b1b6de3e3a358ca80bef5a935d66de71b1647c0e0436', 'w8d1,w8d2,w8d3,w8d4': '6424105b90230ab91cd75640accda20145a1987865197a26de46c653b49001a2', 'w9d1,w9d2,w9d3,w9d4': '15ec490dd742620c435441e74d30ba94d9938afa1d1d5ff5f2e6f631be99f036', 'w10d1,w10d2,w10d3,w10d4': 'cef3908736a455dd53245e16189a231179ad169335e683d464c87b8112864c94' };
 test('frozen lessons are unchanged', async () => {
   const { createHash } = await import('node:crypto');
   const { LESSONS } = await import('../driving-course.js?v=' + V);
@@ -503,6 +503,7 @@ test('a practice day quiz is 5 earlier questions, missed ones first, none of its
 });
 // If a later session APPENDS a question to an early lesson (allowed), this hash changes on purpose: check that the diff is
 // only that question, then re-pin. It guards against the practice-day code changing the live quiz, not against content edits.
+// Re-pinned Dec 8 (row 9a): four questions appended to w5d3, w8d4, w10d4 (unit tests draw them); nothing before w5d5 changed (walk-dump before/after).
 test('the daily quiz and unit tests of the first 50 lessons are unchanged by practice days', async () => {
   const { createHash } = await import('node:crypto');
   const C = await import('../driving-course.js?v=' + V), DD = await import('../driving.js?v=' + V);
@@ -514,7 +515,7 @@ test('the daily quiz and unit tests of the first 50 lessons are unchanged by pra
     const prog = { done, answers };
     out[st] = Ls.map((l, i) => [l.id, DD.quizFor(Ls, i, prog).map((x) => x.id), l.review ? DD.unitTestFor(Ls, i, prog).map((x) => x.id) : null, DD.lessonFor(Ls, prog, '2026-12-30').lesson?.id]);
   }
-  assert.equal(createHash('sha256').update(JSON.stringify(out)).digest('hex'), 'bd7e0f3f91597289c442c40284921b99b6020fcbdde4f1e18cedeeaf34f666a0');
+  assert.equal(createHash('sha256').update(JSON.stringify(out)).digest('hex'), 'fe5ad78d0057c312d35a5de72afdcf4b5241d12f0434eb3c3671d79099ba37dc');
 });
 
 // ---- the final exam (last lesson, final: true): FINAL_PER_LESSON questions from EVERY lesson ----
