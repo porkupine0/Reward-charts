@@ -47,4 +47,26 @@
   await p.clock.setFixedTime(new Date(2027, 1, 19, 16, 0));
   await visit('checklist.html?kid=eli', 'final-checklist');
   check(/Driving: final exam/.test(await p.$eval('body', (e) => e.textContent)), 'Eli’s checklist names it “Driving: final exam” (' + (await p.$eval('body', (e) => e.textContent)).replace(/\s+/g, ' ').slice(0, 400) + ')');
-  check(/Driving: final exam\s*optional/i.test(await p.$eval('body', (e) => e.textContent)), 'the unfinished final exam is marked optional: it never costs the streak (parent, Dec 8)');
+  // the exam is a normal required row, not marked optional, and says it never costs the streak
+  const bodyT = await p.$eval('body', (e) => e.textContent.replace(/\s+/g, ' '));
+  check(!/Driving: final exam\s*optional/i.test(bodyT) && /It never costs your streak/.test(bodyT), 'the final exam row is not marked optional and says it never costs the streak (' + bodyT.slice(0, 200) + ')');
+  check(!/All done!/.test(bodyT), 'the count does not say "All done!" while the exam is untaken');
+  // everything else done on the two days the exam has been due (Feb 18 and 19): the streak still counts both
+  await p.evaluate(async () => {
+    const Lm = await import('./lists.js?v=' + window.__V), R = await import('./routines.js?v=' + window.__V);
+    const m = JSON.parse(sessionStorage.getItem('mockdb'));
+    for (const day of [new Date(2027, 1, 18), new Date(2027, 1, 19)]) {
+      const c = {}, ls = Lm.lists({ routines: {}, run: {}, isaiah: {} }, 'eli', day);
+      [...ls.morning, ...ls.day, ...ls.bed].filter((it) => it.key !== 'drive').forEach((it) => { if (it.parts) it.parts.forEach((x) => { c[Lm.partKey(it.key, x)] = true; }); else c[it.key] = it.derived ? R.EXCUSED : it.choices ? it.choices[0] : true; });
+      Lm.CHECKS.eli.forEach((x) => { c[x.key] = true; });
+      m.charts.routines.days[day.toISOString().slice(0, 10)] = { eli: c };
+    }
+    sessionStorage.setItem('mockdb', JSON.stringify(m)); localStorage.clear();
+  });
+  await visit('checklist.html?kid=eli', 'final-checklist-full');
+  const bodyT2 = await p.$eval('body', (e) => e.textContent.replace(/\s+/g, ' '));
+  check(/2-day streak/.test(bodyT2), 'everything else done on Feb 18 and 19 with the exam untaken: the page shows a 2-day streak (' + (bodyT2.match(/\d+-day streak/) || ['none'])[0] + ')');
+  // the Parents page says the exam is waiting
+  await visit('parents.html', 'final-parents-waiting');
+  const pw = await p.$eval('#testscores', (e) => e.textContent).catch(() => '');
+  check(/Final exam: in progress, 160 of 160 answered \(it never costs his streak\)/.test(pw), 'Parents page: a waiting final exam (all 160 answered, not finished) shows its progress (' + (pw.replace(/\s+/g, ' ').match(/.{60}never costs.{20}|.{80}Final exam.{80}/) || ['no final row'])[0] + ')');

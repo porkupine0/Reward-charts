@@ -457,7 +457,7 @@ export const LESSONS = [
       k('Don’t cut corners or swing wide.', 43, 'Do not cut corners, and do not swing wide on your turns.'),
       k('Make sure the signal is off after the turn.', 43, 'Ensure the turn signal is off after the turn.'),
       k('Iowa law: signal at least 100 feet before a turn if the speed limit is 45 mph or less, and at least 300 feet before if it is faster.', 43, 'you must signal at least 300 feet before you turn'),
-      k('Headlights on from sunset to sunrise, or whenever you can see 500 feet or less (fog, heavy rain, snow). Wipers on means headlights on.', 49, 'turn your headlights on whenever you turn your windshield wipers on'),
+      k('Headlights on from sunset to sunrise, or whenever you can see 500 feet or less (fog, heavy rain, snow). A good rule of thumb: wipers on, headlights on.', 49, 'turn your headlights on whenever you turn your windshield wipers on'),
       k('Use your horn when a pedestrian or bicyclist seems to be moving into your lane.', 49, 'A pedestrian or bicyclists appears to be moving into your lane of travel.'),
       k('Broken down: get off the road if you can, and turn on your emergency hazard lights.', 49, 'Turn on your emergency hazard lights')],
     videos: [{ yt: 'mIrcBU-OXIk', title: 'How To Turn Left & Right Correctly (Avoid These Mistakes!)', channel: 'Zutobi Drivers Ed', len: '11:28' }],

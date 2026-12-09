@@ -1,17 +1,17 @@
 // Parents page: what's owed, late nights, this week, Calendar reminders, backup and cleanup.
-import { watch, save, isLive, ymd, parseYmd, mondayOf, addDays, shortDate, esc, statusPill } from './store.js?v=1796799148';
-import { CHARTS, weekProgress } from './charts.js?v=1796799148';
-import { KIDS, timerResult, bedtime, applyConfig, SKIP, EXCUSED, atDate } from './routines.js?v=1796799148';
-import * as L from './lists.js?v=1796799148';
-import { owed, score, planned, fmt } from './trials.js?v=1796799148';
-import { LEVELS, WEEKLY, CHAMPION } from './bm.js?v=1796799148';
-import { askParent, setParent, changePin } from './parent.js?v=1796799148';
-import { dayFull } from './streaks.js?v=1796799148';
-import { owedItems } from './owed.js?v=1796799148';
-import { pruneList, pruneCutoff } from './prune.js?v=1796799148';
-import { testScore, testDoneOn, openSittings, dotTries, dotPasses, DOT_PASSES } from './driving.js?v=1796799148';
-import { FORMS, SITTINGS, PASS } from './driving-tests.js?v=1796799148';
-import { nowHtml } from './nowview.js?v=1796799148';
+import { watch, save, isLive, ymd, parseYmd, mondayOf, addDays, shortDate, esc, statusPill } from './store.js?v=1796800200';
+import { CHARTS, weekProgress } from './charts.js?v=1796800200';
+import { KIDS, timerResult, bedtime, applyConfig, SKIP, EXCUSED, atDate } from './routines.js?v=1796800200';
+import * as L from './lists.js?v=1796800200';
+import { owed, score, planned, fmt } from './trials.js?v=1796800200';
+import { LEVELS, WEEKLY, CHAMPION } from './bm.js?v=1796800200';
+import { askParent, setParent, changePin } from './parent.js?v=1796800200';
+import { dayFull } from './streaks.js?v=1796800200';
+import { owedItems } from './owed.js?v=1796800200';
+import { pruneList, pruneCutoff } from './prune.js?v=1796800200';
+import { testScore, testDoneOn, openSittings, dotTries, dotPasses, DOT_PASSES, lessonFor, finalExamFor } from './driving.js?v=1796800200';
+import { FORMS, SITTINGS, PASS } from './driving-tests.js?v=1796800200';
+import { nowHtml } from './nowview.js?v=1796800200';
 
 const $ = (id) => document.getElementById(id);
 const IDS = ['routines', 'eli-run', 'eli-drive', 'isaiah', 'eli', 'trombone', 'zay', 'eli-trials', 'config'];
@@ -164,6 +164,12 @@ function render() {
     }
     return row('Eli', KIDS.eli.accent, '<b>' + esc(l.title) + '</b>: ' + right + ' of ' + mine.length + ' right' + extra, shortDate(parseYmd(dv.done[l.id])));
   });
+  // the final exam while it is waiting: once he has reached it, say so (it never costs his streak, so nothing else on the page would)
+  const st0 = lessonFor(L.course(), dv, ymd(today));
+  if (st0.lesson && st0.lesson.final && st0.status !== 'finished' && st0.status !== 'done') {
+    const got = Object.values(dv.answers || {}).filter((a) => a[st0.lesson.id]).length, total = finalExamFor(L.course(), st0.index, dv).length;
+    units.unshift(row('Eli', KIDS.eli.accent, '<b>' + esc(st0.lesson.title) + '</b>: ' + (got ? 'in progress, ' + got + ' of ' + total + ' answered' : 'not started') + ' (it never costs his streak)', '', '<a class="tbtn approve" href="drive.html">Open</a>'));
+  }
   const rideOn = ((dv.rides || {})[ymd(mon)]);
   units.unshift(row('Eli', KIDS.eli.accent, '<b>Hazard ride</b>: ' + (rideOn ? 'done this week' : 'not yet this week'), rideOn ? shortDate(parseYmd(rideOn)) : '', rideOn ? '' : '<a class="tbtn approve" href="drive.html#ride">Open</a>'));
   $('testcard').hidden = false;
@@ -211,7 +217,7 @@ $('dotdate').value = ymd(new Date());
 $('dotform').addEventListener('submit', async (e) => {
   e.preventDefault();
   const on = $('dotdate').value, right = Math.round(+$('dotright').value), total = Math.round(+$('dottotal').value);
-  const bad = !/^\d{4}-\d\d-\d\d$/.test(on) ? 'Pick the date.' : !(total > 0) ? 'Enter how many questions the test had.' : !(right >= 0 && right <= total) ? 'Right can’t be more than the number of questions.' : '';
+  const bad = !/^\d{4}-\d\d-\d\d$/.test(on) ? 'Pick the date.' : on > ymd(new Date()) ? 'That date is in the future.' : !(total > 0) ? 'Enter how many questions the test had.' : !(right >= 0 && right <= total) ? 'Right can’t be more than the number of questions.' : '';
   $('dotmsg').hidden = !bad; $('dotmsg').textContent = bad;
   if (bad) return;
   if (!isLive('eli-drive') || !(await askParent())) return;

@@ -1,14 +1,14 @@
 // One place that decides what's on each kid's list for a day and whether each item is done.
 // The checklist page, the home "Today" list and the parent page all use these.
-import { ymd, addDays, mondayOf, parseYmd } from './store.js?v=1796799148';
-import { WEEKLY, afterSchool, weekend, bedtime, morning, choreItems, isDone, SKIP, EXCUSED, timerResult, atDate, STARTS, isSchoolDay, MEDS2, noSchoolTomorrow, trombone } from './routines.js?v=1796799148';
-import { SETTINGS, onSettings } from './settings.js?v=1796799148';
-import { stepShows, CADENCE_START, norm, choreSteps } from './chorelists.js?v=1796799148';
-import { rowsFor, TIED_FROM } from './charts.js?v=1796799148';
-import { LESSONS } from './driving-course.js?v=1796799148';
-import { dueOn, testDoneOn, openSittings } from './driving.js?v=1796799148';
-import * as TESTS from './driving-tests.js?v=1796799148';
-import { planFor, dayDone, planEndYmd } from './plan.js?v=1796799148';
+import { ymd, addDays, mondayOf, parseYmd } from './store.js?v=1796800200';
+import { WEEKLY, afterSchool, weekend, bedtime, morning, choreItems, isDone, SKIP, EXCUSED, timerResult, atDate, STARTS, isSchoolDay, MEDS2, noSchoolTomorrow, trombone } from './routines.js?v=1796800200';
+import { SETTINGS, onSettings } from './settings.js?v=1796800200';
+import { stepShows, CADENCE_START, norm, choreSteps } from './chorelists.js?v=1796800200';
+import { rowsFor, TIED_FROM } from './charts.js?v=1796800200';
+import { LESSONS } from './driving-course.js?v=1796800200';
+import { dueOn, testDoneOn, openSittings } from './driving.js?v=1796800200';
+import * as TESTS from './driving-tests.js?v=1796800200';
+import { planFor, dayDone, planEndYmd } from './plan.js?v=1796800200';
 
 export const dowOf = (d) => (d.getDay() + 6) % 7; // Mon = 0
 // The baseline knowledge test on a day: 'open' (not finished by the end of that day), 'today' (finished that
@@ -192,7 +192,7 @@ function listsOn(ctx, kid, date) {
       at >= 0 ? day.splice(at, 0, typing) : day.push(typing);
     }
     // Driving lesson (Mon–Fri) on days one was due (see dueOn): counts toward his full day and streak, not
-    // game time. Approved that same day: optional. The final exam is always optional (parent, Dec 8: an unfinished exam must not cost the streak). Computer work (waits for chores).
+    // game time. Approved that same day: optional. The final exam is required like any item (it shows in the count and the highlight) but never costs the streak or a full day (item.noStreak; parent, Dec 8: "Nah" to an unfinished exam costing the streak). No STARTS date: no past day can have had the exam due. Computer work (waits for chores).
     if (dow <= 4) {
       const due = dueOn(driveCourse, ctx.drive || {}, ymd(date), dow);
       // The baseline knowledge test comes first (the Driving page holds lessons until it's done), so a lesson
@@ -200,7 +200,7 @@ function listsOn(ctx, kid, date) {
       const base = baselineBy(ctx.drive || {}, ymd(date));
       if (due) day.push(base === 'open'
         ? { key: 'drive', label: 'Driving: baseline test first', sub: 'Take the 25-question baseline test, then today’s lesson. Tap to open it.', link: 'drive.html', derived: 'drive', computer: true, noGame: true, opt: true }
-        : { key: 'drive', label: due.lesson.final ? 'Driving: final exam' : due.lesson.review ? 'Driving: unit test' : 'Driving lesson', sub: due.lesson.final ? 'The final exam: 160 questions from every lesson. Your answers save as you go. Tap to open it.' : due.lesson.review ? 'Questions on this unit (and a few from earlier), then tap Finish. Tap to open it.' : 'A short video and 5 questions. Tap to open it.', link: 'drive.html', derived: 'drive', computer: true, noGame: true, opt: due.due === 'optional' || base === 'today' || !!due.lesson.final });
+        : { key: 'drive', label: due.lesson.final ? 'Driving: final exam' : due.lesson.review ? 'Driving: unit test' : 'Driving lesson', sub: due.lesson.final ? 'The final exam: 160 questions from every lesson. Your answers save as you go. It never costs your streak. Tap to open it.' : due.lesson.review ? 'Questions on this unit (and a few from earlier), then tap Finish. Tap to open it.' : 'A short video and 5 questions. Tap to open it.', link: 'drive.html', derived: 'drive', computer: true, noGame: true, opt: due.due === 'optional' || base === 'today', noStreak: !!due.lesson.final });
     }
     // After the training plan ends there's nothing to check off, so no Running item
     if (!p && ymd(date) >= planEndYmd()) { const at = day.findIndex((i) => i.key === 'activity'); if (at >= 0) day.splice(at, 1); }

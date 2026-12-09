@@ -703,7 +703,7 @@ test("driving row: due days (after the baseline test) count toward his full day 
   } finally { L.useCourse([]); }
 });
 
-test("the final exam never costs the streak: its row is optional (parent, Dec 8) and the day stays full; a unit test's row is required", async () => {
+test("the final exam is a required row that never costs the streak or a full day (parent, Dec 8); a unit test still does", async () => {
   const S = await load('streaks.js'), T = await load('driving-tests.js'), R = await load('routines.js'), answers = {};
   T.FORMS.A.forEach((q) => { answers[q.id] = { base: { ok: true, pick: q.answer, on: '2026-11-01' } }; });
   const A = { id: 'A', title: 'A', videos: [], questions: [] };
@@ -722,8 +722,8 @@ test("the final exam never costs the streak: its row is optional (parent, Dec 8)
     assert.equal(S.dayFull(c1, 'eli', d(day)), false, 'everything else done but the unit test undone: not a full day');
     L.useCourse([A, fin]);
     const c2 = ctxFor(), r2 = L.lists(c2, 'eli', d(day)).day.find((i) => i.key === 'drive');
-    assert.ok(r2 && r2.label === 'Driving: final exam' && r2.opt === true && r2.noGame === true, 'an owed final exam is optional');
-    assert.equal(S.dayFull(c2, 'eli', d(day)), true, 'everything else done and the final exam undone: still a full day (streak kept)');
+    assert.ok(r2 && r2.label === 'Driving: final exam' && !r2.opt && r2.noStreak === true && r2.noGame === true, 'an owed final exam shows as a normal required row, marked noStreak');
+    assert.equal(S.dayFull(c2, 'eli', d(day)), true, 'everything else done and the final exam undone: still a full day (streak kept), and the streak counts it');
   } finally { L.useCourse([]); }
 });
 

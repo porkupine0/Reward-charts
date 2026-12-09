@@ -1,13 +1,13 @@
 // Eli's Driving page: today's lesson (video, Watched, 5 questions), past lessons' answers, and the
 // parent preview (approve or skip each lesson before Eli sees it).
-import { watch, save, isLive, ymd, parseYmd, mondayOf, esc, statusPill } from './store.js?v=1796799148';
-import { applyConfig } from './routines.js?v=1796799148';
-import { askParent } from './parent.js?v=1796799148';
-import * as L from './lists.js?v=1796799148';
-import { lessonFor, quizFor, FINAL_PER_LESSON, isApproved, isSkipped, testScore, openSittings, refLabel, videoless, dotTries, dotPasses, DOT_PASSES } from './driving.js?v=1796799148';
-import { signSvg } from './signs.js?v=1796799148';
-import * as COURSE from './driving-course.js?v=1796799148';
-import { FORMS, SITTINGS, PASS } from './driving-tests.js?v=1796799148';
+import { watch, save, isLive, ymd, parseYmd, mondayOf, esc, statusPill } from './store.js?v=1796800200';
+import { applyConfig } from './routines.js?v=1796800200';
+import { askParent } from './parent.js?v=1796800200';
+import * as L from './lists.js?v=1796800200';
+import { lessonFor, quizFor, FINAL_PER_LESSON, isApproved, isSkipped, testScore, openSittings, refLabel, videoless, dotTries, dotPasses, DOT_PASSES } from './driving.js?v=1796800200';
+import { signSvg } from './signs.js?v=1796800200';
+import * as COURSE from './driving-course.js?v=1796800200';
+import { FORMS, SITTINGS, PASS } from './driving-tests.js?v=1796800200';
 
 const $ = (id) => document.getElementById(id);
 const ID = 'eli-drive';
@@ -77,7 +77,7 @@ function render() {
   let h = '<p class="eyebrow">' + (lesson.final ? 'Final exam' : lesson.review ? 'Unit test' : 'Today’s lesson') + '</p><h2>' + esc(lesson.title) + '</h2>', post = '';
   const vids = lesson.review || noVideo ? [] : (lesson.videos || []);
   if (lesson.review) h += fin ? '<p class="dt-score"><b>' + answered.filter((q) => answerOf(q.id, lesson.id).ok).length + ' of ' + quiz.length + '</b>' + (lesson.final ? ' (' + Math.round(100 * answered.filter((q) => answerOf(q.id, lesson.id).ok).length / Math.max(1, quiz.length)) + '%, ' + (answered.filter((q) => answerOf(q.id, lesson.id).ok).length / Math.max(1, quiz.length) >= PASS ? 'at or above' : 'below') + ' the ' + Math.round(PASS * 100) + '% pass mark)' : '') + ' right. Your answers and the right ones are below.</p>'
-    : '<p class="note">' + (lesson.final ? 'The final exam: ' + quiz.length + ' questions, ' + FINAL_PER_LESSON + ' from every lesson in the course. Your answers save as you tap, so you can stop and come back; it stays due each school day until you finish. Tap' : 'No video today: ' + quiz.length + ' questions on this unit’s lessons (and a few from earlier units). Tap') + ' a different choice to change an answer. When all are answered, tap Finish to see your score and the answers.</p><p class="dt-count">' + answered.length + ' of ' + quiz.length + ' answered</p>';
+    : '<p class="note">' + (lesson.final ? 'The final exam: ' + quiz.length + ' questions, ' + FINAL_PER_LESSON + ' from every lesson in the course. Your answers save as you tap, so you can stop and come back; it stays due each school day until you finish, but not finishing it never costs your streak. Tap' : 'No video today: ' + quiz.length + ' questions on this unit’s lessons (and a few from earlier units). Tap') + ' a different choice to change an answer. When all are answered, tap Finish to see your score and the answers.</p><p class="dt-count">' + answered.length + ' of ' + quiz.length + ' answered</p>';
   // the key points show until the questions do (then they'd give the answers away)
   // once the questions show, the video stays (to rewatch) but its Iowa note hides, like the key points (it can state answers)
   else if (watched) post += '<p class="dv-done">✓ ' + (noVideo ? 'Key points read' : 'Watched') + '</p>';

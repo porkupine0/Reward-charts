@@ -1,13 +1,14 @@
 // Streaks and celebrations.
-import { addDays, mondayOf, ymd } from './store.js?v=1796799148';
-import * as L from './lists.js?v=1796799148';
-import { weekProgress } from './charts.js?v=1796799148';
+import { addDays, mondayOf, ymd } from './store.js?v=1796800200';
+import * as L from './lists.js?v=1796800200';
+import { weekProgress } from './charts.js?v=1796800200';
 
-// A "full day": every required after-school/weekend and bedtime item done.
+// A "full day": every required after-school/weekend and bedtime item done. An item marked noStreak (the final exam) never counts for or against it.
 export function dayFull(ctx, kid, date) {
   const ls = L.lists(ctx, kid, date);
   const d = L.progress(ctx, kid, date, ls.day), b = L.progress(ctx, kid, date, ls.bed);
-  return d.req.length + b.req.length > 0 && !d.left.length && !b.left.length;
+  const req = [...d.req, ...b.req].filter((i) => !i.noStreak), left = [...d.left, ...b.left].filter((i) => !i.noStreak);
+  return req.length > 0 && !left.length;
 }
 // Full days in a row, counting back from today (today counts once it's full; an unfinished today doesn't break it).
 export function dayStreak(ctx, kid, today) {

@@ -173,3 +173,19 @@ Every path below has a rule and a WRITES example. The two paths the rules test l
 - tA18 (55) "visibility 500 feet or less": answer appears word for word in w5d3q7 stem, key and explanation.
 - tD17 (215) "wipers on" rule of thumb: answer is in w5d3 key (no lesson question asks it).
 - So all four form facts are now taught in w5d3. Forms are recallable from the lesson, but that is the lessons' purpose (same manual facts). Only the tA18 stem restates its answer text. Not an error; flag only if forms are meant to test material not shown as a stem.
+
+## Triage (Dec 9, after the advisor's review of the findings)
+
+Fixed the same night:
+- Lens 1 #3, #4, #5 and the root cause of the "optional" row: the final exam row is a normal required row again, marked `noStreak`; `dayFull` (streaks.js) and the history calendar skip it, nothing else does. Unit test checks `dayFull` and `dayStreak`; browser case drive-final reads the page (no "optional" tag, no "All done!", a 2-day streak with the exam untaken).
+- Lens 1 #2: the drive page and the row's sub-line say it stays due but never costs the streak.
+- Lens 1 #1: the Parents page shows the waiting final exam ("not started" / "in progress, N of 160 answered").
+- Lens 1 #6: a future date on the DOT score form is refused (drive-dot case). "PIN each save" was wrong wording: like every parent action, a save inside the unlock window doesn't ask again; wording fixed in the case and requirements.
+- Lens 3: the headlight key point now says "A good rule of thumb: wipers on, headlights on" (unit 5 re-pinned; fresh recheck below).
+- Lens 2 #4: the rules test now reads each `save(<chart>, '<path>'...)` (including `const ID = '...'` charts) and needs a WRITES line under that path; the reviewer's repro (`save('eli-drive','brandnew/x',1)`) now fails it. Paths built from variables are counted (about 35) and capped. `eli-drive/watched` and `eli-drive/rides` added to the protected list and `rides` to WRITES.
+- Lens 2 #7: cut to a one-line pointer in this public repo (the earlier raw text was on main for a short time and stays in git history; it is a known design limit already described in docs/database-safety.md).
+
+Asked of the parent, not changed (default: stays as it is): lens 2 #1 (Ball Master "Start a new 4-week challenge" has only a confirm box and wipes the weekly prizes and the cashed-in record; reproduced Dec 9: no PIN dialog, `weekPrize` and `cashed` cleared) and #2 (un-picking a prize clears the parent's "paid" mark with no PIN; read from the code, not run).
+
+Recorded only: lens 2 #3 (a boy can undo an approved excuse), #5 (the frozen-lesson hash cannot tell an append from an edit once re-pinned; walk-dump records ids only), #6 (the final exam's `noStreak` has no date gate; no past day can have the exam due); lens 1 #7 (grounding doesn't touch driving or typing; probably intended), #8 (no "finished late" label); lens 3: the w5d3q7 stem restates the 500-foot condition (it states the condition, not the keyed choice) and the horn key point names one of seven uses (narrow, not wrong); tA18's 500-foot fact now appears in a lesson stem (same manual, fine).
+Not covered by the review: real iOS Dynamic Type, and the exam with all 160 answered on an untouched database.

@@ -31,7 +31,7 @@ const WRITES = [
   'charts/eli-run/days/2026-11-18/items/swim', 'charts/eli-run/days/2026-11-18/effort', 'charts/eli-run/days/2026-11-18/time',
   'charts/eli-run/days/2026-11-18/miles', 'charts/eli-run/days/2026-11-18/note',
   // Eli's driving course
-  'charts/eli-drive/approved/w1d1', 'charts/eli-drive/done/w1d1', 'charts/eli-drive/watched/w1d1', 'charts/eli-drive/answers/w1d1q1/w1d1', 'charts/eli-drive/dot/2027-02-17_k3x9',
+  'charts/eli-drive/approved/w1d1', 'charts/eli-drive/done/w1d1', 'charts/eli-drive/watched/w1d1', 'charts/eli-drive/rides/2026-11-16', 'charts/eli-drive/answers/w1d1q1/w1d1', 'charts/eli-drive/dot/2027-02-17_k3x9',
   // Ball Master
   'charts/isaiah/start', 'charts/isaiah/touchDays/2026-11-18', 'charts/isaiah/touches', 'charts/isaiah/juggle/5',
   'charts/isaiah/weekPrize/2', 'charts/isaiah/weekPrize', 'charts/isaiah/champion', 'charts/isaiah/cashed', 'charts/isaiah/cashed/weekPrize_1',
@@ -48,7 +48,7 @@ const WRITES = [
 const PROTECTED = [
   '', 'charts', 'charts/routines', 'charts/routines/days', 'charts/routines/weekly', 'charts/routines/game', 'charts/routines/game/eli', 'charts/routines/carry', 'charts/routines/carry/eli', 'charts/routines/grounded', 'charts/routines/grounded/eli',
   'charts/eli-run', 'charts/eli-run/days', 'charts/eli-run/days/2026-11-18',
-  'charts/eli-drive', 'charts/eli-drive/answers', 'charts/eli-drive/answers/w1d1q1', 'charts/eli-drive/done', 'charts/eli-drive/approved', 'charts/eli-drive/dot',
+  'charts/eli-drive', 'charts/eli-drive/answers', 'charts/eli-drive/answers/w1d1q1', 'charts/eli-drive/done', 'charts/eli-drive/approved', 'charts/eli-drive/dot', 'charts/eli-drive/watched', 'charts/eli-drive/rides',
   'charts/isaiah', 'charts/isaiah/touchDays', 'charts/isaiah/juggle',
   'charts/eli', 'charts/trombone', 'charts/zay', 'charts/eli/weeks', 'charts/trombone/months', 'charts/zay/weeks/2026-11-16',
   'charts/eli-trials', 'charts/eli-trials/trials', 'charts/eli-trials/paid',
@@ -68,10 +68,22 @@ test('rules: reads stay open (the app has no sign-in)', () => {
 });
 
 test('rules: every save() in the app is covered by a WRITES example', () => {
-  // A rough guard: each chart a page saves to appears in WRITES.
-  const src = ['checklist.js', 'parents.js', 'run.js', 'settings-page.js', 'soccer.js', 'trials.js', 'weekly.js', 'parent.js', 'drive-page.js']
-    .map((f) => readFileSync(new URL('../' + f, import.meta.url), 'utf8')).join('\n');
-  const literal = [...src.matchAll(/save\('([a-z-]+)'/g)].map((m) => m[1]);
-  const covered = new Set(WRITES.map((p) => p.split('/')[1]));
-  assert.deepEqual([...new Set(literal)].filter((c) => !covered.has(c)), []);
+  // Each save(<chart>, '<first segment>...') with a literal chart (or a const ID = 'chart' in the same file) and a literal path start must
+  // have a WRITES example under charts/<chart>/<first segment> (so a brand-new path without a rule fails here). Paths built from variables
+  // (base + key, t.dataset.path ...) can't be read statically: they are counted below and must stay at or under the known number.
+  const files = ['checklist.js', 'parents.js', 'run.js', 'settings-page.js', 'soccer.js', 'trials.js', 'weekly.js', 'parent.js', 'drive-page.js'];
+  const missing = new Set(); let dynamic = 0;
+  for (const f of files) {
+    const src = readFileSync(new URL('../' + f, import.meta.url), 'utf8');
+    const consts = Object.fromEntries([...src.matchAll(/const\s+([A-Z_]+)\s*=\s*'([a-z-]+)'/g)].map((m) => [m[1], m[2]]));
+    for (const m of src.matchAll(/\bsave\(\s*([^,]+?)\s*,\s*([^,)]+?)\s*[,)]/g)) {
+      const chart = m[1].startsWith("'") ? m[1].slice(1, -1) : consts[m[1]];
+      const first = (m[2].match(/^'([^'/]*)/) || [])[1];
+      if (!chart || first === undefined) { dynamic++; continue; }
+      const prefix = 'charts/' + chart + '/' + first;
+      if (!WRITES.some((w) => w === prefix || w.startsWith(prefix + '/'))) missing.add(f + ': save(' + chart + ', ' + first + '...)');
+    }
+  }
+  assert.deepEqual([...missing], []);
+  assert.ok(dynamic <= 40, 'paths built from variables: ' + dynamic + ' (about 35 on Dec 9; look at any new one by hand and add its WRITES line)');
 });

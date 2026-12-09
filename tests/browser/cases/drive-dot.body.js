@@ -1,4 +1,4 @@
-  // The Parents page takes Iowa DOT practice-test scores (PIN each save); the Driving page shows passes so far.
+  // The Parents page takes Iowa DOT practice-test scores (PIN to save, as for every parent action; a second save right after a PIN doesn’t ask again); the Driving page shows passes so far.
   const PINHASH = '30fb85852fe669dfbf8e52b679886067b7ac636b8478c831607e50cade42329d'; // 2468
   await p.clock.setFixedTime(new Date(2027, 1, 17, 16, 0));
   await p.goto(B + 'index.html');
@@ -23,6 +23,10 @@
   // a score above the total says so and saves nothing
   await p.fill('#dotright', '30'); await p.fill('#dottotal', '25'); await p.click('#dotform button[type=submit]'); await p.waitForTimeout(200);
   check(/more than the number/.test(await p.$eval('#dotmsg', (e) => e.textContent)) && (await p.$$('[data-dotdel]')).length === 2, 'right above the total: a message, nothing saved');
+  // a date in the future is refused (it would count as a pass before the test was taken)
+  await p.fill('#dotdate', '2027-03-01'); await p.fill('#dotright', '20'); await p.fill('#dottotal', '25'); await p.click('#dotform button[type=submit]'); await p.waitForTimeout(200);
+  check(/in the future/.test(await p.$eval('#dotmsg', (e) => e.textContent)) && (await p.$$('[data-dotdel]')).length === 2, 'a future date: a message, nothing saved');
+  await p.fill('#dotdate', '2027-02-17');
   // the approval list doesn't ask a parent to preview a lesson with no video (w11d2): with w11d1 done and the earlier
   // lessons approved, the next to preview is the road signs video (w11d3)
   await p.evaluate(async () => {
