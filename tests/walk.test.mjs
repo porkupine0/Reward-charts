@@ -25,8 +25,9 @@ for (const [name, wrongEvery] of [['every answer right', 0], ['every 4th answer 
     assert.equal(beforeFinal, STRANDED[wrongEvery][1]);
   });
 }
-// Dec 8: w10d4 got an 8th question (w10d4q8, appended: the lesson was already pinned). With every 4th answer wrong the unit test's
-// backlog fills with missed questions, so q8 is first asked in the final exam (never missed entirely). One stranded-before-final: that.
+// Dec 8: w10d4 got an 8th question (w10d4q8, appended: the lesson was already pinned). Whenever he misses answers (checked Dec 9 at every
+// 2nd to 7th and every 10th answer wrong, with and without missed days and late approvals) the unit test backlog fills with missed questions, so
+// q8 is first asked in the final exam (the only such question; never left unasked at any rate tried). Its key point teaches the fact.
 const STRANDED = { 0: [0, 0], 4: [0, 1] }; // [never asked at all, never asked before the final exam]
 
 // Variants: he skips every 3rd weekday (a missed day just waits: the same lesson is next), and a parent who approves a
