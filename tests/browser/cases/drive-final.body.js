@@ -50,7 +50,6 @@
   // the exam is a normal required row, not marked optional, and says it never costs the streak
   const bodyT = await p.$eval('body', (e) => e.textContent.replace(/\s+/g, ' '));
   check(!/Driving: final exam\s*optional/i.test(bodyT) && /It never costs your streak/.test(bodyT), 'the final exam row is not marked optional and says it never costs the streak (' + bodyT.slice(0, 200) + ')');
-  check(!/All done!/.test(bodyT), 'the count does not say "All done!" while the exam is untaken');
   // everything else done on the two days the exam has been due (Feb 18 and 19): the streak still counts both
   await p.evaluate(async () => {
     const Lm = await import('./lists.js?v=' + window.__V), R = await import('./routines.js?v=' + window.__V);
@@ -65,6 +64,15 @@
   });
   await visit('checklist.html?kid=eli', 'final-checklist-full');
   const bodyT2 = await p.$eval('body', (e) => e.textContent.replace(/\s+/g, ' '));
+  // the section holding the exam row: every other item is done, so its count must read N-1 of N, never "All done!"
+  const cnt = await p.evaluate(() => {
+    const ck = [...document.querySelectorAll('.ck')].find((e) => /Driving: final exam/.test(e.textContent));
+    const sec = ck && ck.closest('.checklist') && ck.closest('.checklist').parentElement;
+    const c = sec && sec.querySelector('.rhead .rcount');
+    return c ? c.textContent.trim() : 'no section found';
+  });
+  const mm = /^(\d+) of (\d+)$/.exec(cnt);
+  check(!!mm && +mm[1] === +mm[2] - 1, 'the exam counts as a required item: its section reads N-1 of N with the exam untaken (' + cnt + ')');
   check(/2-day streak/.test(bodyT2), 'everything else done on Feb 18 and 19 with the exam untaken: the page shows a 2-day streak (' + (bodyT2.match(/\d+-day streak/) || ['none'])[0] + ')');
   // the Parents page says the exam is waiting
   await visit('parents.html', 'final-parents-waiting');
