@@ -113,14 +113,7 @@ Baseline: `node --test tests/*.test.mjs` in a copy: 130/130 pass. Browser suite 
    - lists.js:203: `opt: ... || !!due.lesson.final` applies to every day `dueOn` returns the final, including past days. The "past days don't change" rule says changes get a `STARTS` entry.
    - Today it is harmless: the final is far off (2027) and `dueOn` depends on his progress. If Eli ever finishes the final on a past day, that day flips from required to optional. tests/app.test.mjs:706 checks only the new behavior with a synthetic course, not past-day stability.
 
-7. **PIN is not enforced server-side (design limit, noted)**
-   - database.rules.json has `.read: true` at the root and `.write: true` on `settings/pinHash` and `settings/pin`. The hash (parent.js:40) is `sha256('reward-charts:'+pin)` and is world-readable.
-   - A 4-digit PIN is brute-forced instantly, and anyone with the DB URL can overwrite `pinHash`. askParent is client-side only, so every rule in CLAUDE.md about the PIN holds only for people using the app.
-   - Rules are looser than needed in these places:
-     - `routines/days/$day` allows replacing a whole day for all three boys (needed by prune).
-     - `$chart` accepts any chart name.
-     - There is no `.validate` anywhere. `eli-drive/dot/$try` takes any value; `dotTries` filters bad ones at read time, but a forged `{right:25,total:25}` x3 would count as passes.
-   - `askParent` with no stored PIN lets whoever asks first set it (parent.js:90-94). That is guarded by `isLive('settings')`.
+7. **The PIN is client-side only (design limit, known).** Details deliberately not repeated in this public repo; see docs/database-safety.md. Recorded, no change.
 
 ## Rules with no break found
 - **School days from the calendar:** every school check goes through `isSchoolDay` or `noSchoolTomorrow`. `GAME.days` is Monday to Friday by design ("Game time is still earned" on days off, plan-progress Nov 24).
