@@ -28,7 +28,7 @@ Append-only rule: never reorder or remove, add questions only at the end of a le
 - "55 lessons" in docs and the walk's day count; the 256/260 question total (becomes 260 + the new questions).
 - PINNED_LESSONS: pin the two new lessons once checked; the 50-lesson snapshot should not move (verify, don't assume).
 - Stranded pins in the walk (re-run at several wrong-answer rates as on Dec 9).
-- Dates: the nightly run ends Fri Jan 15, 2027; Eli reaches unit 10 around mid-January at his real pace, so nothing here is urgent for him; the build is a polish item.
+- Dates: the nightly run ends Fri Jan 15, 2027; Eli reaches unit 10 around Jan 18-Feb at his real pace, so nothing here is urgent for him; the build is a polish item.
 
 ## Checks the build night owes (all from the standing rules)
 - Fresh blind agent on both whole lessons (answers first), one recheck, pin once; the before/after dump with scripts/walk-dump.mjs: nothing before the insertion point may differ.
@@ -38,3 +38,7 @@ Append-only rule: never reorder or remove, add questions only at the end of a le
 ## Open question for the advisor
 1. Placement B vs A (and is it acceptable to insert before the final week if the final-week lessons are already pinned in tests/driving.test.mjs?).
 2. Build now (two lessons, about one night, nightly slot is free until Jan 15) or leave to a later session? The parent said "low priority, towards the end": everything else in the queue is done.
+
+
+## Outcome (Dec 10)
+Built as a full Unit 11 (w12d1-w12d4 plus the w12d5 unit test) inserted after w10d5, ids w12* (w11* is the final week). The stub probe showed that a 2-lesson tail strands questions behind the draw order; a unit with its own test did not (probe on the real unit: never-asked 0 at every wrong rate). Final exam 4 x 44 = 176. Insertion ruling recorded in CLAUDE.md.

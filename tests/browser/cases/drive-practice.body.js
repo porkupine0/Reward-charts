@@ -13,7 +13,7 @@
     sessionStorage.setItem('mockdb', JSON.stringify({ charts: { routines: { days }, 'eli-drive': { approved, done, answers, watched: { base: '2026-11-21', p1: '2026-12-04', p2: '2026-12-18', p3: '2027-01-11', p4: '2027-01-25' }, dot: { '2027-02-10_a': { right: 22, total: 25 }, '2027-02-12_b': { right: 17, total: 25 } } } } }));
   }, throughId);
   await p.goto(B + 'index.html');
-  await setup('w10d5');
+  await setup('w12d5'); // the lesson before the practice day (Unit 11 sits between w10d5 and w11d1)
   await visit('drive.html', 'practice-video-day');
   const t1 = await p.$eval('#today', (e) => e.textContent);
   check(/Practice questions/.test(t1) && /Waiting for Mom or Dad/.test(t1), 'a practice day with a video waits for approval (' + t1.slice(0, 80) + ')');
