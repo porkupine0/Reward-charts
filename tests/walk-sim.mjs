@@ -8,6 +8,8 @@ export const C = await import('../driving-course.js?v=' + V);
 export const T = await import('../driving-tests.js?v=' + V);
 export const lessons = C.LESSONS;
 
+// the final exam: FINAL_PER_LESSON questions from every lesson that has questions of its own (160 with 40 such lessons, Dec 9)
+export const FINAL_LEN = lessons.filter((l) => !l.review && (l.questions || []).length).length * D.FINAL_PER_LESSON;
 export const dayStr = (t) => new Date(t).toISOString().slice(0, 10);
 export const nextWeekday = (t) => { let n = t + 86400000; while ([0, 6].includes(new Date(n).getUTCDay())) n += 86400000; return n; };
 
@@ -58,14 +60,14 @@ function walk(wrongEvery, opts = {}) {
     log.quizzes[l.id] = quiz0; log.quizDay = Object.assign(log.quizDay || {}, { [l.id]: key });
     if (!l.review) P.watched[l.id] = key; // the video, or "I've read these" on a no-video day
     // a final exam left half done over the weekend comes back as the same questions
-    const stop = l.final && !finalPending ? 80 : quiz0.length;
+    const stop = l.final && !finalPending ? Math.floor(quiz0.length / 2) : quiz0.length;
     for (let i = 0; i < stop; i++) {
       const q = D.quizFor(lessons, st.index, P).map((x) => x.id);
       assert.deepEqual(q, quiz0, l.id + ': the quiz stays the same while he answers');
       const real = lessons.flatMap((x) => x.questions || []).find((x) => x.id === quiz0[i]);
       put(real.id, l.id, real, key);
     }
-    if (l.final && !finalPending) { finalPending = quiz0; assert.equal(quiz0.length, 160); continue; }
+    if (l.final && !finalPending) { finalPending = quiz0; assert.equal(quiz0.length, FINAL_LEN); continue; }
     if (l.final) { assert.deepEqual(quiz0, finalPending, 'the unfinished final exam is the same questions the next school day'); log.finalIds = quiz0; }
     assert.deepEqual(D.openSittings(T.SITTINGS, P, key).filter((s) => s.id !== 'base' && !P.watched[s.id]).map((s) => s.id), [], 'no sitting is open before the lesson it comes after is finished (' + l.id + ')');
     P.done[l.id] = key;

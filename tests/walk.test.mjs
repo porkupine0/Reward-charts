@@ -4,7 +4,7 @@
 //   done/<lesson> = day.  Run 1: every answer right. Run 2: every 4th answer wrong (by count, not random).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { walk, D, C, T, lessons, dayStr, nextWeekday } from './walk-sim.mjs';
+import { walk, FINAL_LEN, D, C, T, lessons, dayStr, nextWeekday } from './walk-sim.mjs';
 
 for (const [name, wrongEvery] of [['every answer right', 0], ['every 4th answer wrong', 4]]) {
   test('simulated Eli, ' + name + ': the whole course in order, one lesson per weekday, sittings once, nothing stranded behind a wall', () => {
@@ -17,7 +17,7 @@ for (const [name, wrongEvery] of [['every answer right', 0], ['every 4th answer 
     dates.forEach((d) => assert.ok(![0, 6].includes(new Date(d + 'T12:00:00Z').getUTCDay()), d + ' is a weekday'));
     assert.deepEqual(Object.keys(log.opened).sort(), T.SITTINGS.filter((s) => s.id !== 'base').map((s) => s.id).sort(), 'every sitting opened exactly once');
     log.approvals.forEach((id) => assert.ok((lessons.find((l) => l.id === id).videos || []).length, id + ' approved without a video'));
-    assert.equal(log.finalIds.length, 160);
+    assert.equal(log.finalIds.length, FINAL_LEN);
     // the number of never-asked questions is pinned: it moves only when the question draw or the course changes
     console.log('# stranded (' + name + '): ' + strandedTotal + ' ' + JSON.stringify(stranded));
     console.log('# never asked before the final exam (' + name + '): ' + beforeFinal);
@@ -28,7 +28,7 @@ for (const [name, wrongEvery] of [['every answer right', 0], ['every 4th answer 
 // Dec 8: w10d4 got an 8th question (w10d4q8, appended: the lesson was already pinned). Whenever he misses answers (checked Dec 9 at every
 // 2nd to 7th and every 10th answer wrong, with and without missed days and late approvals) the unit test backlog fills with missed questions, so
 // q8 is first asked in the final exam (the only such question; never left unasked at any rate tried). Its key point teaches the fact.
-const STRANDED = { 0: [0, 0], 4: [0, 1] }; // [never asked at all, never asked before the final exam]
+const STRANDED = { 0: [0, 0], 4: [0, 0] }; // [never asked at all, never asked before the final exam]
 
 // Variants: he skips every 3rd weekday (a missed day just waits: the same lesson is next), and a parent who approves a
 // video lesson only after he has looked at it (so each video lesson costs a day). Same checks as above except the day count.
@@ -40,7 +40,7 @@ for (const [name, opts, wrongEvery] of [['every 3rd weekday missed', { missEvery
     assert.deepEqual(dates, [...dates].sort(), 'finished in course order');
     assert.equal(new Set(dates).size, lessons.length, 'one lesson a day');
     assert.deepEqual(Object.keys(log.opened).sort(), T.SITTINGS.filter((s) => s.id !== 'base').map((s) => s.id).sort(), 'every sitting opened exactly once');
-    assert.equal(log.finalIds.length, 160);
+    assert.equal(log.finalIds.length, FINAL_LEN);
     console.log('# variant ' + name + ': stranded ' + strandedTotal + ', before the final ' + beforeFinal);
   });
 }

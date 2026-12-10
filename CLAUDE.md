@@ -32,6 +32,8 @@ GitHub Pages, data in Firebase (`config.js`). Standing rules live here; dated hi
   lesson's list (saved answers point at positions). Exception (Nov 21, advisor): a lesson Eli hasn't reached and
   the parent hasn't approved may be restructured before it's pinned. Once pinned (`PINNED_LESSONS` in
   tests/driving.test.mjs) or seen, it's frozen; ids are never reused. Form A (his baseline) is pinned too.
+  Insertion (Dec 10, advisor): new lessons may be inserted ahead of ones Eli hasn't reached, but only if no existing
+  lesson's id, content, pin or relative order changes (new ids; the cycle of a review every 5th lesson holds).
 - Tests use the Firebase stand-in; never point anything at the real database.
 
 ## Adding a checklist item (the most common request)

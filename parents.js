@@ -1,17 +1,17 @@
 // Parents page: what's owed, late nights, this week, Calendar reminders, backup and cleanup.
-import { watch, save, isLive, ymd, parseYmd, mondayOf, addDays, shortDate, esc, statusPill } from './store.js?v=1796800200';
-import { CHARTS, weekProgress } from './charts.js?v=1796800200';
-import { KIDS, timerResult, bedtime, applyConfig, SKIP, EXCUSED, atDate } from './routines.js?v=1796800200';
-import * as L from './lists.js?v=1796800200';
-import { owed, score, planned, fmt } from './trials.js?v=1796800200';
-import { LEVELS, WEEKLY, CHAMPION } from './bm.js?v=1796800200';
-import { askParent, setParent, changePin } from './parent.js?v=1796800200';
-import { dayFull } from './streaks.js?v=1796800200';
-import { owedItems } from './owed.js?v=1796800200';
-import { pruneList, pruneCutoff } from './prune.js?v=1796800200';
-import { testScore, testDoneOn, openSittings, dotTries, dotPasses, DOT_PASSES, lessonFor, finalExamFor } from './driving.js?v=1796800200';
-import { FORMS, SITTINGS, PASS } from './driving-tests.js?v=1796800200';
-import { nowHtml } from './nowview.js?v=1796800200';
+import { watch, save, isLive, ymd, parseYmd, mondayOf, addDays, shortDate, esc, statusPill } from './store.js?v=1796886169';
+import { CHARTS, weekProgress } from './charts.js?v=1796886169';
+import { KIDS, timerResult, bedtime, applyConfig, SKIP, EXCUSED, atDate } from './routines.js?v=1796886169';
+import * as L from './lists.js?v=1796886169';
+import { owed, score, planned, fmt } from './trials.js?v=1796886169';
+import { LEVELS, WEEKLY, CHAMPION } from './bm.js?v=1796886169';
+import { askParent, setParent, changePin } from './parent.js?v=1796886169';
+import { dayFull } from './streaks.js?v=1796886169';
+import { owedItems } from './owed.js?v=1796886169';
+import { pruneList, pruneCutoff } from './prune.js?v=1796886169';
+import { testScore, testDoneOn, openSittings, dotTries, dotPasses, DOT_PASSES, lessonFor, finalExamFor } from './driving.js?v=1796886169';
+import { FORMS, SITTINGS, PASS } from './driving-tests.js?v=1796886169';
+import { nowHtml } from './nowview.js?v=1796886169';
 
 const $ = (id) => document.getElementById(id);
 const IDS = ['routines', 'eli-run', 'eli-drive', 'isaiah', 'eli', 'trombone', 'zay', 'eli-trials', 'config'];

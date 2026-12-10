@@ -1,4 +1,4 @@
-  // The final exam (last day of the final week): 160 questions, 4 from every lesson in the course; his answers save as he
+  // The final exam (last day of the final week): one set of questions, 4 from every lesson in the course; his answers save as he
   // taps; Finish shows the score against the pass mark.
   await p.clock.setFixedTime(new Date(2027, 1, 19, 16, 0)); // Fri Feb 19
   await p.goto(B + 'index.html');
@@ -17,27 +17,28 @@
   const t = await p.$eval('#today', (e) => e.textContent);
   check(/Final exam/.test(t) && /4 from every lesson/.test(t), 'the final exam shows on the last day (' + t.slice(0, 120) + ')');
   const total = (await p.$$('#today .dq')).length;
-  check(total === 160, 'the exam has 160 questions (4 from each of the 40 lessons): ' + total);
+  const N = await p.evaluate(async () => { const C = await import('./driving-course.js?v=' + window.__V), D = await import('./driving.js?v=' + window.__V); return C.LESSONS.filter((l) => !l.review && l.questions && l.questions.length).length * D.FINAL_PER_LESSON; });
+  check(total === N && N > 0, 'the exam has 4 questions from each lesson that has questions: ' + total + ' of ' + N);
   // answer every question with its first choice (some will be wrong), a few at a time so the page can redraw
   for (let i = 0; i < total; i++) {
     await p.evaluate((n) => { const q = document.querySelectorAll('#today .dq')[n]; if (q) q.querySelector('.dq-choice').click(); }, i);
     if (i % 20 === 19) await p.waitForTimeout(150);
   }
   await p.waitForTimeout(400);
-  check(/160 of 160 answered/.test(await p.$eval('#today', (e) => e.textContent)), 'every answer was saved: 160 of 160 answered');
+  check(new RegExp(N + ' of ' + N + ' answered').test(await p.$eval('#today', (e) => e.textContent)), 'every answer was saved: all answered');
   await p.setViewportSize({ width: 375, height: 800 }); await p.waitForTimeout(150);
   const fin = await p.$('#today [data-ufinish="w11d5"]');
   check(!!fin, 'Finish the final exam shows once all are answered');
   if (fin) { await fin.click(); await p.waitForTimeout(500); }
   const t2 = await p.$eval('#today', (e) => e.textContent);
-  check(/Final exam done/.test(t2) && /pass mark\)/.test(t2) && /of 160/.test(t2), 'finished: score, percent and pass mark show (' + (t2.match(/\d+ of 160[^.]*/) || [''])[0].slice(0, 90) + ')');
+  check(/Final exam done/.test(t2) && /pass mark\)/.test(t2) && new RegExp('of ' + N).test(t2), 'finished: score, percent and pass mark show (' + (t2.match(new RegExp('\\d+ of ' + N + '[^.]*')) || [''])[0].slice(0, 90) + ')');
   const inView = () => p.evaluate(() => { const r = document.querySelector('#today .dt-score').getBoundingClientRect(); return r.top >= 0 && r.bottom <= window.innerHeight; });
-  check(await inView(), 'the score is on screen after Finish (not buried above 160 questions)');
+  check(await inView(), 'the score is on screen after Finish (not buried above the questions)');
   await p.screenshot({ path: OUT + 'final-exam-done.png' });
   // the Parents page lists the score, percent, pass mark and weakest lessons
   await visit('parents.html', 'final-parents');
   const ps = await p.$eval('#testscores', (e) => e.textContent).catch(() => '');
-  check(/Final exam: \d+ of 160 right \(\d+%, (passing|below the 80% pass mark)\)/.test(ps) && /Weakest lessons: /.test(ps), 'Parents page: the final exam score, percent, pass mark and weakest lessons (' + ps.slice(ps.indexOf('Final exam'), ps.indexOf('Final exam') + 120) + ')');
+  check(new RegExp('Final exam: \\d+ of ' + N + ' right \\(\\d+%, (passing|below the 80% pass mark)\\)').test(ps) && /Weakest lessons: /.test(ps), 'Parents page: the final exam score, percent, pass mark and weakest lessons (' + ps.slice(ps.indexOf('Final exam'), ps.indexOf('Final exam') + 120) + ')');
   // the day after: the course is finished
   await p.clock.setFixedTime(new Date(2027, 1, 22, 16, 0)); // Mon Feb 22
   await visit('drive.html', 'course-finished');
@@ -77,4 +78,4 @@
   // the Parents page says the exam is waiting
   await visit('parents.html', 'final-parents-waiting');
   const pw = await p.$eval('#testscores', (e) => e.textContent).catch(() => '');
-  check(/Final exam: in progress, 160 of 160 answered \(it never costs his streak\)/.test(pw), 'Parents page: a waiting final exam (all 160 answered, not finished) shows its progress (' + (pw.replace(/\s+/g, ' ').match(/.{60}never costs.{20}|.{80}Final exam.{80}/) || ['no final row'])[0] + ')');
+  check(new RegExp('Final exam: in progress, ' + N + ' of ' + N + ' answered \\(it never costs his streak\\)').test(pw), 'Parents page: a waiting final exam (all answered, not finished) shows its progress (' + (pw.replace(/\s+/g, ' ').match(/.{60}never costs.{20}|.{80}Final exam.{80}/) || ['no final row'])[0] + ')');

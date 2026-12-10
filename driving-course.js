@@ -982,6 +982,110 @@ export const LESSONS = [
     ]
   },
   { id: 'w10d5', title: 'Unit 10 test', review: true, videos: [], questions: [] },
+  // ---- Unit 11 (added Dec 10, 2026, parent: "yes, eventually"): driver-assist technology (manual section 3.3) and starting and shifting (4.1-4.2).
+  // Inserted before the final week. Its ids are w12*: w11 is the final week's (ids are never reused), and the tests group questions by the number
+  // in the id, so a w10* id would have folded these into unit 10's balance checks. Eli sees it as "Unit 11".
+  {
+    id: 'w12d1', title: 'Driver-assist technology and the driving test',
+    key: [k('Driver-assist (ADAS) features are designed to make driving safer.', 26, 'technological features that are designed to increase the safety of driving a vehicle'),
+      k('On the driving test you may use safety technology, like a back-up camera, but should not be helped by convenience technology.', 26, 'should not be assisted by vehicle convenience technologies like adaptive cruise control'),
+      k('Adaptive cruise control and automatic parallel parking are convenience technologies: not allowed on the driving test.', 33, 'Convenience technologies are not permitted for use during the driving test process'),
+      k('You must still be able to drive without the technology: it can fail, be switched off, or be missing in another car.', 26, 'you must demonstrate the ability to operate the vehicle'),
+      k('Warning systems are passive: they warn you but don’t prevent a crash, so you must act.', 27, 'meaning they warn the driver of a potential issue but do not automatically prevent a problem or crash')],
+    videos: [{ yt: 'w3hOKOucN4M', title: 'Advanced Driver Assistance Systems Overview', channel: 'USDOTNHTSA', len: '1:12' },
+      { yt: 'idLQCpnLlcM', title: 'Driver Assistance Technology Overview', channel: 'USDOTNHTSA', len: '1:49' }],
+    questions: [
+      q('w12d1q1', 'During a driving test, which kind of technology should you not be assisted by?', ['Convenience technology', 'Warning-system technology', 'Camera-based technology', 'Detection technology'], 0,
+        'You may be assisted by safety technologies such as back-up cameras, but not by convenience technologies like adaptive cruise control.', 26, 'should not be assisted by vehicle convenience technologies like adaptive cruise control'),
+      q('w12d1q2', 'Which of these is NOT permitted during the driving test?', ['A blind spot monitor', 'Parking sensors', 'Automatic parallel parking', 'Automatic emergency braking'], 2,
+        'Automatic parallel parking and adaptive cruise control are the two systems not permitted for testing; convenience technologies are not allowed during the driving test.', 33, 'Convenience technologies are not permitted for use during the driving test process'),
+      q('w12d1q3', 'At the driving test, what must you be able to do even if your car has driver-assist technology?', ['Show the examiner how it works', 'Drive without its help', 'Leave every system switched on', 'Explain each warning sound'], 1,
+        'You must demonstrate the ability to operate the vehicle in case the technologies must be switched off, stop working, or you drive a vehicle without them.', 26, 'you must demonstrate the ability to operate the vehicle'),
+      q('w12d1q4', 'What are driver-assist (ADAS) features designed to do?', ['Replace your mirrors', 'Lower your insurance', 'Do the driving for you', 'Make driving safer'], 3,
+        'ADAS features are designed to increase the safety of driving a vehicle, but only if they are used correctly.', 26, 'technological features that are designed to increase the safety of driving a vehicle'),
+      q('w12d1q5', 'Most vehicle warning systems are passive. What does that mean?', ['They only work in daylight', 'They stop the car for you', 'They warn you, but you must act', 'They steer the car for you'], 2,
+        'Passive systems warn the driver of a potential issue but do not automatically prevent a problem or crash.', 27, 'they warn the driver of a potential issue but do not automatically prevent a problem or crash')
+    ]
+  },
+  {
+    id: 'w12d2', title: 'Warning systems',
+    key: [k('Forward collision warning scans up to 500 feet ahead and warns you to brake or steer; it doesn’t brake for you.', 30, 'warns you to brake or steer if a hazard is in your path'),
+      k('High speed alert: slow down by easing off the gas or braking lightly, not by slamming the brakes.', 30, 'by releasing the accelerator or lightly braking'),
+      k('Blind spot monitor: still check your mirrors and over your shoulder before changing lanes.', 27, 'should not become complacent and dependent on blind spot monitors alone for changing lanes'),
+      k('Lane departure warning relies on roadway markings; don’t rely on it to stay in your lane.', 30, 'This feature relies on roadway markings to operate'),
+      k('Curve speed warning uses GPS to warn you when you approach a curve or exit too fast.', 29, 'via GPS and warns you to slow down when approaching curves and exits'),
+      k('Parking sensors beep faster as you near an object; a constant tone means you are close. Rear cross-traffic alert warns of cars about to cross behind you.', 31, 'A constant tone means the vehicle is close to an object'),
+      k('The back-up warning scans behind the car when you shift into reverse and warns you of an object or car there.', 27, 'scans behind the vehicle when the driver shifts into reverse')],
+    videos: [{ yt: 'c1L6VRbwdh8', title: 'What Are Lane Departure Warning and Lane Keeping Assistance?', channel: 'CarMax', len: '1:38' },
+      { yt: 'b5piMi_xf4s', title: 'Rear Cross-Traffic Collision Safety Systems', channel: 'HyundaiUSA', len: '3:27' }],
+    questions: [
+      q('w12d2q1', 'A forward collision warning sounds. What is it telling you?', ['Brake or steer, a hazard is ahead', 'The brakes already stopped the car', 'Your speed is under the limit', 'The car ahead is signaling'], 0,
+        'A forward collision warning alerts you to brake or steer if a hazard is in your path; the warning alone will not brake for you.', 30, 'warns you to brake or steer if a hazard is in your path'),
+      q('w12d2q2', 'How far ahead does a forward collision warning system scan the traffic?', ['100 feet', '300 feet', '500 feet', '1,000 feet'], 2,
+        'It scans the traffic ahead 20 times per second up to 500 feet in front of your vehicle.', 30, 'up to 500 feet in front of your vehicle'),
+      q('w12d2q3', 'Your car’s high speed alert sounds. What should you do?', ['Keep your speed: it is only a reminder', 'Slam the brakes to slow down fast', 'Turn the alert off', 'Release the gas or brake lightly'], 3,
+        'Carefully slow to the posted speed limit by releasing the accelerator or lightly braking; don’t slam the brakes.', 30, 'by releasing the accelerator or lightly braking'),
+      q('w12d2q4', 'Your car has a blind spot monitor. What should you still do before a lane change?', ['Trust the monitor and just signal', 'Check mirrors and your shoulder', 'Look at the monitor, not the mirrors', 'Slow down and wait for a beep'], 1,
+        'Don’t become dependent on blind spot monitors alone for changing lanes: keep scanning your side mirrors, rear-view mirror and over your shoulders.', 27, 'should not become complacent and dependent on blind spot monitors alone for changing lanes'),
+      q('w12d2q5', 'What does a lane departure warning rely on to work?', ['GPS maps', 'Roadway markings', 'Another car ahead', 'The speed limit sign'], 1,
+        'It relies on roadway markings to operate, so don’t rely on it to keep your lane position.', 30, 'This feature relies on roadway markings to operate'),
+      q('w12d2q6', 'How does a curve speed warning know a curve is coming?', ['It uses GPS data', 'It reads the road signs', 'It senses the steering wheel', 'It listens for other horns'], 0,
+        'It tracks the vehicle’s speed and location via GPS and warns you to slow down when approaching curves and exits.', 29, 'via GPS and warns you to slow down when approaching curves and exits'),
+      q('w12d2q7', 'Your parking sensor beeps get faster, then turn into one constant tone. What does that mean?', ['You are in the wrong gear', 'You are close to an object', 'You have parked straight', 'The sensor has switched off'], 1,
+        'The intervals between beeps get shorter as the vehicle nears an object; a constant tone means it is close.', 31, 'A constant tone means the vehicle is close to an object')
+    ]
+  },
+  {
+    id: 'w12d3', title: 'Cameras, detection and assist systems',
+    key: [k('Rear, side-view and surround-view cameras help, but keep checking your mirrors and over your shoulder.', 28, 'Do not become dependent on rear cameras, and continue to check'),
+      k('Detection systems beep faster as you near a bicycle, pedestrian or obstacle; continuous beeps mean a crash is imminent. Keep the sensors clean.', 29, 'A crash is imminent when the beeps become continuous'),
+      k('Automatic emergency braking can slow or stop the car if you fail to respond; keep scanning and keep a safe following distance.', 31, 'the vehicle will slow down rapidly or stop on its own to avoid a crash'),
+      k('Lane keeping assist can gently steer you back into your lane, and you can cancel it by nudging the wheel. It won’t work if lane lines are faint or covered by snow or dirt.', 32, 'This feature will not work when lane lines are faint or covered with snow or dirt'),
+      k('Left turn crash avoidance and automatic reverse braking can brake for you, but you still scan for hazards and check over your shoulder.', 32, 'Do not depend on left turn crash avoidance'),
+      k('In bad weather and other unsafe conditions, don’t use any cruise control, including adaptive cruise control.', 33, 'it is advised not to use any cruise control, including ACC')],
+    videos: [{ yt: 'YOSO7LvDpQM', title: 'Lane Keeping Assistance', channel: 'USDOTNHTSA', len: '1:19' },
+      { yt: '81yyC3dlW94', title: 'Rear Automatic Braking', channel: 'USDOTNHTSA', len: '1:18' },
+      { yt: 'GInSPWZRFRM', title: 'Adaptive cruise control', channel: 'IIHS', len: '1:00' }],
+    questions: [
+      q('w12d3q1', 'You’re backing up in a car with a rear camera. What should you still do?', ['Rely on the camera alone', 'Check mirrors and your shoulder', 'Turn the camera off first', 'Back up faster to save time'], 1,
+        'Don’t become dependent on rear cameras: keep checking your side mirrors, rear-view mirror and over your shoulders.', 28, 'Do not become dependent on rear cameras, and continue to check'),
+      q('w12d3q2', 'What does a surround-view (around-view) monitor show you?', ['Only the road behind and beside you', 'A map of every parking lot nearby', 'Your blind spots, in red', 'A view from above the vehicle'], 3,
+        'It combines four cameras into a bird’s-eye view from above the vehicle to help you park.', 28, 'a virtual bird’s-eye view from above the vehicle'),
+      q('w12d3q3', 'The beeps from a pedestrian or obstacle detection system turn continuous. What does that mean?', ['A crash is imminent', 'The system is cleaning itself', 'The path ahead is clear', 'You are driving under 25 mph'], 0,
+        'The beeps get faster as the vehicle moves closer; a crash is imminent when they become continuous.', 29, 'A crash is imminent when the beeps become continuous'),
+      q('w12d3q4', 'What does the manual say about the sensors these systems use?', ['They never need any care', 'They work best when covered', 'They must be kept clean', 'They only work at night'], 2,
+        'Sensors need to be kept clean in order for them to function properly.', 29, 'Sensors need to be kept clean in order for them to function properly'),
+      q('w12d3q5', 'If you fail to brake or steer for a hazard ahead, what can automatic emergency braking do?', ['Slow or stop the car itself', 'Warn you only after the crash', 'Steer you around the hazard', 'Turn off the engine'], 0,
+        'The vehicle will slow down rapidly or stop on its own to avoid a crash; you should still scan for hazards and keep a safe following distance.', 31, 'the vehicle will slow down rapidly or stop on its own to avoid a crash'),
+      q('w12d3q6', 'When may lane keeping assist not work?', ['When the road is dry and clear', 'When you drive under 25 miles per hour', 'When your headlights are turned on', 'When lane lines are faint or snowy'], 3,
+        'It will not work when lane lines are faint or covered with snow or dirt.', 32, 'This feature will not work when lane lines are faint or covered with snow or dirt'),
+      q('w12d3q7', 'What does the manual advise about cruise control, including adaptive cruise control, in bad weather?', ['Use only adaptive cruise control', 'Do not use any cruise control', 'Leave it on with a longer gap', 'Keep it on for highways only'], 1,
+        'In bad weather and other unsafe driving conditions, it is advised not to use any cruise control, including ACC.', 33, 'it is advised not to use any cruise control, including ACC')
+    ]
+  },
+  {
+    id: 'w12d4', title: 'Starting and shifting gears',
+    key: [k('Check the vehicle owner’s manual for the best way to start your vehicle: it depends on the engine and the transmission.', 39, 'for the vehicle'),
+      k('Automatic: P locks the vehicle for parking, R is reverse, N leaves the engine idle, D drives forward, L (or 3, 2, 1) limits the engine’s speed.', 39, 'locks the vehicle for parking'),
+      k('Manual: clutch in with your left foot, shift with your right hand, then slowly press the gas as you let the clutch out.', 40, 'Slowly step on the gas pedal while simultaneously releasing the clutch'),
+      k('Downshifting, stopping and reversing in a manual use the same steps.', 40, 'used to move the vehicle backward by shifting into')],
+    videos: [{ yt: 'wvcQipfm4lY', title: 'PRNDL Explained! What Do P, R, N, D, S, & L Mean on Your Car Shifter?', channel: 'All About Cars - Basics', len: '3:51' },
+      { yt: '0HS-OsMR9VQ', title: 'How to Drive a Manual Transmission Car for Beginners', channel: 'Zutobi Drivers Ed', len: '11:20',
+        iowa: 'Iowa’s manual: clutch in with your left foot, shift with your right hand, then slowly press the gas while you let the clutch out.' }],
+    questions: [
+      q('w12d4q1', 'On an automatic, which position locks the vehicle for parking?', ['D, Drive', 'P, Park', 'N, Neutral', 'R, Reverse'], 1,
+        '“P” (Park) locks the vehicle for parking.', 39, 'locks the vehicle for parking'),
+      q('w12d4q2', 'What is the “L” (low gear) position for on an automatic?', ['Locking the car when parked', 'Moving the car in reverse', 'Moving forward at top speed', 'Limiting how fast the engine runs'], 3,
+        '“L” (Low Gear) limits the engine’s speed; it may also be shown as 3, 2, 1.', 39, 'to limit the engine'),
+      q('w12d4q3', 'In a manual car, which foot works the clutch?', ['Your right foot, with the gas', 'Your left foot', 'Both feet, together', 'Neither: it works by hand'], 1,
+        'Step 1 for shifting a manual: depress the clutch with your left foot.', 40, 'Depress the clutch with your left foot'),
+      q('w12d4q4', 'In a manual car you’ve shifted the gear stick. What’s the last step to get moving?', ['Let the clutch out all at once', 'Press the brake and the clutch together', 'Slowly press gas as you release clutch', 'Turn the engine off and back on'], 2,
+        'Step 3: slowly step on the gas pedal while simultaneously releasing the clutch.', 40, 'Slowly step on the gas pedal while simultaneously releasing the clutch'),
+      q('w12d4q5', 'Where does the Iowa manual tell you to look for the best way to start your vehicle?', ['The vehicle owner’s manual', 'This Iowa driver’s manual', 'The dealership’s website', 'The label on the dashboard'], 0,
+        'Check the vehicle owner’s manual for the best starting procedures; they vary with the engine and the type of transmission.', 39, 'Check the vehicle owner')
+    ]
+  },
+  { id: 'w12d5', title: 'Unit 11 test', review: true, videos: [], questions: [] },
   {
     id: 'w11d1', title: 'Practice questions', practice: true,
     key: [fam('Watch the practice questions. Pause before each answer and say yours out loud, then check it. Then answer today’s 5 questions: the ones you missed come first.')],
