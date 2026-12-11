@@ -14,7 +14,7 @@ below, with the advisor before starting and at sign-off. Source of the course sh
 - He needs three passes at 80% or better on the DOT practice test before booking the real one.
 
 ## Built Dec 3 (parent's request): the Final is a comprehensive exam. Form F stays Progress test 5 unless the parent says otherwise
-The parent asked (Dec 3) for "a comprehensive and long test for the final week that fully tests all of his knowledge". Built: `w11d5` is the **Final exam** (`final: true`, a review lesson, the last lesson): `finalExamFor` takes 4 questions from each of the 40 lessons (160, in course order; missed first, then never asked, then least recent). It reuses the unit-test screen (answers change until Finish). Parents page: score, percent, pass mark and the 5 lessons he missed most. Constant `FINAL_PER_LESSON` (driving.js) sets the length. Form F stays sitting `p5` until the parent answers (answered Dec 8: stays p5). The exam uses 160 of the 260 lesson questions (256 until Dec 8, when row 9a appended four) and NO new ones; the Nov 18 decision said the final is "all new questions", (answered Dec 8: keep as built, advisor's call). Dec 8 (parent: "Nah" to the streak cost): the exam row stays a normal required row but is marked noStreak, so an unfinished exam costs no streak or full day (Dec 9 correction: Dec 8's first build made it "optional", which was too wide). "159 of 160 answered" gives no pointer to the missing question (known, not fixed).
+The parent asked (Dec 3) for "a comprehensive and long test for the final week that fully tests all of his knowledge". Built: `w11d5` is the **Final exam** (`final: true`, a review lesson, the last lesson): `finalExamFor` takes 4 questions from each lesson that has questions (160 over 40 lessons until Unit 11 added four on Dec 10: now 176 over 44, in course order; missed first, then never asked, then least recent). It reuses the unit-test screen (answers change until Finish). Parents page: score, percent, pass mark and the 5 lessons he missed most. Constant `FINAL_PER_LESSON` (driving.js) sets the length. Form F stays sitting `p5` until the parent answers (answered Dec 8: stays p5). The exam uses 160 of the 260 lesson questions (256 until Dec 8, when row 9a appended four) and NO new ones; the Nov 18 decision said the final is "all new questions", (answered Dec 8: keep as built, advisor's call). Dec 8 (parent: "Nah" to the streak cost): the exam row stays a normal required row but is marked noStreak, so an unfinished exam costs no streak or full day (Dec 9 correction: Dec 8's first build made it "optional", which was too wide). "159 of 160 answered" gives no pointer to the missing question (known, not fixed).
 
 ### (Open question) Is Form F the Final?
 Form F (25 questions, pinned Dec 2) was built as sitting `p5`, "Progress test 5", opening after the Unit 10 test
@@ -66,9 +66,9 @@ stamp, tests, browser cases and screenshots at phone width.
 
 ## Status (Dec 3)
 - DONE: the `practice` lesson type (steps 1-3, checkCourse, lessonFor, dueOn; quizFor needed no change); w11d1-w11d4 in driving-course.js; browser case drive-practice.
-- DONE Dec 3: w11d5, the comprehensive Final exam (160 questions) with its tests, browser case drive-final and the Parents-page score and weakest lessons.
+- DONE Dec 3: w11d5, the comprehensive Final exam (160 questions then; 176 since Unit 11) with its tests, browser case drive-final and the Parents-page score and weakest lessons.
 - DONE Dec 3: the Parents-page DOT score entry (the parent OK'd the new path `eli-drive/dot`).
-- DONE Dec 4: the simulated 55-day walk (tests/walk.test.mjs).
+- DONE Dec 4: the simulated walk (55 days then; 60 since Unit 11) (tests/walk.test.mjs).
 - NOT BUILT (plan items dropped or deferred): the finished screen is the short one ("Course finished!" plus the DOT passes line once a score exists); the plan's per-sitting scores and "book the real test" reminder on it were not built. The Parents page already lists every score.
 
 ## Facts for the practice videos

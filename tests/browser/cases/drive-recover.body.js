@@ -1,6 +1,6 @@
   // A page closed right after the last answer: a practice day with "read" + 5 answers and no `done` finishes itself on the
   // next load; a final exam with every answer and no Finish tap does NOT (it waits for the tap). And a real tap deep in the
-  // 160-question exam doesn't scroll the page.
+  // long exam doesn't scroll the page.
   await p.clock.setFixedTime(new Date(2027, 1, 17, 16, 0)); // Wed Feb 17
   await p.goto(B + 'index.html');
   const seed = (throughId, extra) => p.evaluate(async ([through, ex]) => {

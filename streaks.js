@@ -1,7 +1,7 @@
 // Streaks and celebrations.
-import { addDays, mondayOf, ymd } from './store.js?v=1796887400';
-import * as L from './lists.js?v=1796887400';
-import { weekProgress } from './charts.js?v=1796887400';
+import { addDays, mondayOf, ymd } from './store.js?v=1796972088';
+import * as L from './lists.js?v=1796972088';
+import { weekProgress } from './charts.js?v=1796972088';
 
 // A "full day": every required after-school/weekend and bedtime item done. An item marked noStreak (the final exam) never counts for or against it.
 export function dayFull(ctx, kid, date) {
