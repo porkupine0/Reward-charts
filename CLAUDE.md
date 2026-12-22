@@ -7,6 +7,7 @@ GitHub Pages, data in Firebase (`config.js`). Standing rules live here; dated hi
 ## Where things are
 - `lists.js`: what's on a kid's list for a day, game time, carry-over, grounding. `routines.js`: item
   definitions, bedtimes, `STARTS`, the school calendar. `chorelists.js`: chore step lists. `checklist.js`: the page.
+  The reward-charts-codebase skill maps the rest.
 - Big files: grep, don't read whole (`style.css`, `tests/app.test.mjs`, `docs/iowa/drivers-manual.txt`).
 - This container can't read the live database: never assume the code's defaults are what's live.
 
@@ -29,11 +30,12 @@ GitHub Pages, data in Firebase (`config.js`). Standing rules live here; dated hi
 - **New database paths** need a rule in `database.rules.json` and a line in `tests/rules.test.mjs`. The rules
   aren't applied yet; once they are, the parent must republish them for a new path to save.
 - **driving-course.js is append-only:** never reorder or remove lessons; add questions only at the end of a
-  lesson's list (saved answers point at positions). Exception (Nov 21, advisor): a lesson Eli hasn't reached and
-  the parent hasn't approved may be restructured before it's pinned. Once pinned (`PINNED_LESSONS` in
-  tests/driving.test.mjs) or seen, it's frozen; ids are never reused. Form A (his baseline) is pinned too.
-  Insertion (Dec 10, advisor): new lessons may be inserted ahead of ones Eli hasn't reached, but only if no existing
-  lesson's id, content, pin or relative order changes (new ids; the cycle of a review every 5th lesson holds).
+  lesson's list (saved answers point at positions). Ids are never reused. Two exceptions, both only for lessons
+  Eli hasn't reached:
+  - Restructure one if the parent hasn't approved it and it isn't pinned (`PINNED_LESSONS` in
+    tests/driving.test.mjs; Form A is pinned too).
+  - Insert new ones if no existing lesson's id, content, pin or relative order changes, and every 5th lesson is
+    still a review.
 - Tests use the Firebase stand-in; never point anything at the real database.
 
 ## Adding a checklist item (the most common request)
