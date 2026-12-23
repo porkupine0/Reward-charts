@@ -1,17 +1,18 @@
 // Parents page: what's owed, late nights, this week, Calendar reminders, backup and cleanup.
-import { watch, save, isLive, ymd, parseYmd, mondayOf, addDays, shortDate, esc, statusPill } from './store.js?v=1796972105';
-import { CHARTS, weekProgress } from './charts.js?v=1796972105';
-import { KIDS, timerResult, bedtime, applyConfig, SKIP, EXCUSED, atDate } from './routines.js?v=1796972105';
-import * as L from './lists.js?v=1796972105';
-import { owed, score, planned, fmt } from './trials.js?v=1796972105';
-import { LEVELS, WEEKLY, CHAMPION } from './bm.js?v=1796972105';
-import { askParent, setParent, changePin } from './parent.js?v=1796972105';
-import { dayFull } from './streaks.js?v=1796972105';
-import { owedItems } from './owed.js?v=1796972105';
-import { pruneList, pruneCutoff } from './prune.js?v=1796972105';
-import { testScore, testDoneOn, openSittings, dotTries, dotPasses, DOT_PASSES, lessonFor, finalExamFor } from './driving.js?v=1796972105';
-import { FORMS, SITTINGS, PASS } from './driving-tests.js?v=1796972105';
-import { nowHtml } from './nowview.js?v=1796972105';
+import { watch, save, isLive, ymd, parseYmd, mondayOf, addDays, shortDate, esc, statusPill } from './store.js?v=1798033939';
+import { CHARTS, weekProgress } from './charts.js?v=1798033939';
+import { KIDS, timerResult, bedtime, applyConfig, SKIP, EXCUSED, atDate } from './routines.js?v=1798033939';
+import * as L from './lists.js?v=1798033939';
+import { owed, score, planned, fmt } from './trials.js?v=1798033939';
+import { LEVELS, WEEKLY, CHAMPION } from './bm.js?v=1798033939';
+import { askParent, setParent, changePin } from './parent.js?v=1798033939';
+import { dayFull } from './streaks.js?v=1798033939';
+import { owedItems } from './owed.js?v=1798033939';
+import { pruneList, pruneCutoff } from './prune.js?v=1798033939';
+import { testScore, testDoneOn, openSittings, dotTries, dotPasses, DOT_PASSES, lessonFor, finalExamFor } from './driving.js?v=1798033939';
+import { FORMS, SITTINGS, PASS } from './driving-tests.js?v=1798033939';
+import { retakeChains } from './driving-retake.js?v=1798033939';
+import { nowHtml } from './nowview.js?v=1798033939';
 
 const $ = (id) => document.getElementById(id);
 const IDS = ['routines', 'eli-run', 'eli-drive', 'isaiah', 'eli', 'trombone', 'zay', 'eli-trials', 'config'];
@@ -170,6 +171,10 @@ function render() {
     const got = Object.values(dv.answers || {}).filter((a) => a[st0.lesson.id]).length, total = finalExamFor(L.course(), st0.index, dv).length;
     units.unshift(row('Eli', KIDS.eli.accent, '<b>' + esc(st0.lesson.title) + '</b>: ' + (got ? 'in progress, ' + got + ' of ' + total + ' answered' : 'not started') + ' (it never costs his streak)', '', '<a class="tbtn approve" href="drive.html">Open</a>'));
   }
+  // retakes of failed tests: each one begun or finished, with its score (the first try's score stays above)
+  const retakeRows = retakeChains({ sittings: SITTINGS, forms: FORMS, course: L.course(), progress: dv, dayKey: ymd(today), pass: PASS }).filter((r) => r.sc.answered).map((r) =>
+    row('Eli', KIDS.eli.accent, '<b>' + esc(r.title) + '</b>: ' + (r.sc.done ? r.sc.right + ' of ' + r.sc.total + ' (' + r.sc.pct + '%), ' + (r.sc.passed ? 'passing' : 'below the ' + Math.round(PASS * 100) + '% pass mark') : 'in progress, ' + r.sc.answered + ' of ' + r.sc.total + ' answered'),
+      '', r.sc.done ? '<a class="tbtn" href="drive.html#ans-' + esc(r.id) + '">His answers</a>' : ''));
   const rideOn = ((dv.rides || {})[ymd(mon)]);
   units.unshift(row('Eli', KIDS.eli.accent, '<b>Hazard ride</b>: ' + (rideOn ? 'done this week' : 'not yet this week'), rideOn ? shortDate(parseYmd(rideOn)) : '', rideOn ? '' : '<a class="tbtn approve" href="drive.html#ride">Open</a>'));
   $('testcard').hidden = false;
@@ -178,7 +183,7 @@ function render() {
     tries.map((t) => row('Eli', KIDS.eli.accent, t.right + ' of ' + t.total + ' (' + Math.round(100 * t.right / t.total) + '%), ' + (t.pass ? 'pass' : 'below 80%'), shortDate(parseYmd(t.on)), '<button class="tbtn deny" type="button" data-dotdel="' + esc(t.key) + '">Remove</button>')).join('');
   $('testscores').innerHTML = sat.map(({ st, sc, on }) => row('Eli', KIDS.eli.accent, '<b>' + esc(st.title) + '</b>: ' + (sc.done ? sc.right + ' of ' + sc.total + ' (' + sc.pct + '%), ' + (sc.passed ? 'passing' : 'below the ' + Math.round(PASS * 100) + '% pass mark') +
     '<br>Weakest: ' + esc(sc.byTopic.filter((t) => t.right < t.total).sort((a, b) => (b.total - b.right) - (a.total - a.right) || b.total - a.total).slice(0, 3).map((t) => t.topic + ' ' + t.right + '/' + t.total).join(', ') || 'none') : sc.answered ? 'in progress, ' + sc.answered + ' of ' + sc.total + ' answered' : 'not started' + (st.id === 'base' ? ' (best taken before his first lesson)' : '')),
-    on ? shortDate(parseYmd(on)) : '', sc.done ? '<a class="tbtn" href="drive.html#ans-' + esc(st.id) + '">His answers</a>' : '')).join('') + units.join('');
+    on ? shortDate(parseYmd(on)) : '', sc.done ? '<a class="tbtn" href="drive.html#ans-' + esc(st.id) + '">His answers</a>' : '')).join('') + retakeRows.join('') + units.join('');
 
   // Reading: this week and the 3 before, per kid
   const weeks = [0, 1, 2, 3].map((w) => addDays(mon, -7 * w));

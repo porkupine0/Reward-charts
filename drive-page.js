@@ -1,13 +1,14 @@
 // Eli's Driving page: today's lesson (video, Watched, 5 questions), past lessons' answers, and the
 // parent preview (approve or skip each lesson before Eli sees it).
-import { watch, save, isLive, ymd, parseYmd, mondayOf, esc, statusPill } from './store.js?v=1796972105';
-import { applyConfig } from './routines.js?v=1796972105';
-import { askParent } from './parent.js?v=1796972105';
-import * as L from './lists.js?v=1796972105';
-import { lessonFor, quizFor, FINAL_PER_LESSON, isApproved, isSkipped, testScore, openSittings, refLabel, videoless, dotTries, dotPasses, DOT_PASSES } from './driving.js?v=1796972105';
-import { signSvg } from './signs.js?v=1796972105';
-import * as COURSE from './driving-course.js?v=1796972105';
-import { FORMS, SITTINGS, PASS } from './driving-tests.js?v=1796972105';
+import { watch, save, isLive, ymd, parseYmd, mondayOf, esc, statusPill } from './store.js?v=1798033939';
+import { applyConfig } from './routines.js?v=1798033939';
+import { askParent } from './parent.js?v=1798033939';
+import * as L from './lists.js?v=1798033939';
+import { lessonFor, quizFor, FINAL_PER_LESSON, isApproved, isSkipped, testScore, openSittings, refLabel, videoless, dotTries, dotPasses, DOT_PASSES } from './driving.js?v=1798033939';
+import { signSvg } from './signs.js?v=1798033939';
+import * as COURSE from './driving-course.js?v=1798033939';
+import { FORMS, SITTINGS, PASS } from './driving-tests.js?v=1798033939';
+import { retakeChains, RETAKE_MAX } from './driving-retake.js?v=1798033939';
 
 const $ = (id) => document.getElementById(id);
 const ID = 'eli-drive';
@@ -47,6 +48,15 @@ function questionHtml(q, a, lessonId, hide) {
 }
 const dotLine = (d) => { const n = dotTries(d).length; return n ? '<p class="note">Iowa DOT practice test: ' + dotPasses(d) + ' of ' + DOT_PASSES + ' passes at 80% so far (' + n + ' tried). Three passes, then Mom or Dad can book the real test.</p>' : ''; };
 const answerOf = (qid, lessonId) => (((ctx.drive.answers || {})[qid] || {})[lessonId]) || null;
+// Retakes of failed tests (driving-retake.js), rebuilt from the progress each time: the same on every redraw.
+const retakes = () => retakeChains({ sittings: SITTINGS, forms: FORMS, course: L.course(), progress: ctx.drive || {}, dayKey: ymd(new Date()), pass: PASS });
+// A test he can take, by id: a sitting, or one of its retakes (which carry their own questions).
+function testById(id) {
+  const s = SITTINGS.find((x) => x.id === id);
+  if (s) return { s, form: FORMS[s.form] || [] };
+  const r = retakes().find((x) => x.id === id);
+  return r ? { s: r, form: r.qs } : null;
+}
 
 function render() {
   const course = L.course(), d = ctx.drive || {};
@@ -123,15 +133,16 @@ function renderTests() {
   if (!live() || pastDay) { el.innerHTML = ''; el.hidden = true; return; }
   const d = ctx.drive || {}, now = new Date(), done = (st) => testScore(FORMS[st.form] || [], d, st.id, PASS).done;
   const open = openSittings(SITTINGS, d, ymd(now)).sort((a, b) => done(a) - done(b)); // an unfinished sitting first
-  if (!open.length) { el.innerHTML = ''; el.hidden = true; return; }
+  const rts = retakes(), unitBases = [...new Set(rts.filter((r) => r.kind === 'unit').map((r) => r.base))];
+  if (!open.length && !rts.length) { el.innerHTML = ''; el.hidden = true; return; }
   el.hidden = false;
   // an unfinished test comes first (the baseline is meant to be taken before the first lesson)
-  const first = open.some((s) => !testScore(FORMS[s.form] || [], d, s.id, PASS).done);
+  const first = open.some((s) => !testScore(FORMS[s.form] || [], d, s.id, PASS).done) || rts.some((r) => !r.sc.done && (r.sc.answered || testOpen === r.id));
   if (first !== (el.nextElementSibling === $('today'))) $('today').parentNode.insertBefore(el, first ? $('today') : $('today').nextSibling);
   let h = '<p class="eyebrow">Permit test practice</p>';
-  open.forEach((s) => {
-    const form = FORMS[s.form] || [], sc = testScore(form, d, s.id, PASS);
-    h += '<h2>' + esc(s.title) + '</h2>';
+  // one test's body: its score and answers when finished, else the questions (or the Start button)
+  const body = (s, form, sc) => {
+    let h = '';
     if (sc.done) {
       // after Finish: every question with his answer, the right one, why, and the manual page (for him and for a
       // parent, from the Parents page link). Later tests use different questions, so this doesn't spoil them.
@@ -141,14 +152,14 @@ function renderTests() {
         h += '<div class="dquiz" id="ans-' + esc(s.id) + '"><h3>Every answer · ' + missed + ' missed</h3>' + form.map((q, i) => questionHtml(Object.assign({}, q, { q: (i + 1) + '. ' + q.q }), answerOf(q.id, s.id), s.id, false)).join('') +
           '<button class="tt-save" type="button" data-ans="' + esc(s.id) + '|0">Hide the answers</button></div>';
       } else h += '<button class="tt-save" type="button" data-ans="' + esc(s.id) + '|1">See every answer</button>';
-      return;
+      return h;
     }
     const lock = L.computerLock(ctx, 'eli', now);
-    if (lock) { h += '<p class="lockmsg">' + (lock === 'owed' ? 'Finish the chore you missed earlier this week first.' : 'Do today’s chores first, then come back.') + '</p>'; return; }
+    if (lock) { h += '<p class="lockmsg">' + (lock === 'owed' ? 'Finish the chore you missed earlier this week first.' : 'Do today’s chores first, then come back.') + '</p>'; return h; }
     if (testOpen !== s.id && !sc.answered) {
       h += '<p class="note">' + form.length + ' questions like Iowa’s written permit test, about 15 minutes. No video and no hints: answer what you know, and guess if you’re not sure. You can change an answer until you tap Finish; then you’ll see your score and your strong and weak topics.</p>' +
         '<button class="tt-save" type="button" data-tstart="' + esc(s.id) + '">Start the test</button>';
-      return;
+      return h;
     }
     h += '<p class="note">Tap a different choice to change an answer, until you tap Finish.</p><p class="dt-count">' + sc.answered + ' of ' + sc.total + ' answered</p><div class="dquiz">' + form.map((q, i) => {
       const a = answerOf(q.id, s.id), head = qHead(q, i + 1);
@@ -158,6 +169,22 @@ function renderTests() {
       return '<div class="dq">' + head + '<div class="dq-choices">' + q.choices.map((c, ci) => '<button class="dq-choice" type="button" data-tpick="' + esc(q.id) + '|' + esc(s.id) + '|' + ci + '">' + esc(c) + '</button>').join('') + '</div></div>';
     }).join('') + '</div>' +
       (sc.allIn ? '<p class="dt-count">' + sc.total + ' of ' + sc.total + ' answered. Check them, then tap Finish to see your score.</p><button class="tt-save" type="button" data-tfinish="' + esc(s.id) + '">Finish the test</button>' : '');
+  return h;
+  };
+  // retakes of one failed test: finished or begun ones as cards, else the Retake button
+  const chain = (baseId) => rts.filter((r) => r.base === baseId).map((r) => {
+    if (r.sc.done || r.sc.answered || testOpen === r.id) return '<h3 class="dt-retake">' + esc(r.title) + '</h3>' + body(r, r.qs, r.sc);
+    return '<p class="note">Below the ' + Math.round(PASS * 100) + '% pass mark. You can retake it (' + (RETAKE_MAX - r.n + 1) + ' tr' + (RETAKE_MAX - r.n + 1 === 1 ? 'y' : 'ies') + ' left): the same questions with some details changed and the answers in a new order. Your best score counts.</p>' +
+      '<button class="tt-save" type="button" data-tstart="' + esc(r.id) + '">Retake this test</button>';
+  }).join('');
+  open.forEach((s) => {
+    const form = FORMS[s.form] || [], sc = testScore(form, d, s.id, PASS);
+    h += '<h2>' + esc(s.title) + '</h2>' + body(s, form, sc) + (sc.done && !sc.passed ? chain(s.id) : '');
+  });
+  // a failed unit test: its score, then the retakes (a unit test has no card of its own once it's finished)
+  unitBases.forEach((id) => {
+    const r = rts.find((x) => x.base === id);
+    h += '<h2>' + esc(r.baseTitle) + '</h2><p class="dt-score"><b>' + r.baseSc.right + ' of ' + r.baseSc.total + '</b> (' + Math.round(100 * r.baseSc.right / r.baseSc.total) + '%) · below the ' + Math.round(PASS * 100) + '% pass mark</p>' + chain(id);
   });
   el.innerHTML = h;
 }
@@ -195,16 +222,16 @@ document.addEventListener('click', async (e) => {
   }
   const tp = e.target.closest('[data-tpick]');
   if (tp) {
-    const [qid, sid, pick] = tp.dataset.tpick.split('|'), s = SITTINGS.find((x) => x.id === sid), q = s && (FORMS[s.form] || []).find((x) => x.id === qid);
+    const [qid, sid, pick] = tp.dataset.tpick.split('|'), t = testById(sid), q = t && t.form.find((x) => x.id === qid);
     const was = answerOf(qid, sid);
     // he can change an answer until Finish (the score and topics only show after it)
-    if (!q || testScore(FORMS[s.form] || [], ctx.drive || {}, sid, PASS).done || (was && was.pick === Number(pick))) return;
+    if (!q || testScore(t.form, ctx.drive || {}, sid, PASS).done || (was && was.pick === Number(pick))) return;
     const n = was ? was.n : Object.values(ctx.drive.answers || {}).filter((a) => a[sid]).length + 1;
     save(ID, 'answers/' + qid + '/' + sid, { ok: Number(pick) === q.answer, pick: Number(pick), on: ymd(new Date()), n });
     return;
   }
   const tf = e.target.closest('[data-tfinish]');
-  if (tf) { const s = SITTINGS.find((x) => x.id === tf.dataset.tfinish); if (s && testScore(FORMS[s.form] || [], ctx.drive || {}, s.id, PASS).allIn) save(ID, 'watched/' + s.id, ymd(new Date())); return; }
+  if (tf) { const t = testById(tf.dataset.tfinish); if (t && testScore(t.form, ctx.drive || {}, t.s.id, PASS).allIn) save(ID, 'watched/' + t.s.id, ymd(new Date())); return; }
   const uf = e.target.closest('[data-ufinish]');
   // after Finish the score is at the top of the card, above every question: bring it into view
   if (uf) { finishUnitTest(uf.dataset.ufinish); setTimeout(() => $('today').scrollIntoView({ block: 'start' }), 350); return; }

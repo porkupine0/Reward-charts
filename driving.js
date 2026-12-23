@@ -1,4 +1,4 @@
-import { checkSign } from './signs.js?v=1796972105';
+import { checkSign } from './signs.js?v=1798033939';
 // Eli's driving course: the rules, with no page and no content (content lives in driving-course.js later).
 // A lesson is { id, title, review?, videos: [...], questions: [{ id, q, choices, answer, why, ref }] }.
 // Progress (stored per lesson and question, never as lists):
@@ -75,10 +75,11 @@ export function dueOn(lessons, progress, dayKey, dow) {
 }
 
 // A question's history, oldest first, leaving out answers given in `notLesson` (today's lesson), so the
-// quiz doesn't change while he's taking it.
+// quiz doesn't change while he's taking it. Retake answers (key ends -r<n>) don't count: they are a second try at a
+// test, not a question's history.
 function history(progress, qid, notLesson) {
   const per = (((progress || {}).answers || {})[qid]) || {};
-  return Object.entries(per).filter(([lid]) => lid !== notLesson).map(([, a]) => a).sort((a, b) => (a.on < b.on ? -1 : a.on > b.on ? 1 : 0));
+  return Object.entries(per).filter(([lid]) => lid !== notLesson && !/-r\d+$/.test(lid)).map(([, a]) => a).sort((a, b) => (a.on < b.on ? -1 : a.on > b.on ? 1 : 0));
 }
 // Review priority: 0 = wrong last time; 1 = not yet right twice in a row since a miss; 2 = otherwise.
 function priority(h) {
