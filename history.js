@@ -1,8 +1,8 @@
 // History: each kid's month at a glance.
-import { watch, ymd, addDays, mondayOf, esc, statusPill } from './store.js?v=1798056758';
-import { KIDS, timerResult, applyConfig } from './routines.js?v=1798056758';
-import * as L from './lists.js?v=1798056758';
-import { dayFull } from './streaks.js?v=1798056758';
+import { watch, ymd, addDays, mondayOf, esc, statusPill } from './store.js?v=1798063123';
+import { KIDS, timerResult, applyConfig } from './routines.js?v=1798063123';
+import * as L from './lists.js?v=1798063123';
+import { dayFull } from './streaks.js?v=1798063123';
 
 const $ = (id) => document.getElementById(id);
 const ctx = { routines: {}, run: {}, isaiah: {}, drive: {} };
