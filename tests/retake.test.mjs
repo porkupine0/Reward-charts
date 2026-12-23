@@ -4,6 +4,7 @@ import { retakeQuestion, retakeChains, RETAKE_MAX } from '../driving-retake.js';
 import { FORMS, SITTINGS, PASS } from '../driving-tests.js';
 import { LESSONS } from '../driving-course.js';
 import { quizFor, testScore } from '../driving.js';
+import { VARIANTS } from '../driving-variants.js';
 
 const chains = (progress, dayKey = '2027-03-01') => retakeChains({ sittings: SITTINGS, forms: FORMS, course: LESSONS, progress, dayKey, pass: PASS });
 // answer every question of a sitting: `wrong` of them wrong
@@ -17,10 +18,11 @@ test('a retake question keeps its right answer, moves it, and is the same on eve
   for (const f of Object.values(FORMS)) f.forEach((q) => {
     const a = retakeQuestion(q, 'p1-r1', 1), b = retakeQuestion(q, 'p1-r1', 1), c = retakeQuestion(q, 'p1-r2', 2);
     assert.deepEqual(a, b, q.id + ' is stable');
-    assert.equal(a.choices[a.answer], q.choices[q.answer], q.id + ' keeps the right answer');
-    assert.deepEqual([...a.choices].sort(), [...q.choices].sort(), q.id + ' keeps the choices');
+    const src = VARIANTS[q.id] ? Object.assign({}, q, VARIANTS[q.id][0]) : q; // a variant's own right answer, else the original's
+    assert.equal(a.choices[a.answer], src.choices[src.answer], q.id + ' keeps the right answer');
+    assert.deepEqual([...a.choices].sort(), [...src.choices].sort(), q.id + ' keeps the choices');
     assert.notEqual(a.answer, q.answer, q.id + ' moves the answer from its first spot');
-    assert.equal(c.choices[c.answer], q.choices[q.answer]);
+    assert.equal(c.choices[c.answer], src.choices[src.answer]);
     assert.equal(a.id, q.id);
   });
 });
@@ -69,4 +71,35 @@ test('retake answers never change what the lessons and tests draw next', () => {
   const before = quizFor(LESSONS, i, p).map((q) => q.id);
   LESSONS.slice(0, i).flatMap((l) => l.questions || []).forEach((q) => { p.answers[q.id] = { 'w1d5-r1': { ok: false, pick: 0, on: '2026-12-01', n: 1 }, 'p1-r2': { ok: true, pick: 0, on: '2026-12-02', n: 1 } }; });
   assert.deepEqual(quizFor(LESSONS, i, p).map((q) => q.id), before);
+});
+
+import { guessReport } from '../driving.js';
+const ALL = [...Object.values(FORMS).flat(), ...LESSONS.flatMap((l) => l.questions || [])];
+const merged = (q, v) => Object.assign({}, q, v);
+
+test('every variant is well formed and asks the same fact as its original', () => {
+  Object.entries(VARIANTS).forEach(([id, vs]) => {
+    const q = ALL.find((x) => x.id === id);
+    assert.ok(q, id + ' is a real question');
+    assert.ok(Array.isArray(vs) && vs.length >= 1, id + ' has at least one variant');
+    vs.forEach((v) => {
+      assert.equal(v.choices.length, 4, id + ': 4 choices');
+      assert.equal(new Set(v.choices.map((c) => c.toLowerCase())).size, 4, id + ': no repeated choice');
+      assert.ok(Number.isInteger(v.answer) && v.answer >= 0 && v.answer < 4, id + ': answer in range');
+      assert.notEqual(v.q, q.q, id + ': the stem is changed');
+      assert.notDeepEqual(v.choices, q.choices, id + ': the choices are changed');
+      if (q.sign) assert.ok(v.sign !== null, id + ': a sign question keeps its sign');
+    });
+  });
+});
+
+test('variants have no guessing tells (length rank, filler openers, lone openers) per form', () => {
+  const problems = [];
+  Object.entries(FORMS).forEach(([name, form]) => {
+    const qs = form.filter((q) => VARIANTS[q.id]).map((q) => merged(q, VARIANTS[q.id][0]));
+    if (qs.length < 8) return;
+    const r = guessReport('variants of form ' + name, qs);
+    problems.push(...r.issues, ...r.lone);
+  });
+  assert.deepEqual(problems, []);
 });
