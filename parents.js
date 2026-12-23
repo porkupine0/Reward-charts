@@ -1,18 +1,18 @@
 // Parents page: what's owed, late nights, this week, Calendar reminders, backup and cleanup.
-import { watch, save, isLive, ymd, parseYmd, mondayOf, addDays, shortDate, esc, statusPill } from './store.js?v=1798033939';
-import { CHARTS, weekProgress } from './charts.js?v=1798033939';
-import { KIDS, timerResult, bedtime, applyConfig, SKIP, EXCUSED, atDate } from './routines.js?v=1798033939';
-import * as L from './lists.js?v=1798033939';
-import { owed, score, planned, fmt } from './trials.js?v=1798033939';
-import { LEVELS, WEEKLY, CHAMPION } from './bm.js?v=1798033939';
-import { askParent, setParent, changePin } from './parent.js?v=1798033939';
-import { dayFull } from './streaks.js?v=1798033939';
-import { owedItems } from './owed.js?v=1798033939';
-import { pruneList, pruneCutoff } from './prune.js?v=1798033939';
-import { testScore, testDoneOn, openSittings, dotTries, dotPasses, DOT_PASSES, lessonFor, finalExamFor } from './driving.js?v=1798033939';
-import { FORMS, SITTINGS, PASS } from './driving-tests.js?v=1798033939';
-import { retakeChains } from './driving-retake.js?v=1798033939';
-import { nowHtml } from './nowview.js?v=1798033939';
+import { watch, save, isLive, ymd, parseYmd, mondayOf, addDays, shortDate, esc, statusPill } from './store.js?v=1798034496';
+import { CHARTS, weekProgress } from './charts.js?v=1798034496';
+import { KIDS, timerResult, bedtime, applyConfig, SKIP, EXCUSED, atDate } from './routines.js?v=1798034496';
+import * as L from './lists.js?v=1798034496';
+import { owed, score, planned, fmt } from './trials.js?v=1798034496';
+import { LEVELS, WEEKLY, CHAMPION } from './bm.js?v=1798034496';
+import { askParent, setParent, changePin } from './parent.js?v=1798034496';
+import { dayFull } from './streaks.js?v=1798034496';
+import { owedItems } from './owed.js?v=1798034496';
+import { pruneList, pruneCutoff } from './prune.js?v=1798034496';
+import { testScore, testDoneOn, openSittings, dotTries, dotPasses, DOT_PASSES, lessonFor, finalExamFor } from './driving.js?v=1798034496';
+import { FORMS, SITTINGS, PASS } from './driving-tests.js?v=1798034496';
+import { retakeChains } from './driving-retake.js?v=1798034496';
+import { nowHtml } from './nowview.js?v=1798034496';
 
 const $ = (id) => document.getElementById(id);
 const IDS = ['routines', 'eli-run', 'eli-drive', 'isaiah', 'eli', 'trombone', 'zay', 'eli-trials', 'config'];

@@ -4,8 +4,8 @@
 // unit tests (not the baseline, which measures what he knew before the course, and not the final exam).
 // Answers save under a new "sitting" key, answers/<question>/<test>-r<n> (no new database path), and a Finish tap
 // saves watched/<test>-r<n>. The first try's score stays as it was; a pass on any try counts as passed.
-import { VARIANTS } from './driving-variants.js?v=1798033939';
-import { testScore, openSittings } from './driving.js?v=1798033939';
+import { VARIANTS } from './driving-variants.js?v=1798034496';
+import { testScore, openSittings } from './driving.js?v=1798034496';
 
 export const RETAKE_MAX = 3;
 export const isRetakeKey = (k) => /-r\d+$/.test(k || '');
