@@ -42,3 +42,4 @@
   await visit('parents.html', 'retake-parents');
   const ps = await p.$eval('#testscores', (e) => e.textContent).catch(() => '');
   check(/Progress test 1: retake 1: \d+ of 25/.test(ps) && /Progress test 1: 17 of 25/.test(ps), 'Parents page: the first try and the retake are both listed (' + ps.slice(ps.indexOf('Progress test 1'), ps.indexOf('Progress test 1') + 140) + ')');
+  check(/Progress test 1: best score/.test(ps) && /\(2 tries\)/.test(ps), 'Parents page: a best-score line counts every try (' + ps.slice(ps.indexOf('best score'), ps.indexOf('best score') + 80) + ')');

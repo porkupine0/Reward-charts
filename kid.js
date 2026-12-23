@@ -1,14 +1,14 @@
 // Each kid's page: what's left right now, then their checklist, chart, training and month.
 // Brother tabs at the top so the shared iPad can switch quickly.
-import { watch, ymd, mondayOf, addDays, esc, statusPill } from './store.js?v=1798034767';
-import { KIDS, timerResult, applyConfig } from './routines.js?v=1798034767';
-import { CHARTS, weekProgress } from './charts.js?v=1798034767';
-import { planFor } from './plan.js?v=1798034767';
-import * as L from './lists.js?v=1798034767';
-import { score, fmt, nextMilestone } from './trials.js?v=1798034767';
-import { dayStreak } from './streaks.js?v=1798034767';
-import { lessonFor } from './driving.js?v=1798034767';
-import { nowHtml } from './nowview.js?v=1798034767';
+import { watch, ymd, mondayOf, addDays, esc, statusPill } from './store.js?v=1798038386';
+import { KIDS, timerResult, applyConfig } from './routines.js?v=1798038386';
+import { CHARTS, weekProgress } from './charts.js?v=1798038386';
+import { planFor } from './plan.js?v=1798038386';
+import * as L from './lists.js?v=1798038386';
+import { score, fmt, nextMilestone } from './trials.js?v=1798038386';
+import { dayStreak } from './streaks.js?v=1798038386';
+import { lessonFor } from './driving.js?v=1798038386';
+import { nowHtml } from './nowview.js?v=1798038386';
 
 const $ = (id) => document.getElementById(id);
 const ctx = { routines: {}, run: {}, isaiah: {}, drive: {} };

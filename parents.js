@@ -1,18 +1,18 @@
 // Parents page: what's owed, late nights, this week, Calendar reminders, backup and cleanup.
-import { watch, save, isLive, ymd, parseYmd, mondayOf, addDays, shortDate, esc, statusPill } from './store.js?v=1798034767';
-import { CHARTS, weekProgress } from './charts.js?v=1798034767';
-import { KIDS, timerResult, bedtime, applyConfig, SKIP, EXCUSED, atDate } from './routines.js?v=1798034767';
-import * as L from './lists.js?v=1798034767';
-import { owed, score, planned, fmt } from './trials.js?v=1798034767';
-import { LEVELS, WEEKLY, CHAMPION } from './bm.js?v=1798034767';
-import { askParent, setParent, changePin } from './parent.js?v=1798034767';
-import { dayFull } from './streaks.js?v=1798034767';
-import { owedItems } from './owed.js?v=1798034767';
-import { pruneList, pruneCutoff } from './prune.js?v=1798034767';
-import { testScore, testDoneOn, openSittings, dotTries, dotPasses, DOT_PASSES, lessonFor, finalExamFor } from './driving.js?v=1798034767';
-import { FORMS, SITTINGS, PASS } from './driving-tests.js?v=1798034767';
-import { retakeChains } from './driving-retake.js?v=1798034767';
-import { nowHtml } from './nowview.js?v=1798034767';
+import { watch, save, isLive, ymd, parseYmd, mondayOf, addDays, shortDate, esc, statusPill } from './store.js?v=1798038386';
+import { CHARTS, weekProgress } from './charts.js?v=1798038386';
+import { KIDS, timerResult, bedtime, applyConfig, SKIP, EXCUSED, atDate } from './routines.js?v=1798038386';
+import * as L from './lists.js?v=1798038386';
+import { owed, score, planned, fmt } from './trials.js?v=1798038386';
+import { LEVELS, WEEKLY, CHAMPION } from './bm.js?v=1798038386';
+import { askParent, setParent, changePin } from './parent.js?v=1798038386';
+import { dayFull } from './streaks.js?v=1798038386';
+import { owedItems } from './owed.js?v=1798038386';
+import { pruneList, pruneCutoff } from './prune.js?v=1798038386';
+import { testScore, testDoneOn, openSittings, dotTries, dotPasses, DOT_PASSES, lessonFor, finalExamFor } from './driving.js?v=1798038386';
+import { FORMS, SITTINGS, PASS } from './driving-tests.js?v=1798038386';
+import { retakeChains } from './driving-retake.js?v=1798038386';
+import { nowHtml } from './nowview.js?v=1798038386';
 
 const $ = (id) => document.getElementById(id);
 const IDS = ['routines', 'eli-run', 'eli-drive', 'isaiah', 'eli', 'trombone', 'zay', 'eli-trials', 'config'];
@@ -172,9 +172,16 @@ function render() {
     units.unshift(row('Eli', KIDS.eli.accent, '<b>' + esc(st0.lesson.title) + '</b>: ' + (got ? 'in progress, ' + got + ' of ' + total + ' answered' : 'not started') + ' (it never costs his streak)', '', '<a class="tbtn approve" href="drive.html">Open</a>'));
   }
   // retakes of failed tests: each one begun or finished, with its score (the first try's score stays above)
-  const retakeRows = retakeChains({ sittings: SITTINGS, forms: FORMS, course: L.course(), progress: dv, dayKey: ymd(today), pass: PASS }).filter((r) => r.sc.answered).map((r) =>
+  const retakes = retakeChains({ sittings: SITTINGS, forms: FORMS, course: L.course(), progress: dv, dayKey: ymd(today), pass: PASS });
+  const retakeRows = retakes.filter((r) => r.sc.answered).map((r) =>
     row('Eli', KIDS.eli.accent, '<b>' + esc(r.title) + '</b>: ' + (r.sc.done ? r.sc.right + ' of ' + r.sc.total + ' (' + r.sc.pct + '%), ' + (r.sc.passed ? 'passing' : 'below the ' + Math.round(PASS * 100) + '% pass mark') : 'in progress, ' + r.sc.answered + ' of ' + r.sc.total + ' answered'),
       '', r.sc.done ? '<a class="tbtn" href="drive.html#ans-' + esc(r.id) + '">His answers</a>' : ''));
+  // the best score counts: one line per test with a finished retake (every try stays listed above)
+  [...new Set(retakes.filter((r) => r.sc.done).map((r) => r.base))].forEach((id) => {
+    const tries = [retakes.find((r) => r.base === id).baseSc, ...retakes.filter((r) => r.base === id && r.sc.done).map((r) => r.sc)];
+    const best = tries.reduce((b, t) => (t.right / t.total > b.right / b.total ? t : b));
+    retakeRows.push(row('Eli', KIDS.eli.accent, '<b>' + esc(retakes.find((r) => r.base === id).baseTitle) + ': best score</b> ' + best.right + ' of ' + best.total + ' (' + Math.round(100 * best.right / best.total) + '%), ' + (best.right / best.total >= PASS ? 'passing' : 'below the ' + Math.round(PASS * 100) + '% pass mark') + ' (' + tries.length + ' tries)'));
+  });
   const rideOn = ((dv.rides || {})[ymd(mon)]);
   units.unshift(row('Eli', KIDS.eli.accent, '<b>Hazard ride</b>: ' + (rideOn ? 'done this week' : 'not yet this week'), rideOn ? shortDate(parseYmd(rideOn)) : '', rideOn ? '' : '<a class="tbtn approve" href="drive.html#ride">Open</a>'));
   $('testcard').hidden = false;
